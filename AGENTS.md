@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (DUS website)
+- Site photos live in `public/media/`; field photos are registered once in `realPhotos` (src/lib/verified-reports.ts) with source credit. Why: provenance stays in one place.
+- Every visible string goes through `tr()` / `<T d="English" />`; the English text is the key and its Bangla lives in `src/lib/bn.ts`. Why: the language toggle switches the whole site and `src/test/i18n.test.ts` checks Bangla coverage.
+- The chosen language is a cookie read by `getLang` in the root loader. Why: no flash of English.
+- Site styling is Bootstrap template CSS in public/vendor plus prefixed classes in src/styles.css; follow that instead of Tailwind utilities. Why: sections stay consistent.
+- Admin mirrors the QMEP admin: dashboard tabs in `_authenticated/admin.tsx`, on-page editor in `_authenticated/admin_.pages.$page.tsx`, business tables in `components/admin/Business.tsx`. Why: owner wants both admins identical, only DUS info differs.
+- Page bodies live in `src/components/site/pages/*` and route files only add head(); new pages must be added to `editorPages` and `sitePages`. Why: the page editor renders the same components.
+- Edits are stored in `site_content` as `text:<English>` (en+bn), `image:<field>` and `list:faqs` (JSON); `<T>` and `<Img>` become editable inside `EditContext`. Why: one content model for site, dashboard and page editor.
+- Sign-in is Lovable Auth (hosted pages); admin = `user_roles` admin row; the first signed-in account may claim it only while no admin exists (`claimFirstAdmin`). Why: Supabase Auth is not available on this project.
+- Uploaded images go to the private `site-media` bucket under `uploads/` and are served via `/api/public/media/*`. Why: no public buckets needed.

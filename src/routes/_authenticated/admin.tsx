@@ -2,8 +2,8 @@ import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-r
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable-client";
+import { adminTable as supabase } from "@/components/admin/Business";
+import { adminLogout, changeAdminCredentials } from "@/lib/admin.functions";
 import type { Tables } from "@/integrations/supabase/types";
 import { Customers, Contracts, Jobs, Invoices, Reports } from "@/components/admin/Business";
 import { services as siteServices, faqs as siteFaqs } from "@/lib/site";
@@ -123,8 +123,7 @@ function AdminPage() {
 
   const signOut = async () => {
     if (dirty && !confirm("You have unsaved changes. Sign out anyway?")) return;
-    const res = await lovable.auth.signOut({ callbackURL: "/" });
-    if (res?.error) { toast.error("Could not sign out."); return; }
+    await adminLogout();
     await router.invalidate();
     void nav({ to: "/auth", replace: true });
   };
@@ -384,23 +383,30 @@ function Dashboard({ quotes, newCount, servicesCount, faqCount, go }: {
 }
 
 function Account() {
-  const { data: session } = lovable.auth.useSession();
+  const save = useServerFn(changeAdminCredentials);
+  const [f, setF] = useState({ current: "", username: "admin", password: "" });
   const [busy, setBusy] = useState(false);
-  const u = session?.user;
   return (
     <div className="bg-white p-4 shadow-sm" style={{ maxWidth: 480 }}>
       <h4 className="mb-3">Admin account</h4>
-      <div className="d-flex align-items-center gap-3 mb-4">
-        {u?.image ? <img src={u.image} alt="" width={48} height={48} className="rounded-circle" /> : <span className="adm-page-icon"><i className="fa fa-user"></i></span>}
-        <div><strong>{u?.name || u?.email || "Administrator"}</strong>{u?.email && u.name ? <small className="d-block text-muted">{u.email}</small> : null}</div>
-      </div>
-      <p className="text-muted">Change your password, email or sign-in methods on the secure account page.</p>
-      <button className="btn btn-primary px-4" disabled={busy} onClick={() => {
-        setBusy(true);
-        const r = lovable.auth.openAccount({ locale: "en" });
+      <p className="text-muted">Change the username and password used to sign in.</p>
+      <form onSubmit={async (e) => {
+        e.preventDefault(); setBusy(true);
+        try {
+          const r = await save({ data: f });
+          if (r.ok) { toast.success("Login details updated."); setF({ ...f, current: "", password: "" }); }
+          else toast.error(r.error || "Could not save.");
+        } catch { toast.error("Check the fields: username 3+ characters, password 6+ characters."); }
         setBusy(false);
-        if (r?.error) toast.error("Could not open the account page.");
-      }}>Change password / Manage account</button>
+      }}>
+        <label className="form-label" htmlFor="acc-cur">Current password</label>
+        <input id="acc-cur" type="password" className="form-control mb-3" value={f.current} onChange={(e) => setF({ ...f, current: e.target.value })} required />
+        <label className="form-label" htmlFor="acc-user">New username</label>
+        <input id="acc-user" className="form-control mb-3" value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} required />
+        <label className="form-label" htmlFor="acc-pw">New password</label>
+        <input id="acc-pw" type="password" className="form-control mb-3" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} minLength={6} required />
+        <button className="btn btn-primary px-4" disabled={busy}>{busy ? "Saving…" : "Save login details"}</button>
+      </form>
     </div>
   );
 }

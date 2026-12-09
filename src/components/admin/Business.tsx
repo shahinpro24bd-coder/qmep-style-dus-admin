@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { adminDb } from "@/lib/admin.functions";
 import { services } from "@/lib/site";
 import { company } from "@/lib/site";
 import { bdt, invoiceTotal, isOverdue, monthlyIncome } from "@/lib/business";
@@ -9,7 +9,21 @@ import { bdt, invoiceTotal, isOverdue, monthlyIncome } from "@/lib/business";
 type Row = any;
 type Field = { key: string; label: string; type?: "text" | "date" | "number" | "textarea" | "select"; options?: string[]; required?: boolean; wide?: boolean };
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const db = supabase as any;
+/** Minimal query helper backed by the admin server function. */
+type DbArgs = { table: "site_content" | "quote_requests" | "customers" | "amc_contracts" | "jobs" | "invoices"; op: "select" | "insert" | "update" | "delete" | "upsert"; values?: unknown; id?: string; order?: string };
+const run = async (args: DbArgs) => {
+  const r = await adminDb({ data: args });
+  return { data: r.data as any, error: r.error ? { message: r.error } : null };
+};
+const db = {
+  from: (table: any) => ({
+    select: (_cols?: string) => ({ order: (order: string, _o?: unknown) => run({ table, op: "select", order }) }),
+    insert: (values: unknown) => run({ table, op: "insert", values }),
+    update: (values: unknown) => ({ eq: (_c: string, id: string) => run({ table, op: "update", values, id }) }),
+    delete: () => ({ eq: (_c: string, id: string) => run({ table, op: "delete", id }) }),
+  }),
+};
+export const adminTable = db;
 
 export function useTable(table: string, order = "created_at") {
   const [rows, setRows] = useState<Row[]>([]);

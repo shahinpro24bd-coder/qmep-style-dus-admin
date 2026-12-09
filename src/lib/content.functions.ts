@@ -65,25 +65,15 @@ export const resetSiteContent = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-/** Whether the signed-in account is an administrator, and whether the first-admin setup is still open. */
-export const getAdminStatus = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const { data } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
-    if (data) return { isAdmin: true, canClaim: false };
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { count } = await supabaseAdmin.from("user_roles").select("id", { count: "exact", head: true }).eq("role", "admin");
-    return { isAdmin: false, canClaim: (count ?? 0) === 0 };
-  });
+/** Whether the visitor is signed in as the website administrator. */
+export const getAdminStatus = createServerFn({ method: "GET" }).handler(async () => {
+  const { useSession } = await import("@tanstack/react-start/server");
+  const { sessionConfig } = await import("./admin-auth.server");
+  const s = await useSession<{ username?: string }>(sessionConfig());
+  return { isAdmin: !!s.data.username, canClaim: false };
+});
 
-/** The first account to sign in becomes the administrator, only while no administrator exists. */
-export const claimFirstAdmin = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { count } = await supabaseAdmin.from("user_roles").select("id", { count: "exact", head: true }).eq("role", "admin");
-    if ((count ?? 0) > 0) throw new Error("An administrator already exists");
-    const { error } = await supabaseAdmin.from("user_roles").insert({ user_id: context.userId, role: "admin" });
-    if (error) throw new Error("Could not set up the administrator");
-    return { ok: true };
-  });
+/** No longer used: the administrator signs in with a username and password. */
+export const claimFirstAdmin = createServerFn({ method: "POST" }).handler(async () => {
+  throw new Error("Not available");
+});

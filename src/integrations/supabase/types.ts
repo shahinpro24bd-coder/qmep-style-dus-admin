@@ -14,6 +14,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_credentials: {
+        Row: {
+          id: string
+          password_hash: string
+          updated_at: string
+          username: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          password_hash: string
+          updated_at?: string
+          username: string
+        }
+        Update: {
+          id?: string
+          password_hash?: string
+          updated_at?: string
+          username?: string
+        }
+        Relationships: []
+      }
       amc_contracts: {
         Row: {
           amount: number | null

@@ -5289,3 +5289,15 @@ img { border-radius: 0; }
     flex: 0 0 84% !important; max-width: 84% !important; scroll-snap-align: center; }
   .abx-glance-grid > * { flex-basis: 46% !important; max-width: 46% !important; }
 }
+
+/* Viewer fix pack 2026-12-15 */
+@media (max-width: 991.98px) {
+  .wwhx { overflow-x: clip; }
+  .wwhx-stage { max-width: 100%; margin-inline: auto; }
+  .wwhx-hex.wwhx-slot-center { left: 50% !important; transform: translateX(-50%) !important; width: min(68vw, 272px) !important; }
+  .wwhx-hex:not(.is-active) { width: min(36vw, 148px) !important; }
+  .wwhx-hex .wwhx-label { white-space: normal; text-align: center; line-height: 1.15; }
+  .svc3-card { height: auto !important; min-height: 0 !important; }
+  .svc3-body { flex: none !important; }
+}
+.hx-shade, .hx-overlay { opacity: .72; }

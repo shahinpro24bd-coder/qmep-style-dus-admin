@@ -5320,3 +5320,12 @@ img { border-radius: 0; }
 .qt-section form .btn-primary { border-radius:999px; padding:16px; font-weight:800; letter-spacing:.04em; background:linear-gradient(90deg,#0a2a54,#16508f); border:none; box-shadow:0 16px 34px rgba(10,42,84,.30); }
 .qt-section form .btn-primary:hover { background:linear-gradient(90deg,#c9931a,#e8b93c); color:#0a2a54; }
 @media (max-width:991.98px){ .qt-section .row.g-5{padding:18px;border-radius:26px} .qt-section .col-lg-5{padding:26px 22px} }
+
+/* Quote text color fix */
+.qt-section .col-lg-5 .mx-kicker, .qt-section .col-lg-5 .kicker { color:#f2cf6b !important; background:rgba(255,255,255,.10) !important; border-color:rgba(242,207,107,.45) !important; }
+.qt-section .col-lg-5 h2 *, .qt-section .col-lg-5 .display-5 * { color:#fff !important; }
+.qt-section .col-lg-5 h2 .gold, .qt-section .col-lg-5 h2 span:last-child { color:#f2cf6b !important; }
+.qt-section .col-lg-5 p { color:rgba(255,255,255,.88) !important; }
+.qt-section form label, .qt-section form { color:#0a2a54; }
+.qt-section form .form-control, .qt-section form .form-select { color:#12365f; }
+.qt-section form .form-control::placeholder { color:#7b8da6; }

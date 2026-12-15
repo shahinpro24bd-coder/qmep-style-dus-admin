@@ -1,0 +1,133 @@
+import { useEffect, useRef, type Ref } from "react";
+
+/**
+ * Site clip with a smart loading order.
+ * - `priority` (the home hero) downloads and autoplays straight away, so it starts first.
+ * - Every other clip renders its sources immediately but only fetches a few KB (metadata) until
+ *   the priority clip can play (or the page has loaded / 2.5s passed). Then it buffers fully and
+ *   starts playing just before it scrolls into view, so it is already running when the visitor
+ *   reaches it, without stealing bandwidth from the hero.
+ * - `mobile` is an optional lighter encode for phones; `av1` an optional smaller AV1 encode;
+ *   browsers pick the first source they can play, falling back to the MP4.
+ */
+let markReady: () => void = () => {};
+const priorityReady: Promise<void> =
+  typeof window === "undefined"
+    ? Promise.resolve()
+    : new Promise<void>((resolve) => {
+        let done = false;
+        markReady = () => { if (!done) { done = true; resolve(); } };
+        window.setTimeout(markReady, 2500);
+        if (document.readyState === "complete") window.setTimeout(markReady, 400);
+        else window.addEventListener("load", () => window.setTimeout(markReady, 400), { once: true });
+      });
+
+export const AV1_TYPE = 'video/mp4; codecs="av01.0.08M.08"';
+
+type Props = {
+  mp4: string;
+  av1?: string | undefined;
+  mobile?: string | undefined;
+  poster?: string | undefined;
+  className?: string;
+  priority?: boolean;
+  /** Buffer straight away alongside the hero instead of waiting for it (small clips right below the hero). */
+  eager?: boolean;
+  /** false = the caller controls play/pause (e.g. the footer clip). */
+  autoPlay?: boolean;
+  videoRef?: Ref<HTMLVideoElement>;
+};
+
+export function SiteVideo({ mp4, av1, mobile, poster, className, priority = false, eager = false, autoPlay = true, videoRef }: Props) {
+  const own = useRef<HTMLVideoElement | null>(null);
+  const setRef = (el: HTMLVideoElement | null) => {
+    own.current = el;
+    if (typeof videoRef === "function") videoRef(el);
+    else if (videoRef) (videoRef as { current: HTMLVideoElement | null }).current = el;
+  };
+
+  useEffect(() => {
+    const v = own.current;
+    if (!v) return;
+    // Browsers only autoplay muted clips; React doesn't render the `muted` attribute in SSR HTML,
+    // so force it on the element before every play attempt.
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    if (priority) {
+      const tryPlay = () => { if (v.paused) void v.play().catch(() => {}); };
+      const go = () => { markReady(); tryPlay(); };
+      const onErr = () => markReady();
+      const onVis = () => { if (document.visibilityState === "visible") tryPlay(); };
+      if (v.readyState >= 3) go();
+      v.addEventListener("loadeddata", tryPlay);
+      v.addEventListener("canplay", go);
+      v.addEventListener("error", onErr, { once: true });
+      document.addEventListener("visibilitychange", onVis);
+      // Fallback: low-power mode / strict browsers start the clip on the first touch or scroll.
+      const gesture = () => tryPlay();
+      const opts = { once: true, passive: true } as const;
+      window.addEventListener("touchstart", gesture, opts);
+      window.addEventListener("scroll", gesture, opts);
+      window.addEventListener("click", gesture, opts);
+      tryPlay();
+      // Pause the hero clip while it is off-screen so scrolling stays smooth on phones.
+      const heroIo = typeof IntersectionObserver === "undefined" ? undefined : new IntersectionObserver(([e]) => {
+        if (e?.isIntersecting) tryPlay(); else v.pause();
+      }, { rootMargin: "20% 0px" });
+      heroIo?.observe(v);
+      return () => {
+        heroIo?.disconnect();
+        v.removeEventListener("loadeddata", tryPlay);
+        v.removeEventListener("canplay", go);
+        v.removeEventListener("error", onErr);
+        document.removeEventListener("visibilitychange", onVis);
+        window.removeEventListener("touchstart", gesture);
+        window.removeEventListener("scroll", gesture);
+        window.removeEventListener("click", gesture);
+      };
+    }
+    // Phones: only the hero clip plays. Other clips stay on their poster so
+    // video decoding never competes with scrolling.
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 991.98px)").matches) {
+      v.preload = "none";
+      v.pause();
+      return;
+    }
+    let alive = true;
+    let io: IntersectionObserver | undefined;
+    void (eager ? Promise.resolve() : priorityReady).then(() => {
+      if (!alive) return;
+      v.preload = "auto";
+      if (!autoPlay) { v.load(); return; }
+      if (typeof IntersectionObserver === "undefined") { void v.play().catch(() => {}); return; }
+      // Buffer now; play only near the viewport so off-screen clips don't cost decoding time.
+      io = new IntersectionObserver(([e]) => {
+        if (e?.isIntersecting) void v.play().catch(() => {});
+        else v.pause();
+      }, { rootMargin: "60% 0px" });
+      io.observe(v);
+      if (v.readyState < 2) v.load();
+    });
+    return () => { alive = false; io?.disconnect(); };
+  }, [priority, eager, autoPlay, mp4, av1, mobile]);
+
+  return (
+    <video
+      key={`${mobile ?? ""}|${av1 ?? ""}|${mp4}`}
+      ref={setRef}
+      className={className}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      autoPlay={priority}
+      preload={priority || eager ? "auto" : "metadata"}
+      aria-hidden="true"
+    >
+      {mobile && <source src={mobile} type="video/mp4" media="(max-width: 767.98px)" />}
+      {av1 && <source src={av1} type={AV1_TYPE} />}
+      <source src={mp4} type="video/mp4" />
+    </video>
+  );
+}

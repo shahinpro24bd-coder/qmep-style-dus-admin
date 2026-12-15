@@ -14,28 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      admin_credentials: {
-        Row: {
-          id: string
-          password_hash: string
-          updated_at: string
-          username: string
-        }
-        ComputedFields: never
-        Insert: {
-          id?: string
-          password_hash: string
-          updated_at?: string
-          username: string
-        }
-        Update: {
-          id?: string
-          password_hash?: string
-          updated_at?: string
-          username?: string
-        }
-        Relationships: []
-      }
       amc_contracts: {
         Row: {
           amount: number | null
@@ -140,7 +118,7 @@ export type Database = {
           due_date?: string | null
           id?: string
           invoice_no: string
-          issue_date?: string
+          issue_date: string
           notes?: string | null
           paid_date?: string | null
           status?: string
@@ -260,47 +238,35 @@ export type Database = {
       site_content: {
         Row: {
           key: string
-          kind: string
           updated_at: string
-          updated_by: string | null
-          value_bn: string
-          value_en: string
+          value: NonNullable<Json>
         }
         ComputedFields: never
         Insert: {
           key: string
-          kind?: string
           updated_at?: string
-          updated_by?: string | null
-          value_bn?: string
-          value_en: string
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
-          kind?: string
           updated_at?: string
-          updated_by?: string | null
-          value_bn?: string
-          value_en?: string
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
       user_roles: {
         Row: {
-          created_at: string
           id: string
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
         ComputedFields: never
         Insert: {
-          created_at?: string
           id?: string
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
         Update: {
-          created_at?: string
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string

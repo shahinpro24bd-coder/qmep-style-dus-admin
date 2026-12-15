@@ -1,47 +1,48 @@
-import { T } from "@/lib/editable";
-import { useT } from "@/lib/i18n";
 import { Link } from "@tanstack/react-router";
+import amcImgAsset from "@/assets/service-amc.webp.asset.json";
 import { PageHeader, SectionTitle } from "@/components/site/Layout";
 import { CtaBanner } from "@/components/site/Sections";
-import { realPhotos } from "@/lib/verified-reports";
-const amcImg = realPhotos.itnaScreening.image;
-
+import { Reveal, dl } from "@/components/site/Reveal";
+import { T } from "@/lib/editable";
 
 const plans = [
-  { icon: "fa-hospital", name: "DUS Eye Hospital", for: "House 4, Road 4, Block B, Chand Uddan (3rd floor), Mohammadpur, Dhaka-1207.", items: ["Free cataract surgery with lens", "Pre-operation check-up", "Follow-up care", "Mobile: 01941-431532 (Naim)"] },
-  { icon: "fa-clinic-medical", name: "Lions Eye Hospital", for: "Lions Tower, 3/C Begum Rokeya Sarani, Agargaon, Dhaka-1207.", items: ["Free cataract surgery with lens", "Lions rate since 2012", "Experienced surgeons", "Mobile: 01303-256467 (Mostafiz)"] },
-  { icon: "fa-eye", name: "Dr. Sahid Eye Hospital", for: "Old Hospital Road, Habiganj-3300.", items: ["Free cataract surgery with lens", "Serving Sylhet region patients", "Follow-up care", "Mobile: 01777-437667 (Nahid)"] },
+  { icon: "fa-shield-alt", name: "Defects Liability Period (DLP)", for: "Newly handed-over residential, commercial and hospitality developments.", items: ["Technical assistance throughout contractual DLP", "Systematic snagging & defect rectification", "Authority clearance & documentation support", "Warranty coordination & performance checks"] },
+  { icon: "fa-tools", name: "Operation & Maintenance (O&M)", for: "Active commercial, healthcare, retail and residential facilities.", items: ["Preventive & corrective MEP maintenance", "HVAC, electrical & plumbing equipment servicing", "System optimization & energy efficiency checks", "Dedicated technical support & service logs"] },
+  { icon: "fa-file-contract", name: "Annual Maintenance Contracts (AMC)", for: "Properties requiring year-round reliability, safety and asset longevity.", items: ["Tailored scheduled preventive maintenance programmes", "HVAC, electrical, plumbing, fire & ELV servicing", "Routine inspections, fault diagnosis & reporting", "Reliable after-sales support across the UAE"] },
 ];
 
 export function AmcPage() {
-  const tr = useT();
   return (
     <>
-      <PageHeader title="Free Surgery" crumb="Free Cataract Surgery" image={amcImg} />
-      <div className="band py-5">
-        <div className="container">
-          <SectionTitle kicker="Funded By Dutch-Bangla Bank PLC" title="Free Cataract Surgery With Lens" />
-          <p className="text-center mx-auto mb-5" style={{ maxWidth: 800 }}>
-            {tr("With funding from Dutch-Bangla Bank PLC, poor patients get cataract surgery with lens completely free. To register, bring: 1) original NID and one photocopy, 2) one passport-size photo, 3) two mobile numbers. Surgery is done at any of our three partner hospitals below.")}
+      <PageHeader k="amc" title="DLP, O&M & AMC Services" crumb="AMC Packages" image={amcImgAsset.url} />
+      <Reveal as="div" className="band py-5 amcx">
+        <span className="ab-gridbg" aria-hidden="true" />
+        <div className="container position-relative">
+          <SectionTitle k="amc.intro" kicker="Post-Handover & Maintenance" title="DLP, Operation & Maintenance and Tailored AMC Programmes" />
+          <p className="text-center mx-auto mb-5 rx-up" style={dl(400, { maxWidth: 800 })}>
+            <T k="amc.intro.text" d="QMEP's commitment extends beyond project completion. We deliver Defects Liability Period (DLP) services, preventive and corrective Operation & Maintenance (O&M), and tailored Annual Maintenance Contracts (AMC) to ensure the reliability, safety, efficiency and longevity of building services installations." />
           </p>
           <div className="row g-4 pt-4">
-            {plans.map((p) => (
+            {plans.map((p, i) => (
               <div key={p.name} className="col-lg-4" style={{ marginTop: 70 }}>
-                <div className="fact-item text-center bg-light h-100 p-5 pt-0">
-                  <div className="fact-icon"><i className={`fa ${p.icon} fa-3x`}></i></div>
-                  <h3 className="mb-2"><T d={p.name} /></h3>
-                  <p className="text-primary mb-4"><T d={p.for} /></p>
-                  {p.items.map((it) => (
-                    <p key={it} className="text-start"><i className="fa fa-check text-primary me-3"></i><T d={it} /></p>
-                  ))}
-                  <Link to="/contact" className="btn btn-primary py-3 px-5 mt-3"><T d={"Apply For Surgery"} /></Link>
+                <div className="rx-up h-100" style={dl(450 + i * 150)}>
+                  <div className={`fact-item amcx-card text-center bg-light h-100 p-5 pt-0 ${i === 1 ? "is-featured" : ""}`}>
+                    <span className="amcx-glow" aria-hidden="true" />
+                    <div className="fact-icon rx-pop" style={dl(650 + i * 150)}><span className="amcx-ring" aria-hidden="true" /><i className={`fa ${p.icon} fa-3x`}></i></div>
+                    <h3 className="mb-2"><T k={`amc.plan.${i}.name`} d={p.name} /></h3>
+                    <p className="text-primary mb-4"><T k={`amc.plan.${i}.for`} d={`Suitable for: ${p.for}`} /></p>
+                    {p.items.map((it, j) => (
+                      <p key={it} className="text-start rx-left" style={dl(800 + i * 150 + j * 70)}><i className="fa fa-check text-primary me-3"></i><T k={`amc.plan.${i}.item.${j}`} d={it} /></p>
+                    ))}
+                    <Link to="/contact" className="btn btn-primary py-3 px-5 mt-3 rx-btn"><T k={`amc.plan.${i}.btn`} d="Get an AMC Quote" line /></Link>
+                  </div>
                 </div>
               </div>
             ))}
           </div>
         </div>
-      </div>
-      <CtaBanner title="Apply For Free Cataract Surgery" text="Call 01611-150748 or come to our Friday OPD with your NID, a passport photo and two mobile numbers." button="Apply Now" />
+      </Reveal>
+      <CtaBanner k="amc.cta" kicker="Dependable After-Sales Support" title="Request a Tailored AMC or O&M Proposal" text="Contact QMEP Electromechanical and Interior Works LLC for a maintenance programme tailored to your building systems, equipment and operational requirements." button="Get an AMC Quote" />
     </>
   );
 }

@@ -1,20 +1,31 @@
-import { realPhotos } from "@/lib/verified-reports";
-const hvac = realPhotos.mithamoinCamp.image;
-const electrical = realPhotos.itnaScreening.image;
-const plumbing = realPhotos.baniachong.image;
-const maintenance = realPhotos.clinic.image;
-const amc = realPhotos.certificate.image;
-const vrf = realPhotos.session.image;
+import hvacAsset from "@/assets/service-hvac.webp.asset.json";
+const hvac = hvacAsset.url;
+import electricalAsset from "@/assets/service-electrical.webp.asset.json";
+const electrical = electricalAsset.url;
+import plumbingAsset from "@/assets/service-plumbing.webp.asset.json";
+const plumbing = plumbingAsset.url;
+import fireAsset from "@/assets/service-fire.webp.asset.json";
+const fire = fireAsset.url;
+import elvAsset from "@/assets/service-elv.webp.asset.json";
+const elv = elvAsset.url;
+import interiorSiteAsset from "@/assets/project-yaba-arzaz-site.webp.asset.json";
+const interior = interiorSiteAsset.url;
 
+// Company details shown on the site. Licence and registration numbers are confidential: never add them here.
 export const company = {
-  name: "Dristy Unnayan Sangstha (DUS) Dhaka",
-  short: "DUS",
-  phone: "01611-150748",
-  phoneHref: "tel:+8801611150748",
-  whatsappHref: "https://wa.me/8801611150748",
-  email: "dristyunnayan@gmail.com",
-  address: "4, Circular Road, Bhuter Goli, Kalabagan, Dhaka",
-  hours: "Free Friday OPD: 9:00 AM – 12:00 PM",
+  name: "QMEP Electromechanical and Interior Works LLC",
+  legalName: "QMEP Electromechanical Works LLC",
+  short: "QMEP",
+  phone: "+971 4 229 7339",
+  phoneHref: "tel:+97142297339",
+  mobile: "+971 58 5933214",
+  mobileHref: "tel:+971585933214",
+  fax: "+971 4 229 7449",
+  whatsappHref: "https://wa.me/971585933214",
+  email: "info@qmep.ae",
+  address: "Office 101-519, Hor Al Anz, Deira, P.O. Box 66916, Dubai, UAE",
+  hours: "Mon – Sat, 8:00 AM – 6:00 PM",
+  established: "2007",
 };
 
 export type Service = {
@@ -22,7 +33,6 @@ export type Service = {
   title: string;
   icon: string;
   image: string;
-  imageAlt: string;
   summary: string;
   items: string[];
   cta: string;
@@ -30,132 +40,141 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "free-eye-camp",
-    title: "Free Eye Treatment Camps",
-    icon: "fa-campground",
+    slug: "mechanical",
+    title: "HVAC & Mechanical Systems",
+    icon: "fa-snowflake",
     image: hvac,
-    imageAlt: realPhotos.mithamoinCamp.alt,
-    summary: "Free eye check-up camps for people who cannot afford treatment — in Dhaka and in villages across Bangladesh.",
+    summary: "Design, supply and installation of heating, ventilation and air conditioning systems, including chilled water systems, ventilation and air distribution networks.",
     items: [
-      "Free eye examination by eye specialists",
-      "Vision testing and refraction",
-      "Free medicine and eye drops",
-      "Spectacles for those in need",
-      "Cataract patients selected for free surgery",
-      "Camps held with partner organisations",
+      "MEP Design, 3D Modelling & BIM Coordination",
+      "HVAC & Chilled Water Systems",
+      "Ventilation & Air Distribution Networks",
+      "Smoke Extraction & Stairwell Pressurisation",
+      "Hot Water & Boiler Systems",
+      "Testing, Adjusting & Commissioning (TAB)",
     ],
-    cta: "Join Our Next Camp",
+    cta: "Enquire About HVAC & Mechanical",
   },
   {
-    slug: "cataract-surgery",
-    title: "Free Cataract Surgery",
-    icon: "fa-eye",
+    slug: "electrical",
+    title: "Electrical Systems",
+    icon: "fa-bolt",
     image: electrical,
-    imageAlt: realPhotos.itnaScreening.alt,
-    summary: "Free cataract operations with lens, supported by Dutch-Bangla Bank PLC and our partner eye hospitals.",
+    summary: "Design, supply and installation of power distribution, lighting, emergency lighting, small power, earthing, lightning protection and associated electrical infrastructure.",
     items: [
-      "Free cataract operation with lens (IOL)",
-      "Done at partner eye hospitals",
-      "Pre-operation check-up",
-      "Follow-up after surgery",
-      "Bring NID copy, 1 passport photo and 2 mobile numbers",
-      "Supported by Dutch-Bangla Bank PLC",
+      "Power Distribution Systems",
+      "Lighting & Emergency Lighting Systems",
+      "Central Battery Systems (CBS)",
+      "Small Power & Electrical Infrastructure",
+      "Earthing & Lightning Protection",
+      "Authority Approvals, Testing & Commissioning",
     ],
-    cta: "Apply For Free Surgery",
+    cta: "Enquire About Electrical Systems",
   },
   {
-    slug: "glaucoma-screening",
-    title: "Glaucoma Screening",
-    icon: "fa-search",
+    slug: "plumbing",
+    title: "Plumbing & Drainage Systems",
+    icon: "fa-faucet",
     image: plumbing,
-    imageAlt: realPhotos.baniachong.alt,
-    summary: "Glaucoma steals sight silently. Our screening programmes find it early, when vision can still be saved.",
+    summary: "Installation of domestic water supply, sanitary plumbing, soil and waste drainage, stormwater drainage and associated pumping systems.",
     items: [
-      "Eye pressure (IOP) measurement",
-      "Optic nerve examination",
-      "Screening for people over 40",
-      "Screening for families with glaucoma history",
-      "Referral for treatment",
-      "Screening records kept 2014 – 2019",
+      "Domestic Water Supply Systems",
+      "Sanitary Plumbing & Installations",
+      "Soil & Waste Drainage Systems",
+      "Stormwater Drainage Networks",
+      "Associated Pumping Systems",
+      "Water Storage, Pumping & Hot Water Distribution",
     ],
-    cta: "Book a Screening",
+    cta: "Enquire About Plumbing & Drainage",
   },
   {
-    slug: "free-friday-opd",
-    title: "Anwar Hossain Free Friday OPD",
-    icon: "fa-clinic-medical",
-    image: maintenance,
-    imageAlt: realPhotos.clinic.alt,
-    summary: "A free outpatient eye clinic every Friday, 9 AM to 12 PM, at our Bhuter Goli office in Kalabagan.",
+    slug: "fire-protection",
+    title: "Fire & Life Safety Systems",
+    icon: "fa-fire-extinguisher",
+    image: fire,
+    summary: "Design, supply, installation, testing and commissioning of integrated fire detection, alarm, emergency lighting and firefighting systems.",
     items: [
-      "Every Friday, 9:00 AM – 12:00 PM",
-      "Free eye check-up by doctors",
-      "Cataract, conjunctivitis, pterygium and other cases",
-      "Running since 6 December 2013",
-      "Supported by Anwar Hossain Foundation",
-      "Bhuter Goli office, Kalabagan, Dhaka",
+      "Addressable & Conventional Fire Alarm Systems",
+      "Smoke & Heat Detectors, Call Points & Panels",
+      "Emergency Lighting & Exit Signage",
+      "Fire Pumps, Sprinklers & Fire Hydrants",
+      "Hose Reels & Landing Valves",
+      "Fire Extinguishers & Piping Networks",
     ],
-    cta: "Visit This Friday",
+    cta: "Enquire About Fire & Life Safety",
   },
   {
-    slug: "school-sight-testing",
-    title: "School Sight Testing",
-    icon: "fa-school",
-    image: amc,
-    imageAlt: realPhotos.certificate.alt,
-    summary: "Vision testing for school students, so that poor eyesight does not hold any child back in class.",
+    slug: "elv",
+    title: "ELV, Security & Smart Building",
+    icon: "fa-network-wired",
+    image: elv,
+    summary: "Design, supply, installation, integration, testing and commissioning of ELV, security, communication and smart building solutions.",
     items: [
-      "Eye chart vision testing in schools",
-      "Finding short and long sight early",
-      "Advice for parents and teachers",
-      "Referral for spectacles",
-      "Eye care awareness for students",
-      "Programmes arranged with schools",
+      "IP-Based CCTV Surveillance Systems",
+      "Electronic & Biometric Access Control",
+      "Building Management Systems (BMS)",
+      "Audio & Video Intercom Systems",
+      "Gate Barrier & Vehicle Access Control",
+      "Wi-Fi & Wireless Network Infrastructure",
     ],
-    cta: "Invite Us To Your School",
+    cta: "Enquire About ELV & Smart Systems",
   },
   {
-    slug: "seminars-scholarship",
-    title: "Eye Seminars & Scholarships",
-    icon: "fa-graduation-cap",
-    image: vrf,
-    imageAlt: realPhotos.session.alt,
-    summary: "Eye health seminars on World Sight Day and medical and engineering scholarships for meritorious students.",
+    slug: "interior",
+    title: "Interior Design & Fit-Out",
+    icon: "fa-paint-roller",
+    image: interior,
+    summary: "End-to-end interior design and fit-out solutions, combining creative design, technical expertise and quality workmanship to create functional, contemporary and aesthetically refined spaces.",
     items: [
-      "World Sight Day eye seminars",
-      "Talks at Dhaka National Medical College",
-      "Eye health awareness programmes",
-      "DUS merit scholarship (medical & engineering)",
-      "Scholarship supported by Everway Yarn Dyeing Ltd",
-      "Scholarships reported at AGM 2020",
+      "Concept, Space Planning, 3D & BIM Modelling",
+      "Civil & Architectural Fit-Out Works",
+      "Gypsum Partitions & Decorative Ceilings",
+      "Marble, Stone, Tile, Vinyl & Timber Flooring",
+      "Wall Finishes, Panelling, Cladding & Painting",
+      "Bespoke Joinery & Woodworks",
+      "Commercial & Hospitality Fit-Out with MEP Integration",
     ],
-    cta: "Learn About Scholarships",
+    cta: "Enquire About Interior Fit-Out",
   },
+];
+
+// MEP capabilities across the project lifecycle, worded as in the client's PQ document.
+export const lifecycle = [
+  { icon: "fa-drafting-compass", title: "MEP Design & Engineering", text: "Concept design, detailed engineering, technical drawings, 3D modelling, BIM coordination and design development." },
+  { icon: "fa-stamp", title: "Authority Approvals & Compliance", text: "Preparation and submission of technical documentation, coordination with relevant authorities and securing design and installation approvals." },
+  { icon: "fa-truck-loading", title: "Procurement & Material Supply", text: "Sourcing, technical evaluation, procurement and supply of approved MEP equipment, materials and accessories." },
+  { icon: "fa-sliders-h", title: "Testing, Adjusting & Commissioning", text: "Inspection, testing, system balancing, commissioning and performance verification for operational efficiency and compliance." },
+  { icon: "fa-tasks", title: "Snagging & Defect Rectification", text: "Systematic identification, rectification and closure of outstanding works and defects to achieve completion and handover." },
+  { icon: "fa-clipboard-check", title: "Authority Inspections & Handover", text: "Coordination of authority inspections, technical documentation, required clearances and final project handover." },
+  { icon: "fa-shield-alt", title: "Defects Liability Period (DLP)", text: "Technical assistance, defect rectification and maintenance support throughout the contractual defects liability period." },
+  { icon: "fa-tools", title: "Operation & Maintenance (O&M)", text: "Preventive and corrective maintenance, equipment servicing, system optimization and technical support." },
+  { icon: "fa-calendar-check", title: "Annual Maintenance Contracts (AMC)", text: "Tailored maintenance programmes for the reliability, safety, efficiency and longevity of building services installations." },
 ];
 
 export const whyUs = [
-  { icon: "fa-hand-holding-heart", title: "Completely Free Service", text: "Check-ups, camps and cataract operations are free for poor and needy patients." },
-  { icon: "fa-user-md", title: "Experienced Eye Doctors", text: "Led by eye specialists, including a Professor of Ophthalmology." },
-  { icon: "fa-certificate", title: "Registered Organisation", text: "Government registered — Reg. No. Dha-08926, dated 28-07-2011." },
-  { icon: "fa-hands-helping", title: "Strong Partners", text: "Working with Dutch-Bangla Bank, Lions Eye Hospital, Anwar Hossain Foundation and more." },
-  { icon: "fa-users", title: "Dedicated Members", text: "Doctors, engineers, businessmen and volunteers united for sight." },
-  { icon: "fa-heart", title: "Unite For Sight", text: "Our motto: no one should lose their sight for lack of money." },
+  { icon: "fa-award", title: "Quality Excellence", text: "Maintaining high standards of workmanship, technical compliance and quality assurance at every stage." },
+  { icon: "fa-stopwatch", title: "Speed & Efficiency", text: "Optimizing resources, streamlining processes and adopting proactive execution for timely completion." },
+  { icon: "fa-history", title: "Nearly 20 Years in UAE", text: "Established in 2007 in Dubai, delivering turnkey MEP and interior solutions." },
+  { icon: "fa-handshake", title: "Client Satisfaction", text: "Tailored engineering solutions, accountability, lasting relationships and dependable after-sales support." },
+  { icon: "fa-drafting-compass", title: "Technical Excellence", text: "Experienced engineers, 3D/BIM coordination, skilled workforce and modern construction practices." },
+  { icon: "fa-hard-hat", title: "HSE & Sustainability", text: "Committed to zero harm, safe workplaces, UAE regulatory compliance and environmental responsibility." },
+  { icon: "fa-chart-line", title: "Continuous Improvement", text: "Building a culture of accountability, teamwork, innovation and operational excellence." },
 ];
 
 export const processSteps = [
-  { title: "Contact Us", text: "Call 01611-150748 or come to our Friday OPD at Bhuter Goli, Kalabagan." },
-  { title: "Free Eye Check-up", text: "Our doctors examine your eyes and find out what treatment you need." },
-  { title: "Bring Documents", text: "For surgery bring your NID copy, one passport-size photo and two mobile numbers." },
-  { title: "Free Treatment", text: "Cataract surgery with lens is done free at our partner eye hospitals." },
-  { title: "Follow-Up", text: "We check your eyes again after treatment to make sure you see well." },
+  { title: "Design, BIM & Approvals", text: "Concept design, detailed engineering, 3D modelling, BIM coordination and securing authority design approvals." },
+  { title: "Procurement & Supply", text: "Sourcing, technical evaluation, procurement and supply of approved MEP equipment, materials and accessories." },
+  { title: "Installation & Fit-Out", text: "Coordinated execution of MEP, fire & life safety, ELV and interior fit-out works under strict QA/QC and HSE controls." },
+  { title: "Testing, TAB & Handover", text: "Testing, adjusting and balancing, snagging, defect rectification, authority inspections and final project handover." },
+  { title: "DLP, O&M & AMC Support", text: "Defects Liability Period support, preventive and corrective O&M, and tailored Annual Maintenance Contracts." },
 ];
 
 export const faqs = [
-  { q: "What is Dristy Unnayan Sangstha (DUS)?", a: "DUS is a non-profit organisation in Dhaka, founded in 2010 and registered in 2011 (Reg. No. Dha-08926, 28-07-2011), that gives free eye treatment to poor and needy people." },
-  { q: "Is the treatment really free?", a: "Yes. Eye check-ups at our Friday OPD, eye camps and cataract operations with lens are free for needy patients." },
-  { q: "When is the Free Friday OPD open?", a: "Every Friday from 9:00 AM to 12:00 PM at our office, 4 Circular Road, Bhuter Goli, Kalabagan, Dhaka." },
-  { q: "What do I need for free cataract surgery?", a: "One original NID and a photocopy, one passport-size photo, and two mobile numbers." },
-  { q: "Which hospitals do the surgery?", a: "DUS Eye Hospital (Mohammadpur), Lions Eye Hospital (Agargaon) and Dr. Sahid Eye Hospital (Habiganj)." },
-  { q: "How can I become a member or volunteer?", a: "Call us at 01611-150748 or email dristyunnayan@gmail.com. Doctors, students and anyone who wants to help are welcome." },
-  { q: "How can I donate?", a: "Contact us by phone or email. Every donation helps restore someone's sight." },
+  { q: "What services does QMEP provide?", a: "QMEP Electromechanical and Interior Works LLC delivers turnkey MEP services (HVAC, electrical, plumbing, drainage, smoke management, hot water & boilers), Fire & Life Safety systems, ELV, Security & BMS systems, Interior Design & Fit-Out works, plus DLP, O&M and Annual Maintenance Contracts (AMC)." },
+  { q: "When was QMEP established?", a: "QMEP was established in 2007 in Dubai, UAE, and brings nearly 20 years of industry experience delivering turnkey MEP solutions for construction and development projects." },
+  { q: "Which project sectors do you serve?", a: "We deliver MEP and interior fit-out solutions across healthcare, cultural heritage, residential developments, commercial and retail spaces, hospitality and restaurants, and industrial developments across the UAE." },
+  { q: "Does QMEP cover the full project lifecycle?", a: "Yes. We cover concept design, 3D/BIM coordination and authority approvals through procurement, installation, testing, adjusting and commissioning (TAB), snagging, authority inspections, handover, DLP, O&M and AMC." },
+  { q: "How do you manage Quality, HSE and Sustainability?", a: "QMEP operates under formal Quality, HSE and Sustainability Policies led by management, with dedicated QA/QC Engineers and HSE Officers ensuring UAE regulatory compliance, defect prevention, zero-harm workplaces and sustainable construction practices." },
+  { q: "Which areas of the UAE do you operate in?", a: "Headquartered in Deira, Dubai (Office 101-519, Hor Al Anz), we execute MEP and interior fit-out projects across Dubai, Abu Dhabi and the wider UAE." },
+  { q: "How can I request a quotation or pre-qualification proposal?", a: "Submit your project requirements via our website quotation form, call our Dubai office on +971 4 229 7339, or reach us on WhatsApp at +971 58 5933214." },
 ];

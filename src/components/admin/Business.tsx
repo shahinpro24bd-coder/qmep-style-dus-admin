@@ -1,29 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { adminDb } from "@/lib/admin.functions";
-import { services } from "@/lib/site";
-import { company } from "@/lib/site";
-import { bdt, invoiceTotal, isOverdue, monthlyIncome } from "@/lib/business";
+import { supabase } from "@/integrations/supabase/client";
+import { aed, invoiceTotal, isOverdue, monthlyIncome } from "@/lib/business";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
 type Field = { key: string; label: string; type?: "text" | "date" | "number" | "textarea" | "select"; options?: string[]; required?: boolean; wide?: boolean };
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-/** Minimal query helper backed by the admin server function. */
-type DbArgs = { table: "site_content" | "quote_requests" | "customers" | "amc_contracts" | "jobs" | "invoices"; op: "select" | "insert" | "update" | "delete" | "upsert"; values?: unknown; id?: string; order?: string };
-const run = async (args: DbArgs) => {
-  const r = await adminDb({ data: args });
-  return { data: r.data as any, error: r.error ? { message: r.error } : null };
-};
-const db = {
-  from: (table: any) => ({
-    select: (_cols?: string) => ({ order: (order: string, _o?: unknown) => run({ table, op: "select", order }) }),
-    insert: (values: unknown) => run({ table, op: "insert", values }),
-    update: (values: unknown) => ({ eq: (_c: string, id: string) => run({ table, op: "update", values, id }) }),
-    delete: () => ({ eq: (_c: string, id: string) => run({ table, op: "delete", id }) }),
-  }),
-};
-export const adminTable = db;
+const db = supabase as any;
 
 export function useTable(table: string, order = "created_at") {
   const [rows, setRows] = useState<Row[]>([]);
@@ -128,10 +112,10 @@ export function Contracts() {
   return <CrudTable title="AMC Contracts" table="amc_contracts" {...t} defaults={{ status: "active", visits_per_year: 4, plan: "Standard" }}
     fields={[{ key: "customer_name", label: "Customer", required: true }, { key: "property", label: "Property / building" }, { key: "plan", label: "Plan", type: "select", options: ["Basic", "Standard", "Premium", "Custom"] },
       { key: "start_date", label: "Start date", type: "date" }, { key: "end_date", label: "End (renewal) date", type: "date" }, { key: "next_visit", label: "Next visit", type: "date" },
-      { key: "visits_per_year", label: "Visits per year", type: "number" }, { key: "amount", label: "Contract value (BDT)", type: "number" }, { key: "status", label: "Status", type: "select", options: ["active", "expired", "cancelled"] }, { key: "notes", label: "Notes", type: "textarea" }]}
+      { key: "visits_per_year", label: "Visits per year", type: "number" }, { key: "amount", label: "Contract value (AED)", type: "number" }, { key: "status", label: "Status", type: "select", options: ["active", "expired", "cancelled"] }, { key: "notes", label: "Notes", type: "textarea" }]}
     badge={(r) => (r.status === "active" && r.end_date && r.end_date <= soon ? "table-warning" : undefined)}
     columns={[{ label: "Customer", render: (r) => <strong>{r.customer_name}</strong> }, { label: "Property", render: (r) => r.property }, { label: "Plan", render: (r) => r.plan },
-      { label: "Period", render: (r) => `${r.start_date ?? "?"} → ${r.end_date ?? "?"}` }, { label: "Next visit", render: (r) => r.next_visit }, { label: "Value", render: (r) => bdt(Number(r.amount) || 0) },
+      { label: "Period", render: (r) => `${r.start_date ?? "?"} → ${r.end_date ?? "?"}` }, { label: "Next visit", render: (r) => r.next_visit }, { label: "Value", render: (r) => aed(Number(r.amount) || 0) },
       { label: "Status", render: (r) => <>{pill(r.status, { active: "success", expired: "danger", cancelled: "secondary" })}{r.status === "active" && r.end_date && r.end_date <= soon && <small className="d-block text-danger">Renewal due</small>}</> }]} />;
 }
 
@@ -139,7 +123,7 @@ export function Jobs() {
   const t = useTable("jobs", "scheduled_date");
   return <CrudTable title="Jobs & Technicians" table="jobs" {...t} defaults={{ status: "scheduled", priority: "normal", scheduled_date: today() }}
     fields={[{ key: "title", label: "Job title", required: true }, { key: "customer_name", label: "Customer" }, { key: "location", label: "Location" },
-      { key: "service", label: "Service", type: "select", options: [...services.map((s) => s.title), "Other"] }, { key: "technician", label: "Technician" },
+      { key: "service", label: "Service", type: "select", options: ["HVAC", "Electrical", "Plumbing", "MEP Maintenance", "AMC visit", "VRF", "Other"] }, { key: "technician", label: "Technician" },
       { key: "scheduled_date", label: "Date", type: "date" }, { key: "scheduled_time", label: "Time", type: "text" }, { key: "priority", label: "Priority", type: "select", options: ["low", "normal", "urgent"] },
       { key: "status", label: "Status", type: "select", options: ["scheduled", "in progress", "completed", "cancelled"] }, { key: "notes", label: "Notes", type: "textarea" }]}
     badge={(r) => (r.priority === "urgent" && r.status !== "completed" ? "table-danger" : undefined)}
@@ -155,8 +139,8 @@ export function Invoices() {
     const { error } = await db.from("invoices").update({ status: "paid", paid_date: today() }).eq("id", r.id);
     if (error) toast.error(error.message); else t.load();
   };
-  return <CrudTable title="Invoices" table="invoices" {...t} defaults={{ invoice_no: next, status: "unpaid", vat_percent: 0, issue_date: today() }}
-    fields={[{ key: "invoice_no", label: "Invoice no.", required: true }, { key: "customer_name", label: "Customer", required: true }, { key: "amount", label: "Amount before VAT (BDT)", type: "number" },
+  return <CrudTable title="Invoices" table="invoices" {...t} defaults={{ invoice_no: next, status: "unpaid", vat_percent: 5, issue_date: today() }}
+    fields={[{ key: "invoice_no", label: "Invoice no.", required: true }, { key: "customer_name", label: "Customer", required: true }, { key: "amount", label: "Amount before VAT (AED)", type: "number" },
       { key: "vat_percent", label: "VAT %", type: "number" }, { key: "issue_date", label: "Issue date", type: "date" }, { key: "due_date", label: "Due date", type: "date" },
       { key: "status", label: "Status", type: "select", options: ["unpaid", "paid", "cancelled"] }, { key: "paid_date", label: "Paid date", type: "date" }, { key: "description", label: "Description", type: "textarea" }]}
     badge={(r) => (isOverdue(r as never) ? "table-danger" : undefined)}
@@ -165,7 +149,7 @@ export function Invoices() {
       {r.status === "unpaid" && <button className="btn btn-sm btn-outline-success me-1" onClick={() => markPaid(r)}>Mark paid</button>}
     </>}
     columns={[{ label: "No.", render: (r) => <strong>{r.invoice_no}</strong> }, { label: "Customer", render: (r) => r.customer_name }, { label: "Issued", render: (r) => r.issue_date },
-      { label: "Due", render: (r) => <>{r.due_date}{isOverdue(r as never) && <small className="d-block text-danger">Overdue</small>}</> }, { label: "Total (incl. VAT)", render: (r) => bdt(invoiceTotal(r as never)) },
+      { label: "Due", render: (r) => <>{r.due_date}{isOverdue(r as never) && <small className="d-block text-danger">Overdue</small>}</> }, { label: "Total (incl. VAT)", render: (r) => aed(invoiceTotal(r as never)) },
       { label: "Status", render: (r) => pill(r.status, { paid: "success", unpaid: "warning", cancelled: "secondary" }) }]} />;
 }
 
@@ -175,9 +159,9 @@ function printInvoice(r: Row) {
   const amt = Number(r.amount) || 0, vat = invoiceTotal(r as never) - amt;
   const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   w.document.write(`<html><head><title>${esc(r.invoice_no)}</title><style>body{font-family:sans-serif;padding:40px;color:#222}table{width:100%;border-collapse:collapse;margin-top:24px}td,th{border:1px solid #ccc;padding:8px;text-align:left}.r{text-align:right}</style></head><body>
-  <h2>${esc(company.name)}</h2><p>${esc(company.address)} · Tel: ${esc(company.phone)} · ${esc(company.email)} · Reg. No. Dha-08926</p><h3>INVOICE ${esc(r.invoice_no)}</h3>
+  <h2>QMEP Electromechanical and Interior Works LLC</h2><p>Office 101-519, Hor Al Anz, Deira, P.O. Box 66916, Dubai, UAE · Tel: +971 4 229 7339 · Mob: +971 58 5933214 · DED License No. 597867</p><h3>TAX INVOICE ${esc(r.invoice_no)}</h3>
   <p><b>Bill to:</b> ${esc(r.customer_name)}<br><b>Date:</b> ${esc(r.issue_date)} &nbsp; <b>Due:</b> ${esc(r.due_date)}</p>
-  <table><tr><th>Description</th><th class="r">Amount (BDT)</th></tr><tr><td>${esc(r.description)}</td><td class="r">${amt.toFixed(2)}</td></tr>
+  <table><tr><th>Description</th><th class="r">Amount (AED)</th></tr><tr><td>${esc(r.description)}</td><td class="r">${amt.toFixed(2)}</td></tr>
   <tr><td class="r">VAT ${esc(r.vat_percent)}%</td><td class="r">${vat.toFixed(2)}</td></tr><tr><th class="r">Total</th><th class="r">${invoiceTotal(r as never).toFixed(2)}</th></tr></table>
   <p>Status: ${esc(r.status).toUpperCase()}</p><script>window.print()</script></body></html>`);
   w.document.close();
@@ -193,7 +177,7 @@ export function Reports() {
   const overdue = inv.filter((i) => isOverdue(i as never)).length;
   const max = Math.max(1, ...months.map(([, v]) => v));
   const cards: [string, string, string][] = [
-    ["Income received", bdt(paid), "fa-coins"], ["Outstanding", bdt(due), "fa-hourglass-half"], ["Overdue invoices", String(overdue), "fa-exclamation-triangle"],
+    ["Income received", aed(paid), "fa-coins"], ["Outstanding", aed(due), "fa-hourglass-half"], ["Overdue invoices", String(overdue), "fa-exclamation-triangle"],
     ["Active AMC contracts", String(amc.filter((a) => a.status === "active").length), "fa-file-contract"],
     ["Open jobs", String(jobs.filter((j) => j.status === "scheduled" || j.status === "in progress").length), "fa-wrench"],
     ["Jobs completed", String(jobs.filter((j) => j.status === "completed").length), "fa-check-circle"],
@@ -212,7 +196,7 @@ export function Reports() {
           <div key={m} className="d-flex align-items-center gap-3 mb-2">
             <span style={{ width: 70 }}>{m}</span>
             <div className="flex-grow-1 bg-light" style={{ height: 22 }}><div className="bg-primary h-100" style={{ width: `${(v / max) * 100}%` }}></div></div>
-            <strong style={{ width: 140 }} className="text-end">{bdt(v)}</strong>
+            <strong style={{ width: 140 }} className="text-end">{aed(v)}</strong>
           </div>
         ))}
       </div>

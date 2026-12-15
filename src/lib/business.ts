@@ -20,4 +20,4 @@ export function monthlyIncome(list: InvoiceLike[]) {
   return out;
 }
 
-export const bdt = (n: number) => `৳ ${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+export const aed = (n: number) => `AED ${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

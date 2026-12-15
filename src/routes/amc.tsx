@@ -4,13 +4,17 @@ import { AmcPage } from "@/components/site/pages/AmcPage";
 export const Route = createFileRoute("/amc")({
   head: () => ({
     meta: [
-      { title: "Free Cataract Surgery & Partner Hospitals | DUS Dhaka" },
-      { name: "description", content: "Free cataract surgery with lens, funded by Dutch-Bangla Bank PLC, at DUS Eye Hospital, Lions Eye Hospital and Dr. Sahid Eye Hospital." },
-      { property: "og:title", content: "Free Cataract Surgery | DUS Dhaka" },
-      { property: "og:description", content: "Free cataract operation with lens for poor patients." },
+      { title: "DLP, O&M & AMC Packages | QMEP Electromechanical Works LLC" },
+      { name: "description", content: "Defects Liability Period (DLP) support, preventive and corrective Operation & Maintenance (O&M) and tailored Annual Maintenance Contracts (AMC) in Dubai and across the UAE." },
+      { property: "og:title", content: "DLP, O&M & Annual Maintenance Contracts | QMEP" },
+      { property: "og:description", content: "Tailored maintenance programmes ensuring reliability, safety, efficiency and longevity of building services." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: AmcPage,
+  component: Amc,
 });
+
+function Amc() {
+  return <AmcPage />;
+}

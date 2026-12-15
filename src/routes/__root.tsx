@@ -15,34 +15,22 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteLayout } from "@/components/site/Layout";
 import { useRouterState } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
-import { getLang } from "@/lib/lang.functions";
-import { LangProvider, useT } from "@/lib/i18n";
-import { ContentProvider } from "@/lib/editable";
-import { getPublicSiteContent } from "@/lib/content.functions";
-import { AuthSessionProvider } from "@lovable.dev/lovable-auth-js";
-import { createServerFn } from "@tanstack/react-start";
-import { lovable } from "@/integrations/lovable-client";
-
-const getClientSessionFn = createServerFn({ method: "GET" }).handler(async () => {
-  const { getRequest, setResponseHeader } = await import("@tanstack/react-start/server");
-  const { lovable: lovableServer } = await import("@/integrations/lovable.server");
-  setResponseHeader("Cache-Control", "private, no-store");
-  const request = getRequest();
-  return request ? lovableServer.auth.getClientSession({ request }) : null;
-});
+import { applyContent } from "@/lib/cms";
+import { getSiteContent } from "@/lib/cms.functions";
+import type { SiteContent } from "@/lib/cms";
+import { preloadSiteImages } from "@/lib/preload-images";
 
 function NotFoundComponent() {
-  const tr = useT();
   return (
     <div className="band py-5">
       <div className="container text-center">
         <div className="row justify-content-center">
           <div className="col-lg-6">
             <i className="bi bi-exclamation-triangle display-1 text-primary"></i>
-            <h1 className="display-1">{tr("404")}</h1>
-            <h1 className="mb-4">{tr("Page Not Found")}</h1>
-            <p className="mb-4">{tr("The page you're looking for doesn't exist or has been moved.")}</p>
-            <Link className="btn btn-primary py-3 px-5" to="/">{tr("Go Back To Home")}</Link>
+            <h1 className="display-1">404</h1>
+            <h1 className="mb-4">Page Not Found</h1>
+            <p className="mb-4">The page you're looking for doesn't exist or has been moved.</p>
+            <Link className="btn btn-primary py-3 px-5" to="/">Go Back To Home</Link>
           </div>
         </div>
       </div>
@@ -93,38 +81,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dristy Unnayan Sangstha (DUS) Dhaka | Free Eye Treatment" },
-      { name: "description", content: "Free eye camps, free cataract surgery, glaucoma screening and Free Friday OPD for poor people in Dhaka, Bangladesh." },
+      { title: "QMEP Electromechanical and Interior Works LLC | Where Quality Meets Speed" },
+      { name: "description", content: "Established in 2007 in Dubai, QMEP delivers turnkey MEP, Fire & Life Safety, ELV/BMS and Interior Fit-Out solutions across the UAE." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+
+
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&family=Teko:wght@400;500;600&display=swap" },
-      { rel: "stylesheet", href: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" },
-      { rel: "stylesheet", href: "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" },
-      { rel: "stylesheet", href: "/vendor/animate.min.css" },
-      { rel: "stylesheet", href: "/vendor/bootstrap.min.css" },
-      { rel: "stylesheet", href: "/vendor/template.css" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" },
+      { rel: "stylesheet", href: "/vendor/google-fonts.css" },
+      { rel: "stylesheet", href: "/vendor/font-awesome.css" },
+      { rel: "stylesheet", href: "/vendor/bootstrap-icons.css" },
+      { rel: "stylesheet", href: "/vendor/animate.min.css?v=2" },
+      { rel: "stylesheet", href: "/vendor/bootstrap.min.css?v=2" },
+      { rel: "stylesheet", href: "/vendor/template.css?v=2" },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
-  headers: () => ({ "Cache-Control": "private, no-store" }),
-  beforeLoad: async () => ({
-    session: await getClientSessionFn().catch((error) => {
-      console.error("Failed to load the session", error);
-      return null;
-    }),
-  }),
-  // Language and public content are loaded on the server so the first paint is complete.
-  loader: async () => {
-    const [lang, content] = await Promise.all([getLang(), getPublicSiteContent()]);
-    return { lang, content };
-  },
-  staleTime: Infinity,
+  // A dropped connection (e.g. while the preview reloads) must not blank the site: fall back to built-in content.
+  loader: () => getSiteContent().catch((): SiteContent => ({})),
+  staleTime: 5 * 60_000,
   shouldReload: false,
   shellComponent: RootShell,
   component: RootComponent,
@@ -133,9 +114,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
-  const lang = useRouterState({ select: (s) => (s.matches[0]?.loaderData as { lang?: string } | undefined)?.lang ?? "en" });
   return (
-    <html lang={lang}>
+    <html lang="en">
       <head>
         <HeadContent />
       </head>
@@ -148,30 +128,33 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient, session } = Route.useRouteContext();
-  const { lang, content } = Route.useLoaderData();
+  const { queryClient } = Route.useRouteContext();
+  const content = Route.useLoaderData();
+  applyContent(content);
+  useEffect(() => {
+    const extra = JSON.stringify(content ?? {}).match(/\/api\/public\/img\/[\w.-]+/g) ?? [];
+    preloadSiteImages(Array.from(new Set(extra)));
+  }, [content]);
   const router = useRouter();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const bare = pathname === "/auth" || pathname.startsWith("/admin");
   useEffect(() => {
     // Fetch every main page's code up front so menu clicks open instantly.
-    const pages = ["/", "/about", "/services", "/projects", "/amc", "/industries", "/journey", "/contact"] as const;
+    const pages = ["/", "/about", "/services", "/projects", "/careers", "/amc", "/industries", "/contact"] as const;
     const t = setTimeout(() => {
       pages.forEach((to) => router.preloadRoute({ to }).catch(() => {}));
     }, 300);
     return () => clearTimeout(t);
   }, [router]);
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const bare = path.startsWith("/admin") || path.startsWith("/auth");
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthSessionProvider client={lovable.auth} session={session}>
-      <ContentProvider value={content}>
-        <LangProvider initial={lang}>
-          {bare ? <Outlet /> : <SiteLayout><Outlet /></SiteLayout>}
-          <Toaster richColors position="top-center" />
-        </LangProvider>
-      </ContentProvider>
-      </AuthSessionProvider>
+      {bare ? <Outlet /> : (
+        <SiteLayout>
+          <Outlet />
+        </SiteLayout>
+      )}
+      <Toaster richColors position="top-center" />
     </QueryClientProvider>
   );
 }

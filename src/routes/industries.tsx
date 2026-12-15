@@ -4,13 +4,17 @@ import { IndustriesPage } from "@/components/site/pages/IndustriesPage";
 export const Route = createFileRoute("/industries")({
   head: () => ({
     meta: [
-      { title: "Who We Serve | Dristy Unnayan Sangstha (DUS) Dhaka" },
-      { name: "description", content: "DUS serves poor patients, elderly people, school children, villagers and medical students across Bangladesh." },
-      { property: "og:title", content: "Who We Serve | DUS Dhaka" },
-      { property: "og:description", content: "Free eye care for people who need it most." },
+      { title: "Industries We Serve | QMEP Electromechanical and Interior Works LLC" },
+      { name: "description", content: "Turnkey MEP and interior fit-out solutions across healthcare, residential, hospitality, cultural heritage, commercial, retail and industrial developments in the UAE." },
+      { property: "og:title", content: "Industries We Serve | QMEP" },
+      { property: "og:description", content: "Multidisciplinary MEP and fit-out expertise tailored to every UAE sector." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: IndustriesPage,
+  component: Industries,
 });
+
+function Industries() {
+  return <IndustriesPage />;
+}

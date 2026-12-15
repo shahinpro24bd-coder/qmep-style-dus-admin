@@ -1,28 +1,20 @@
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { adminTable as supabase } from "@/components/admin/Business";
-import { adminLogout, changeAdminCredentials } from "@/lib/admin.functions";
+import { supabase } from "@/integrations/supabase/client";
+import { defaults, savedFaqs, savedServices, type CmsCompany, type CmsFaq, type CmsService } from "@/lib/cms";
 import type { Tables } from "@/integrations/supabase/types";
 import { Customers, Contracts, Jobs, Invoices, Reports } from "@/components/admin/Business";
-import { services as siteServices, faqs as siteFaqs } from "@/lib/site";
-import { settingFields } from "@/lib/content-schema";
-import { FAQ_LIST_KEY, faqList, imageKey, type ContentMap, type FaqItem } from "@/lib/content";
-import { loadContent, saveContent, textValue, uploadImage, withText } from "@/lib/admin-content";
-import { claimFirstAdmin, getAdminStatus } from "@/lib/content.functions";
-import { bn } from "@/lib/bn";
+import { services as siteServices } from "@/lib/site";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
-      { title: "Admin Panel | Dristy Unnayan Sangstha (DUS)" },
-      { name: "description", content: "Manage DUS website content and visitor requests." },
+      { title: "Admin Panel | QMEP Electromechanical LLC" },
+      { name: "description", content: "Manage QMEP website content and quote requests." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Admin Panel | DUS" },
-      { property: "og:description", content: "DUS website admin panel." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:title", content: "Admin Panel | QMEP" },
+      { property: "og:description", content: "QMEP website admin panel." },
     ],
   }),
   component: AdminPage,
@@ -30,56 +22,58 @@ export const Route = createFileRoute("/_authenticated/admin")({
 
 type Tab = "dashboard" | "company" | "services" | "faqs" | "quotes" | "account" | "customers" | "amc" | "jobs" | "invoices" | "reports";
 
-export const sitePages = [
-  { key: "home", name: "Home", path: "/", icon: "fa-home", desc: "Slideshow, about, services, process, FAQ" },
-  { key: "about", name: "About", path: "/about", icon: "fa-info-circle", desc: "Our story, founder and chairman" },
-  { key: "services", name: "Services", path: "/services", icon: "fa-hand-holding-medical", desc: "All services overview" },
-  { key: "amc", name: "Free Surgery", path: "/amc", icon: "fa-procedures", desc: "Free cataract surgery" },
-  { key: "projects", name: "Activities", path: "/projects", icon: "fa-project-diagram", desc: "Our eye care activities" },
-  { key: "journey", name: "Our Journey", path: "/journey", icon: "fa-route", desc: "AGM records and our journey" },
-  { key: "industries", name: "Who We Serve", path: "/industries", icon: "fa-users", desc: "People we serve" },
-  { key: "contact", name: "Contact", path: "/contact", icon: "fa-envelope", desc: "Contact details and form" },
-  ...siteServices.map((s) => ({ key: `service-${s.slug}`, name: s.title, path: `/services/${s.slug}`, icon: s.icon, desc: "Service detail page" })),
+const sitePages = [
+  { key: "home", name: "Home", path: "/", icon: "fa-home", desc: "Hero slides, about, services, process, FAQ", edit: true },
+  { key: "about", name: "About", path: "/about", icon: "fa-info-circle", desc: "Company story and values", edit: true },
+  { key: "services", name: "Services", path: "/services", icon: "fa-tools", desc: "All services overview", edit: true },
+  { key: "amc", name: "AMC", path: "/amc", icon: "fa-file-contract", desc: "Annual maintenance contracts", edit: true },
+  { key: "projects", name: "Projects", path: "/projects", icon: "fa-project-diagram", desc: "Project showcase", edit: true },
+  { key: "careers", name: "Careers", path: "/careers", icon: "fa-briefcase", desc: "Open positions and career applications", edit: true },
+  { key: "industries", name: "Industries", path: "/industries", icon: "fa-industry", desc: "Industries we serve", edit: true },
+  { key: "contact", name: "Contact", path: "/contact", icon: "fa-envelope", desc: "Contact details and form", edit: true },
+  ...siteServices.map((s) => ({ key: `service-${s.slug}`, name: s.title, path: `/services/${s.slug}`, icon: s.icon, desc: "Service detail page", edit: true })),
 ];
-
-type FaqDraft = { q: string; a: string; qBn: string; aBn: string };
+const companyFields: { key: keyof CmsCompany; label: string }[] = [
+  { key: "name", label: "Company name" },
+  { key: "phone", label: "Phone (shown)" },
+  { key: "phoneHref", label: "Phone link (tel:+971...)" },
+  { key: "whatsappHref", label: "WhatsApp link (https://wa.me/...)" },
+  { key: "email", label: "Email" },
+  { key: "address", label: "Address" },
+  { key: "hours", label: "Working hours" },
+];
 
 function AdminPage() {
   const nav = useNavigate();
   const router = useRouter();
-  const status = useServerFn(getAdminStatus);
-  const claim = useServerFn(claimFirstAdmin);
-  const [access, setAccess] = useState<"loading" | "ok" | "denied" | "claim">("loading");
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const [tab, setTab] = useState<Tab>("dashboard");
-  const [saved, setSaved] = useState<ContentMap>({});
-  const [draft, setDraft] = useState<ContentMap>({});
-  const [faqs, setFaqs] = useState<FaqDraft[]>([]);
-  const [faqDirty, setFaqDirty] = useState(false);
+  const [company, setCompany] = useState<CmsCompany>({ ...defaults.company });
+  const [services, setServices] = useState<CmsService[]>(defaults.services.map((s) => ({ ...s })));
+  const [faqs, setFaqs] = useState<CmsFaq[]>(defaults.faqs.map((f) => ({ ...f })));
   const [quotes, setQuotes] = useState<Tables<"quote_requests">[]>([]);
+  const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
-  const dirty = Object.keys(draft).length > 0 || faqDirty;
 
-  const loadAll = async () => {
-    const content = await loadContent();
-    setSaved(content);
-    setDraft({});
-    setFaqDirty(false);
-    setFaqs(faqList(content, siteFaqs).map((f) => {
-      const q = textValue(content, {}, f.q), a = textValue(content, {}, f.a);
-      return { q: q.en, a: a.en, qBn: q.bn, aBn: a.bn };
-    }));
-    const q = await supabase.from("quote_requests").select("*").order("created_at", { ascending: false });
-    setQuotes(q.data ?? []);
-  };
-
-  const check = async () => {
-    try {
-      const s = await status();
-      if (s.isAdmin) { setAccess("ok"); await loadAll(); }
-      else setAccess(s.canClaim ? "claim" : "denied");
-    } catch { setAccess("denied"); }
-  };
-  useEffect(() => { void check(); }, []);
+  useEffect(() => {
+    (async () => {
+      const { data: u } = await supabase.auth.getUser();
+      const { data: ok } = await supabase.rpc("has_role", { _user_id: u.user!.id, _role: "admin" });
+      setIsAdmin(!!ok);
+      if (!ok) return;
+      const { data } = await supabase.from("site_content").select("key, value");
+      for (const r of data ?? []) {
+        if (r.key === "company") setCompany({ ...defaults.company, ...(r.value as object) });
+        if (r.key === "services") {
+          const saved = savedServices(r.value);
+          if (saved) setServices(defaults.services.map((d) => ({ ...d, ...(saved.find((s) => s.slug === d.slug) ?? {}) })));
+        }
+        if (r.key === "faqs") { const f = savedFaqs(r.value); if (f) setFaqs(f); }
+      }
+      const q = await supabase.from("quote_requests").select("*").order("created_at", { ascending: false });
+      setQuotes(q.data ?? []);
+    })();
+  }, []);
 
   useEffect(() => {
     const h = (e: BeforeUnloadEvent) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } };
@@ -87,56 +81,53 @@ function AdminPage() {
     return () => window.removeEventListener("beforeunload", h);
   }, [dirty]);
 
-  const setText = (d: string, lang: "en" | "bn", v: string) => setDraft((x) => withText(saved, x, d, lang, v));
-  const tv = (d: string) => textValue(saved, draft, d);
+  const touch = () => setDirty(true);
 
   const save = async () => {
     setSaving(true);
-    try {
-      const out: ContentMap = { ...draft };
-      if (faqDirty) {
-        const list: FaqItem[] = faqs.filter((f) => f.q.trim()).map((f) => ({ q: f.q.trim(), a: f.a.trim() }));
-        out[FAQ_LIST_KEY] = { en: JSON.stringify(list), bn: "", kind: "json" };
-        // Each question's Bangla is stored against its English text.
-        for (const f of faqs) {
-          if (!f.q.trim()) continue;
-          out[`text:${f.q.trim()}`] = { en: f.q.trim(), bn: f.qBn.trim() || (bn[f.q.trim()] ?? ""), kind: "text" };
-          out[`text:${f.a.trim()}`] = { en: f.a.trim(), bn: f.aBn.trim() || (bn[f.a.trim()] ?? ""), kind: "text" };
-        }
-      }
-      await saveContent(out);
-      await loadAll();
-      toast.success("Saved! Changes are live on the website.");
-      await router.invalidate();
-    } catch (e) {
-      toast.error("Could not save: " + (e instanceof Error ? e.message : ""));
-    } finally { setSaving(false); }
+    const now = new Date().toISOString();
+    const { error } = await supabase.from("site_content").upsert([
+      { key: "company", value: company, updated_at: now },
+      { key: "services", value: services, updated_at: now },
+      { key: "faqs", value: faqs.filter((f) => f.q.trim()), updated_at: now },
+    ] as never);
+    setSaving(false);
+    if (error) { toast.error("Could not save: " + error.message); return; }
+    setDirty(false);
+    toast.success("Saved! Changes are live on the website.");
+    router.invalidate();
   };
 
-  const upload = async (field: string, file: File) => {
-    try {
-      const url = await uploadImage(file, field);
-      setDraft((x) => ({ ...x, [imageKey(field)]: { en: url, bn: url, kind: "image" } }));
-      toast.success("Image uploaded — click Save to publish.");
-    } catch (e) { toast.error("Upload failed: " + (e instanceof Error ? e.message : "")); }
+  const upload = async (idx: number, file: File) => {
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const name = `${services[idx]!.slug}-${Date.now()}.${ext}`;
+    const { error } = await supabase.storage.from("site-images").upload(name, file, { contentType: file.type, cacheControl: "31536000" });
+    if (error) { toast.error("Upload failed: " + error.message); return; }
+    setServices((s) => s.map((x, i) => (i === idx ? { ...x, image: `/api/public/img/${name}` } : x)));
+    touch();
+    toast.success("Image uploaded — click Save to publish.");
   };
 
   const signOut = async () => {
     if (dirty && !confirm("You have unsaved changes. Sign out anyway?")) return;
-    await adminLogout();
-    await router.invalidate();
-    void nav({ to: "/auth", replace: true });
+    await supabase.auth.signOut();
+    nav({ to: "/auth", replace: true });
   };
 
-  const updateQuote = async (id: string, patch: { notes?: string; follow_up_date?: string | null; status?: string }) => {
+  const updateQuote = async (id: string, patch: { notes?: string; follow_up_date?: string | null }) => {
     const { error } = await supabase.from("quote_requests").update(patch).eq("id", id);
     if (error) { toast.error(error.message); return; }
     setQuotes((q) => q.map((x) => (x.id === id ? { ...x, ...patch } : x)));
     toast.success("Updated");
   };
   const saveCustomer = async (q: Tables<"quote_requests">) => {
-    const { error } = await supabase.from("customers").insert({ name: q.name, company: q.company, phone: q.phone, email: q.email, address: q.location, notes: `From request: ${q.service}` });
-    if (error) toast.error(error.message); else toast.success("Saved to customers");
+    const { error } = await supabase.from("customers").insert({ name: q.name, company: q.company, phone: q.phone, email: q.email, address: q.location, notes: `From quote: ${q.service}` });
+    if (error) toast.error(error.message); else toast.success("Added to customers");
+  };
+  const setQuoteStatus = async (id: string, status: string) => {
+    const { error } = await supabase.from("quote_requests").update({ status }).eq("id", id);
+    if (error) { toast.error(error.message); return; }
+    setQuotes((q) => q.map((x) => (x.id === id ? { ...x, status } : x)));
   };
   const deleteQuote = async (id: string) => {
     if (!confirm("Delete this request?")) return;
@@ -145,67 +136,36 @@ function AdminPage() {
     setQuotes((q) => q.filter((x) => x.id !== id));
   };
 
-  if (access === "loading") return <div className="p-5 text-center">Loading…</div>;
-  if (access === "claim") return (
-    <div className="p-5 text-center">
-      <h3>Set up the administrator</h3>
-      <p className="text-muted">No administrator exists yet. Make this account the website administrator.</p>
-      <button className="btn btn-primary mt-2" onClick={async () => {
-        try { await claim(); toast.success("You are now the administrator."); setAccess("loading"); await check(); }
-        catch { toast.error("Could not set up the administrator."); void check(); }
-      }}>Make me the administrator</button>
-      <div><button className="btn btn-link mt-3" onClick={() => void signOut()}>Sign out</button></div>
-    </div>
-  );
-  if (access === "denied") return (
-    <div className="p-5 text-center"><h3>No admin access</h3><p className="text-muted">This account is not the website administrator.</p><button className="btn btn-primary mt-3" onClick={() => void signOut()}>Sign out</button></div>
+  if (isAdmin === null) return <div className="p-5 text-center">Loading…</div>;
+  if (!isAdmin) return (
+    <div className="p-5 text-center"><h3>No admin access</h3><button className="btn btn-primary mt-3" onClick={signOut}>Sign out</button></div>
   );
 
   const newCount = quotes.filter((q) => q.status === "new").length;
   const tabs: [Tab, string, string][] = [
     ["dashboard", "Dashboard", "fa-th-large"],
-    ["quotes", `Requests${newCount ? ` (${newCount})` : ""}`, "fa-inbox"],
+    ["quotes", `Quote Requests${newCount ? ` (${newCount})` : ""}`, "fa-inbox"],
     ["customers", "Customers", "fa-users"],
-    ["amc", "Contracts", "fa-file-contract"],
+    ["amc", "AMC Contracts", "fa-file-contract"],
     ["jobs", "Jobs", "fa-wrench"],
     ["invoices", "Invoices", "fa-file-invoice-dollar"],
     ["reports", "Reports", "fa-chart-bar"],
     ["company", "Contact Info", "fa-building"],
-    ["services", "Services", "fa-hand-holding-medical"],
+    ["services", "Services", "fa-tools"],
     ["faqs", "FAQs", "fa-question-circle"],
     ["account", "Account", "fa-user-cog"],
   ];
-
-  const pair = (d: string, label: string, rows = 1) => {
-    const v = tv(d);
-    const id = `f-${d.replace(/[^A-Za-z0-9]/g, "").slice(0, 40)}-${d.length}`;
-    return (
-      <div className="row g-2 mb-3">
-        <div className="col-md-6">
-          <label className="form-label small mb-1" htmlFor={`${id}-en`}>{label} (English)</label>
-          {rows > 1 ? <textarea className="form-control" rows={rows} id={`${id}-en`} value={v.en} onChange={(e) => setText(d, "en", e.target.value)} />
-            : <input className="form-control" id={`${id}-en`} value={v.en} onChange={(e) => setText(d, "en", e.target.value)} />}
-        </div>
-        <div className="col-md-6">
-          <label className="form-label small mb-1" htmlFor={`${id}-bn`}>{label} (বাংলা)</label>
-          {rows > 1 ? <textarea className="form-control" rows={rows} id={`${id}-bn`} value={v.bn} onChange={(e) => setText(d, "bn", e.target.value)} />
-            : <input className="form-control" id={`${id}-bn`} value={v.bn} onChange={(e) => setText(d, "bn", e.target.value)} />}
-        </div>
-      </div>
-    );
-  };
-  const imgOf = (field: string, fallback: string) => draft[imageKey(field)]?.en || saved[imageKey(field)]?.en || fallback;
 
   return (
     <div className="bg-light" style={{ minHeight: "100vh" }}>
       <header className="bg-dark text-white sticky-top" style={{ zIndex: 50 }}>
         <div className="container d-flex flex-wrap align-items-center gap-3 py-3">
-          <h4 className="text-white m-0 me-auto">DUS <span className="text-primary">Admin</span></h4>
+          <h4 className="text-white m-0 me-auto">QMEP <span className="text-primary">Admin</span></h4>
           <a href="/" target="_blank" rel="noreferrer" className="btn btn-outline-light btn-sm"><i className="fa fa-external-link-alt me-1"></i>View site</a>
-          <button className="btn btn-primary btn-sm px-3" onClick={() => void save()} disabled={saving || !dirty}>
+          <button className="btn btn-primary btn-sm px-3" onClick={save} disabled={saving || !dirty}>
             {saving ? "Saving…" : dirty ? "Save changes •" : "Saved"}
           </button>
-          <button className="btn btn-outline-light btn-sm" onClick={() => void signOut()}>Sign out</button>
+          <button className="btn btn-outline-light btn-sm" onClick={signOut}>Sign out</button>
         </div>
       </header>
       <div className="container py-4">
@@ -217,7 +177,8 @@ function AdminPage() {
           ))}
         </div>
 
-        {tab === "dashboard" && <Dashboard quotes={quotes} newCount={newCount} servicesCount={siteServices.length} faqCount={faqs.length} go={setTab} />}
+        {tab === "dashboard" && <Dashboard quotes={quotes} newCount={newCount} servicesCount={services.length} faqCount={faqs.length} go={setTab} />}
+
         {tab === "account" && <Account />}
         {tab === "customers" && <Customers />}
         {tab === "amc" && <Contracts />}
@@ -228,26 +189,36 @@ function AdminPage() {
         {tab === "company" && (
           <div className="bg-white p-4 shadow-sm">
             <h4 className="mb-4">Contact information (shown across the website)</h4>
-            {settingFields.map((f) => <div key={f.label}>{pair(f.value, f.label, f.multiline ? 2 : 1)}</div>)}
-            <p className="text-muted small m-0">Phone and WhatsApp links are made from the English phone number.</p>
+            <div className="row g-3">
+              {companyFields.map((f) => (
+                <div className="col-md-6" key={f.key}>
+                  <label className="form-label">{f.label}</label>
+                  <input className="form-control" value={company[f.key]} onChange={(e) => { setCompany({ ...company, [f.key]: e.target.value }); touch(); }} />
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
-        {tab === "services" && siteServices.map((s, i) => (
+        {tab === "services" && services.map((s, i) => (
           <div className="bg-white p-4 shadow-sm mb-4" key={s.slug}>
             <div className="row g-4">
               <div className="col-md-3">
-                <img src={imgOf(`services.${i}.image`, s.image)} alt={s.title} className="w-100 mb-2" style={{ aspectRatio: "4/3", objectFit: "cover" }} />
+                <img src={s.image} alt={s.title} className="w-100 mb-2" style={{ aspectRatio: "4/3", objectFit: "cover" }} />
                 <label className="btn btn-outline-primary btn-sm w-100">
                   <i className="fa fa-upload me-1"></i>Change image
-                  <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void upload(`services.${i}.image`, f); }} />
+                  <input type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && upload(i, e.target.files[0])} />
                 </label>
               </div>
               <div className="col-md-9">
-                {pair(s.title, "Title")}
-                {pair(s.summary, "Summary", 2)}
-                {s.items.map((it, n) => <div key={n}>{pair(it, `Included ${n + 1}`)}</div>)}
-                {pair(s.cta, "Button text")}
+                <label className="form-label">Title</label>
+                <input className="form-control mb-3" value={s.title} onChange={(e) => { setServices(services.map((x, j) => j === i ? { ...x, title: e.target.value } : x)); touch(); }} />
+                <label className="form-label">Summary</label>
+                <textarea className="form-control mb-3" rows={2} value={s.summary} onChange={(e) => { setServices(services.map((x, j) => j === i ? { ...x, summary: e.target.value } : x)); touch(); }} />
+                <label className="form-label">What's included (one per line)</label>
+                <textarea className="form-control mb-3" rows={5} value={s.items.join("\n")} onChange={(e) => { setServices(services.map((x, j) => j === i ? { ...x, items: e.target.value.split("\n") } : x)); touch(); }} />
+                <label className="form-label">Button text</label>
+                <input className="form-control" value={s.cta} onChange={(e) => { setServices(services.map((x, j) => j === i ? { ...x, cta: e.target.value } : x)); touch(); }} />
               </div>
             </div>
           </div>
@@ -255,27 +226,22 @@ function AdminPage() {
 
         {tab === "faqs" && (
           <div className="bg-white p-4 shadow-sm">
-            {faqs.map((f, i) => {
-              const upd = (p: Partial<FaqDraft>) => { setFaqs(faqs.map((x, j) => (j === i ? { ...x, ...p } : x))); setFaqDirty(true); };
-              return (
-                <div className="border-bottom pb-3 mb-3" key={i}>
-                  <div className="d-flex gap-2 mb-2">
-                    <input className="form-control fw-bold" placeholder="Question (English)" value={f.q} onChange={(e) => upd({ q: e.target.value })} />
-                    <button className="btn btn-outline-danger" onClick={() => { setFaqs(faqs.filter((_, j) => j !== i)); setFaqDirty(true); }} aria-label="Delete question"><i className="fa fa-trash"></i></button>
-                  </div>
-                  <textarea className="form-control mb-2" rows={2} placeholder="Answer (English)" value={f.a} onChange={(e) => upd({ a: e.target.value })} />
-                  <input className="form-control fw-bold mb-2" placeholder="প্রশ্ন (বাংলা)" value={f.qBn} onChange={(e) => upd({ qBn: e.target.value })} />
-                  <textarea className="form-control" rows={2} placeholder="উত্তর (বাংলা)" value={f.aBn} onChange={(e) => upd({ aBn: e.target.value })} />
+            {faqs.map((f, i) => (
+              <div className="border-bottom pb-3 mb-3" key={i}>
+                <div className="d-flex gap-2 mb-2">
+                  <input className="form-control fw-bold" placeholder="Question" value={f.q} onChange={(e) => { setFaqs(faqs.map((x, j) => j === i ? { ...x, q: e.target.value } : x)); touch(); }} />
+                  <button className="btn btn-outline-danger" onClick={() => { setFaqs(faqs.filter((_, j) => j !== i)); touch(); }} aria-label="Delete question"><i className="fa fa-trash"></i></button>
                 </div>
-              );
-            })}
-            <button className="btn btn-outline-primary" onClick={() => { setFaqs([...faqs, { q: "", a: "", qBn: "", aBn: "" }]); setFaqDirty(true); }}><i className="fa fa-plus me-1"></i>Add question</button>
+                <textarea className="form-control" rows={2} placeholder="Answer" value={f.a} onChange={(e) => { setFaqs(faqs.map((x, j) => j === i ? { ...x, a: e.target.value } : x)); touch(); }} />
+              </div>
+            ))}
+            <button className="btn btn-outline-primary" onClick={() => { setFaqs([...faqs, { q: "", a: "" }]); touch(); }}><i className="fa fa-plus me-1"></i>Add question</button>
           </div>
         )}
 
         {tab === "quotes" && (
           <div className="bg-white p-4 shadow-sm">
-            {quotes.length === 0 && <p className="text-muted m-0">No requests yet.</p>}
+            {quotes.length === 0 && <p className="text-muted m-0">No quote requests yet.</p>}
             {quotes.map((q) => (
               <div key={q.id} className="border p-3 mb-3" style={{ borderLeft: q.status === "new" ? "4px solid var(--primary)" : undefined }}>
                 <div className="d-flex flex-wrap justify-content-between gap-2">
@@ -287,18 +253,18 @@ function AdminPage() {
                 <p className="mb-3" style={{ whiteSpace: "pre-wrap" }}>{q.details}</p>
                 <div className="d-flex flex-wrap gap-2 mb-2">
                   <textarea className="form-control form-control-sm" rows={1} style={{ flex: "1 1 260px" }} placeholder="Internal notes…" defaultValue={q.notes ?? ""}
-                    onBlur={(e) => { if (e.target.value !== (q.notes ?? "")) void updateQuote(q.id, { notes: e.target.value }); }} />
+                    onBlur={(e) => e.target.value !== (q.notes ?? "") && updateQuote(q.id, { notes: e.target.value })} />
                   <label className="small d-flex align-items-center gap-1">Follow-up
-                    <input type="date" className="form-control form-control-sm" defaultValue={q.follow_up_date ?? ""} onChange={(e) => void updateQuote(q.id, { follow_up_date: e.target.value || null })} />
+                    <input type="date" className="form-control form-control-sm" defaultValue={q.follow_up_date ?? ""} onChange={(e) => updateQuote(q.id, { follow_up_date: e.target.value || null })} />
                   </label>
                   {q.follow_up_date && q.status !== "done" && q.follow_up_date <= new Date().toISOString().slice(0, 10) && <span className="badge bg-danger align-self-center">Follow-up due</span>}
                 </div>
                 <div className="d-flex flex-wrap gap-2">
-                  <select className="form-select form-select-sm" style={{ width: 160 }} value={q.status} onChange={(e) => void updateQuote(q.id, { status: e.target.value })} aria-label="Status">
-                    <option value="new">New</option><option value="contacted">Contacted</option><option value="scheduled">Scheduled</option><option value="treated">Treated</option><option value="closed">Closed</option><option value="done">Done</option>
+                  <select className="form-select form-select-sm" style={{ width: 160 }} value={q.status} onChange={(e) => setQuoteStatus(q.id, e.target.value)}>
+                    <option value="new">New</option><option value="contacted">Contacted</option><option value="quoted">Quoted</option><option value="won">Won</option><option value="lost">Lost</option><option value="done">Done</option>
                   </select>
-                  <button className="btn btn-sm btn-outline-primary" onClick={() => void saveCustomer(q)}><i className="fa fa-user-plus me-1"></i>Save as customer</button>
-                  <button className="btn btn-sm btn-outline-danger" onClick={() => void deleteQuote(q.id)}>Delete</button>
+                  <button className="btn btn-sm btn-outline-primary" onClick={() => saveCustomer(q)}><i className="fa fa-user-plus me-1"></i>Save as customer</button>
+                  <button className="btn btn-sm btn-outline-danger" onClick={() => deleteQuote(q.id)}>Delete</button>
                 </div>
               </div>
             ))}
@@ -313,18 +279,17 @@ function Dashboard({ quotes, newCount, servicesCount, faqCount, go }: {
   quotes: Tables<"quote_requests">[]; newCount: number; servicesCount: number; faqCount: number; go: (t: Tab) => void;
 }) {
   const week = quotes.filter((q) => Date.now() - new Date(q.created_at).getTime() < 7 * 864e5).length;
-  const stats: [number, string, Tab][] = [
-    [newCount, "New requests", "quotes"],
-    [week, "Requests this week", "quotes"],
-    [servicesCount, "Services listed", "services"],
-    [faqCount, "FAQ questions", "faqs"],
-  ];
   return (
     <>
       <div className="row g-3 mb-4">
-        {stats.map(([n, label, t]) => (
-          <div className="col-6 col-lg-3" key={label}>
-            <button className="adm-stat w-100 text-start border-0" onClick={() => go(t)}>
+        {[
+          [newCount, "New quote requests", "quotes"],
+          [week, "Requests this week", "quotes"],
+          [servicesCount, "Services listed", "services"],
+          [faqCount, "FAQ questions", "faqs"],
+        ].map(([n, label, t]) => (
+          <div className="col-6 col-lg-3" key={label as string}>
+            <button className="adm-stat w-100 text-start border-0" onClick={() => go(t as Tab)}>
               <strong>{n}</strong><span>{label}</span>
             </button>
           </div>
@@ -332,16 +297,28 @@ function Dashboard({ quotes, newCount, servicesCount, faqCount, go }: {
       </div>
 
       <h4 className="mb-1">Which page do you want to edit?</h4>
-      <p className="text-muted mb-3">Open a page to change its texts and photos directly on the page, in English and বাংলা.</p>
+      <p className="text-muted mb-3">Open a page to change its texts and photos directly on the page.</p>
       <div className="row g-3 mb-5">
         {sitePages.map((p) => (
-          <div className="col-sm-6 col-lg-4 col-xl-3" key={p.key}>
-            <Link to="/admin/pages/$page" params={{ page: p.key }} className="adm-page is-ready text-reset text-decoration-none">
-              <span className="adm-page-icon"><i className={`fa ${p.icon}`}></i></span>
-              <h5 className="m-0">{p.name}</h5>
-              <small className="text-muted">{p.desc}</small>
-              <span className="text-primary mt-auto fw-bold"><i className="fa fa-pen me-1"></i>Edit page</span>
-            </Link>
+          <div className="col-sm-6 col-lg-4 col-xl-3" key={p.name}>
+            {p.edit ? (
+              <Link to="/admin/pages/$page" params={{ page: p.key }} className="adm-page is-ready text-reset text-decoration-none">
+                <span className="adm-page-icon"><i className={`fa ${p.icon}`}></i></span>
+                <h5 className="m-0">{p.name}</h5>
+                <small className="text-muted">{p.desc}</small>
+                <span className="text-primary mt-auto fw-bold"><i className="fa fa-pen me-1"></i>Edit page</span>
+              </Link>
+            ) : (
+              <div className="adm-page is-soon">
+                <span className="adm-page-icon"><i className={`fa ${p.icon}`}></i></span>
+                <h5 className="m-0">{p.name}</h5>
+                <small className="text-muted">{p.desc}</small>
+                <span className="mt-auto d-flex justify-content-between align-items-center">
+                  <span className="badge bg-secondary">Coming soon</span>
+                  <a href={p.path} target="_blank" rel="noreferrer" className="small">View</a>
+                </span>
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -350,10 +327,10 @@ function Dashboard({ quotes, newCount, servicesCount, faqCount, go }: {
         <div className="col-lg-8">
           <div className="bg-white p-4 shadow-sm h-100">
             <div className="d-flex justify-content-between align-items-center mb-3">
-              <h5 className="m-0">Latest requests</h5>
+              <h5 className="m-0">Latest quote requests</h5>
               <button className="btn btn-link btn-sm" onClick={() => go("quotes")}>See all</button>
             </div>
-            {quotes.length === 0 && <p className="text-muted m-0">No requests yet.</p>}
+            {quotes.length === 0 && <p className="text-muted m-0">No quote requests yet.</p>}
             {quotes.slice(0, 5).map((q) => (
               <div key={q.id} className="d-flex justify-content-between border-bottom py-2 gap-2">
                 <span><strong>{q.name}</strong> · {q.service}</span>
@@ -371,7 +348,7 @@ function Dashboard({ quotes, newCount, servicesCount, faqCount, go }: {
             <div className="d-grid gap-2">
               <Link to="/admin/pages/$page" params={{ page: "home" }} className="btn btn-primary"><i className="fa fa-pen me-2"></i>Edit home page</Link>
               <button className="btn btn-light border" onClick={() => go("company")}><i className="fa fa-phone me-2"></i>Update contact info</button>
-              <button className="btn btn-light border" onClick={() => go("services")}><i className="fa fa-hand-holding-medical me-2"></i>Manage services</button>
+              <button className="btn btn-light border" onClick={() => go("services")}><i className="fa fa-tools me-2"></i>Manage services</button>
               <button className="btn btn-light border" onClick={() => go("account")}><i className="fa fa-key me-2"></i>Change password</button>
               <a href="/" target="_blank" rel="noreferrer" className="btn btn-light border"><i className="fa fa-external-link-alt me-2"></i>Open website</a>
             </div>
@@ -383,30 +360,34 @@ function Dashboard({ quotes, newCount, servicesCount, faqCount, go }: {
 }
 
 function Account() {
-  const save = useServerFn(changeAdminCredentials);
-  const [f, setF] = useState({ current: "", username: "admin", password: "" });
+  const [cur, setCur] = useState("");
+  const [pw, setPw] = useState("");
+  const [pw2, setPw2] = useState("");
   const [busy, setBusy] = useState(false);
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (pw.length < 6) { toast.error("New password must be at least 6 characters."); return; }
+    if (pw !== pw2) { toast.error("Passwords do not match."); return; }
+    setBusy(true);
+    const { data: u } = await supabase.auth.getUser();
+    const check = await supabase.auth.signInWithPassword({ email: u.user!.email!, password: cur });
+    if (check.error) { setBusy(false); toast.error("Current password is wrong."); return; }
+    const { error } = await supabase.auth.updateUser({ password: pw, current_password: cur } as never);
+    setBusy(false);
+    if (error) { toast.error(error.message); return; }
+    setCur(""); setPw(""); setPw2("");
+    toast.success("Password changed.");
+  };
   return (
-    <div className="bg-white p-4 shadow-sm" style={{ maxWidth: 480 }}>
-      <h4 className="mb-3">Admin account</h4>
-      <p className="text-muted">Change the username and password used to sign in.</p>
-      <form onSubmit={async (e) => {
-        e.preventDefault(); setBusy(true);
-        try {
-          const r = await save({ data: f });
-          if (r.ok) { toast.success("Login details updated."); setF({ ...f, current: "", password: "" }); }
-          else toast.error(r.error || "Could not save.");
-        } catch { toast.error("Check the fields: username 3+ characters, password 6+ characters."); }
-        setBusy(false);
-      }}>
-        <label className="form-label" htmlFor="acc-cur">Current password</label>
-        <input id="acc-cur" type="password" className="form-control mb-3" value={f.current} onChange={(e) => setF({ ...f, current: e.target.value })} required />
-        <label className="form-label" htmlFor="acc-user">New username</label>
-        <input id="acc-user" className="form-control mb-3" value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} required />
-        <label className="form-label" htmlFor="acc-pw">New password</label>
-        <input id="acc-pw" type="password" className="form-control mb-3" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} minLength={6} required />
-        <button className="btn btn-primary px-4" disabled={busy}>{busy ? "Saving…" : "Save login details"}</button>
-      </form>
-    </div>
+    <form onSubmit={submit} className="bg-white p-4 shadow-sm" style={{ maxWidth: 480 }}>
+      <h4 className="mb-4">Change admin password</h4>
+      <label className="form-label">Current password</label>
+      <input type="password" className="form-control mb-3" value={cur} onChange={(e) => setCur(e.target.value)} required autoComplete="current-password" />
+      <label className="form-label">New password</label>
+      <input type="password" className="form-control mb-3" value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="new-password" />
+      <label className="form-label">Repeat new password</label>
+      <input type="password" className="form-control mb-4" value={pw2} onChange={(e) => setPw2(e.target.value)} required autoComplete="new-password" />
+      <button className="btn btn-primary px-4" disabled={busy}>{busy ? "Saving…" : "Change password"}</button>
+    </form>
   );
 }

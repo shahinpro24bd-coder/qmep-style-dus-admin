@@ -5329,3 +5329,17 @@ img { border-radius: 0; }
 .qt-section form label, .qt-section form { color:#0a2a54; }
 .qt-section form .form-control, .qt-section form .form-select { color:#12365f; }
 .qt-section form .form-control::placeholder { color:#7b8da6; }
+
+/* Request a Quotation form 10x */
+.qt-form { background:linear-gradient(180deg,#ffffff,#f4f8fd); border:1px solid rgba(10,42,84,.10); border-radius:28px; padding:clamp(22px,3vw,38px) !important; box-shadow:0 30px 70px rgba(8,38,76,.14); position:relative; overflow:hidden; }
+.qt-form::before { content:""; position:absolute; inset:0 0 auto 0; height:6px; background:linear-gradient(90deg,#0a2a54,#d4a020,#0a2a54); }
+.qt-form-head { text-align:left; margin-bottom:10px; }
+.qt-form-tag { display:inline-block; background:linear-gradient(90deg,#c9931a,#e8b93c); color:#0a2a54; font-weight:800; letter-spacing:.10em; text-transform:uppercase; font-size:.74rem; padding:8px 16px; border-radius:999px; box-shadow:0 10px 24px rgba(212,160,32,.35); }
+.qt-form-head h3 { font-size:clamp(1.7rem,3vw,2.3rem); color:#0a2a54; margin-top:14px; font-weight:800; }
+.qt-form-head p { color:#5b6f89; }
+.qt-form .form-control, .qt-form .form-select { height:58px !important; border-radius:16px !important; background:#fff !important; border:1.5px solid #d7e2f0 !important; padding:0 18px !important; font-size:1rem; transition:.25s; }
+.qt-form textarea.form-control { height:auto !important; padding:16px 18px !important; min-height:130px; }
+.qt-form .form-control:focus, .qt-form .form-select:focus { border-color:#d4a020 !important; box-shadow:0 0 0 5px rgba(212,160,32,.16) !important; transform:translateY(-1px); }
+.qt-form .btn-primary { height:60px; border-radius:999px !important; font-size:1.05rem; background:linear-gradient(90deg,#0a2a54,#16508f) !important; border:none !important; box-shadow:0 18px 38px rgba(10,42,84,.32); }
+.qt-form .btn-primary:hover { background:linear-gradient(90deg,#c9931a,#e8b93c) !important; color:#0a2a54 !important; transform:translateY(-2px); }
+@media (max-width:575.98px){ .qt-form{padding:22px 18px !important;border-radius:24px} }

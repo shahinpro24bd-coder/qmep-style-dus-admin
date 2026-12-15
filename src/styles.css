@@ -5301,3 +5301,22 @@ img { border-radius: 0; }
   .svc3-body { flex: none !important; }
 }
 .hx-shade, .hx-overlay { opacity: .72; }
+
+/* Quote section 10x redesign */
+.qt-section { background: linear-gradient(135deg,#eef4fb,#fff 55%,#fdf6e3); position:relative; overflow:hidden; }
+.qt-section::before { content:"EXCEPTIONAL"; position:absolute; top:8px; right:-10px; font-family:var(--font-display,inherit); font-size:clamp(4rem,11vw,9rem); font-weight:800; letter-spacing:.04em; color:transparent; -webkit-text-stroke:1px rgba(10,42,84,.10); pointer-events:none; }
+.qt-section .row.g-5 { background:#fff; border-radius:34px; padding:clamp(24px,4vw,52px); box-shadow:0 40px 90px rgba(8,38,76,.16); border:1px solid rgba(212,160,32,.35); position:relative; }
+.qt-section .col-lg-5 { background:linear-gradient(160deg,#0a2a54,#123f78 60%,#0a2a54); border-radius:26px; padding:clamp(26px,3.4vw,44px); color:#fff; align-self:stretch; }
+.qt-section .col-lg-5 .mx-lead { color:rgba(255,255,255,.86) !important; }
+.qt-section .col-lg-5 h2, .qt-section .col-lg-5 .display-5 { color:#fff !important; }
+.qt-section .qt-line { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:18px; padding:14px 16px; display:flex; align-items:center; gap:14px; color:#fff; text-decoration:none; transition:.3s; }
+.qt-section .qt-line:hover { background:rgba(212,160,32,.18); transform:translateX(6px); }
+.qt-section .qt-line-icon { width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#e8b93c,#c9931a); color:#0a2a54; display:grid; place-items:center; font-size:1.15rem; flex:none; }
+.qt-section .qt-line-text small { display:block; color:#f2cf6b; letter-spacing:.08em; text-transform:uppercase; font-size:.72rem; }
+.qt-section .qt-line-text strong { color:#fff; }
+.qt-section .qt-line-arrow { margin-left:auto; color:#f2cf6b; }
+.qt-section form .form-control, .qt-section form .form-select { border-radius:16px; padding:14px 18px; border:1.5px solid #dbe5f2; background:#f8fbff; }
+.qt-section form .form-control:focus, .qt-section form .form-select:focus { border-color:#d4a020; box-shadow:0 0 0 4px rgba(212,160,32,.18); background:#fff; }
+.qt-section form .btn-primary { border-radius:999px; padding:16px; font-weight:800; letter-spacing:.04em; background:linear-gradient(90deg,#0a2a54,#16508f); border:none; box-shadow:0 16px 34px rgba(10,42,84,.30); }
+.qt-section form .btn-primary:hover { background:linear-gradient(90deg,#c9931a,#e8b93c); color:#0a2a54; }
+@media (max-width:991.98px){ .qt-section .row.g-5{padding:18px;border-radius:26px} .qt-section .col-lg-5{padding:26px 22px} }

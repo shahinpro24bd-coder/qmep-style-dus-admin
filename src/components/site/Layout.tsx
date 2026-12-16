@@ -1,3 +1,4 @@
+import ChatBot from "@/components/site/ChatBot";
 import { T, useEditable } from "@/lib/editable";
 import qmepLogo from "@/assets/qmep-logo.png.asset.json";
 import footerVideoAsset from "@/assets/services-bg-hd.mp4.asset.json";
@@ -385,7 +386,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <Navbar />
       {children}
       <Footer />
-      <BackToTop />
+      <BackToTop /><ChatBot />
       <a href={company.whatsappHref} target="_blank" rel="noreferrer" className="m-wa" aria-label="Chat with QMEP on WhatsApp"><i className="fab fa-whatsapp" aria-hidden="true"></i></a>
     </>
   );

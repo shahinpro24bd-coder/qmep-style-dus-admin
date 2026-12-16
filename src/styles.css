@@ -5633,3 +5633,24 @@ img { border-radius: 0; }
 :is(.abm-spec,.svx-card,.abx-mv-card,.crx-pillar):hover .qi-face svg{transform:scale(1.12)rotate(-6deg)}
 .abx-mv-qi{margin-bottom:1.6rem;display:inline-flex}
 .abx-mv-qi .qi{--qi-s:72px}
+/* 2026-12-16 Mission/Vision exact 4th-revision restore (prepared, not yet deployed):
+   earlier modern block used !important (gap/gradient/gold border), so the plain
+   restore block appended after it never won. This block resets to original values. */
+.abx-mv{background:transparent !important;padding:6rem 0 !important}
+.abx-mv-grid{display:grid !important;grid-template-columns:1fr .8fr 1fr !important;gap:0 !important;max-width:none !important;margin-inline:0 !important;box-shadow:0 40px 80px -50px rgba(0,0,0,.45) !important}
+.abx-mv-card{background:var(--light) !important;border:none !important;border-radius:0 !important;box-shadow:none !important;padding:3rem 2.5rem !important}
+.abx-mv-card--dark{background:var(--dark) !important;color:rgba(255,255,255,.75) !important}
+.abx-mv-card h2{font-size:2.6rem !important;margin:.4rem 0 1rem !important}
+.abx-mv-card p{font-size:inherit !important;line-height:inherit !important}
+.abx-mv-word{font-size:7rem !important;opacity:1 !important;right:-1rem !important;bottom:-1.5rem !important}
+.abx-mv-img{border-radius:0 !important;box-shadow:none !important;min-height:380px !important}
+.abx-mv-tag{position:absolute !important;left:50% !important;bottom:1.5rem !important;transform:translateX(-50%) !important;background:#fff !important;color:inherit !important;font-weight:inherit !important;padding:.5rem 1.1rem !important;border-radius:0 !important;box-shadow:none !important}
+@media (max-width:991.98px){.abx-mv-grid{grid-template-columns:1fr !important}.abx-mv-img{min-height:260px !important}}
+
+/* QMEP chatbot toggle beside WhatsApp */
+.qm-chat-toggle{position:fixed;right:84px;bottom:16px;z-index:999;width:54px;height:54px;border-radius:50%;border:none;background:linear-gradient(145deg,#0a2a54,#16508f);color:#f2cf6b;font-size:24px;box-shadow:0 16px 38px rgba(8,38,76,.35);cursor:pointer}
+.qm-chat-box{position:fixed;right:16px;bottom:84px;z-index:999;width:min(92vw,360px);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 34px 80px rgba(8,38,76,.32);border:1px solid rgba(212,160,32,.4)}
+.qm-chat-head{background:linear-gradient(90deg,#0a2a54,#16508f);color:#fff;padding:16px 18px;font-weight:800;display:flex;justify-content:space-between}.qm-chat-head span{color:#7ee2a0;font-size:12px}
+.qm-chat-body{height:320px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f3f7fc}
+.qm-msg{max-width:84%;padding:11px 14px;border-radius:18px;line-height:1.55;font-size:14.5px}.qm-msg.bot{background:#fff;color:#14243d;align-self:flex-start;box-shadow:0 6px 18px rgba(8,38,76,.08)}.qm-msg.me{background:#0a2a54;color:#fff;align-self:flex-end}
+.qm-chat-foot{display:flex;gap:8px;padding:12px}.qm-chat-foot input{flex:1;border:1px solid #c9d6e8;border-radius:999px;padding:12px 16px;outline:none}.qm-chat-foot button{width:46px;border:none;border-radius:50%;background:linear-gradient(145deg,#c9931a,#e8b93c);color:#0a2a54;font-weight:900}

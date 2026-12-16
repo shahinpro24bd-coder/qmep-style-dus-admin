@@ -5593,3 +5593,17 @@ img { border-radius: 0; }
 [class*="abx-"] { border-radius:0 !important; }
 .abx-mv-card, .abx-value, .abx-pol-card, .abx-glance-item, .abx-clients-box { box-shadow:none !important; }
 .abx-values .abx-value { background:#f5f5f5 !important; }
+
+/* Mission Vision 10x unique */
+.abx-mv { background:linear-gradient(160deg,#eef4fb,#fff 55%,#fdf3d7); padding:5.5rem 0 !important; position:relative; overflow:hidden; }
+.abx-mv-grid { display:grid !important; grid-template-columns:1fr !important; gap:22px !important; max-width:1060px; margin-inline:auto; }
+.abx-mv-card { border-radius:30px !important; padding:38px 30px !important; position:relative; overflow:hidden; box-shadow:0 30px 70px rgba(8,38,76,.16) !important; }
+.abx-mv-card--dark { background:linear-gradient(145deg,#071f42,#123f78 65%,#0a2a54) !important; color:#fff; }
+.abx-mv-card:not(.abx-mv-card--dark) { background:#fff !important; border:1px solid rgba(212,160,32,.45); }
+.abx-mv-word { font-size:clamp(3.4rem,10vw,6rem) !important; opacity:.14 !important; }
+.abx-mv-card h2 { font-size:clamp(2.1rem,5vw,3rem) !important; margin:.6rem 0 .8rem !important; }
+.abx-mv-card p { font-size:1.06rem; line-height:1.8; }
+.abx-mv-img { border-radius:30px !important; overflow:hidden; position:relative; box-shadow:0 30px 70px rgba(8,38,76,.22); min-height:300px; }
+.abx-mv-img img { width:100%; height:100%; object-fit:cover; display:block; }
+.abx-mv-tag { position:absolute; left:50%; bottom:18px; transform:translateX(-50%); background:linear-gradient(90deg,#c9931a,#e8b93c); color:#0a2a54; font-weight:800; padding:10px 22px; border-radius:999px; white-space:nowrap; box-shadow:0 16px 36px rgba(0,0,0,.28); }
+@media (min-width:992px){ .abx-mv-grid{grid-template-columns:1fr 1.05fr 1fr !important; align-items:stretch} .abx-mv-img{min-height:100%} }

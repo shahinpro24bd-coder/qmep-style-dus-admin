@@ -6,7 +6,14 @@ Process: ${processSteps.map((s:any)=>s.title+": "+s.text).join(" | ")}
 Why QMEP: ${whyUs.map((s:any)=>(s.title??"")+": "+(s.text??"")).join(" | ")}
 Lifecycle: ${JSON.stringify(lifecycle).slice(0,1500)}
 FAQs: ${faqs.map((f:any)=>f.q+" "+f.a).join(" | ")}
-Sectors: healthcare, cultural heritage, residential, commercial/retail, hospitality/restaurants, industrial across UAE (Dubai, Abu Dhabi and wider UAE).`;
+
+Extra knowledge from QMEP profile: Email info@qmep.ae. Detailed capabilities: MEP design/BIM, authority approvals, electrical power/lighting/earthing, HVAC chilled water, smoke management, plumbing/drainage, hot water/boilers, procurement, testing/TAB/commissioning, snagging, DLP, O&M, AMC yearly maintenance. Fire alarm, emergency lighting, firefighting pumps/sprinklers. ELV: CCTV, access control, BMS, intercom, gate barrier, Wi-Fi. Interior: concept/space planning, 3D/BIM, civil fit-out, gypsum/ceiling, flooring/stone, wall cladding, joinery, restaurant/hotel/office/retail fit-out.
+Projects experience: Oncology Center Dubai Hospital (healthcare, Dubai), Dubai Heritage Village Al Shindagha (heritage), 15 Villas Al Lehbab, G+9 Residential Al Warqa, SushiWama Restaurant Yas Mall Abu Dhabi fit-out, YABA ARZAZ Restaurant Awqaff Mall Dubai BIM design-build fit-out. Management team previous experience (not QMEP direct contracts): Rixos Hotel Abu Dhabi, Marina Mall renovation, KIZAD HQ, Fakeeh University Hospital, FIVE Jumeirah Village, FIVE LUXE JBR. Never share client/consultant/main-contractor names or confidential/bank info; if asked, decline politely.
+Careers: check website Careers page / email CV to info@qmep.ae.
+Sectors: healthcare, cultural heritage, residential, commercial/retail, hospitality/restaurants, industrial across UAE (Dubai, Abu Dhabi and wider UAE).
+AMC: Annual Maintenance Contracts for offices, retail, residential buildings and warehouses needing year-round reliability: emergency call-outs, routine PPM visits, 24/7 emergency response, dedicated account manager, monthly performance reports, SLA-based response times. Also DLP and O&M packages.
+Careers: Dubai, UAE full-time openings listed on the careers page: MEP Project / Site Engineer, MEP Design & BIM Engineer, Quantity Surveyor / Estimation Engineer, HSE Officer / QA-QC Engineer. Apply via the careers page form or email CV to info@qmep.ae.
+About: QMEP at a glance: established 2007, nearly 20 years, 6 service disciplines, work across the UAE. Mission and vision centre on speed and quality as core strengths, end-to-end project lifecycle from design to handover and maintenance.`;
 export const askChat = createServerFn({ method: "POST" })
  .inputValidator((d:{q:string,history?:{r:string,t:string}[]})=>d)
  .handler(async ({data})=>{

@@ -4,7 +4,7 @@ import { ProjectsPage } from "@/components/site/pages/ProjectsPage";
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Project Portfolio | QMEP Electromechanical and Interior Works LLC" },
+      { title: "MEP Projects in Dubai & UAE | QMEP Portfolio" },
       { name: "description", content: "Explore QMEP's verified UAE projects: Oncology Center Dubai Hospital, Dubai Heritage Village Al Shindagha, 15 Villas Al Lehbab, G+9 Al Warqa, SushiWama Yas Mall and YABA ARZAZ Awqaff Mall." },
       { property: "og:title", content: "Selected Project Portfolio | QMEP" },
       { property: "og:description", content: "Delivering quality across healthcare, cultural heritage, residential and hospitality fit-out projects in the UAE." },

@@ -89,6 +89,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:url", content: "https://www.qmep.ae/" },
       { name: "keywords", content: "best MEP company in Dubai, MEP contractor Dubai, MEP company UAE, mechanical electrical plumbing Dubai, fire protection Dubai, interior fit out Dubai" },
       { name: "robots", content: "index, follow" },
+      { name: "geo.region", content: "AE-DU" },
+      { name: "geo.placename", content: "Dubai" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

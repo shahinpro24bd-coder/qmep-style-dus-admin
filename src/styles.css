@@ -5687,3 +5687,8 @@ body{padding-bottom:84px}
 }
 
 @media(max-width:991.98px){.qn-drawer{top:88px !important}.qn-drawer-panel{max-height:calc(100dvh - 104px) !important}}
+
+/* Header bar always visible */
+.qn{opacity:1 !important;visibility:visible !important}
+.qn-inner{opacity:1 !important;visibility:visible !important;background:#fff !important;position:relative;z-index:1001}
+.qn-backdrop{z-index:800 !important}

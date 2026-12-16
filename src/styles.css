@@ -5607,3 +5607,7 @@ img { border-radius: 0; }
 .abx-mv-img img { width:100%; height:100%; object-fit:cover; display:block; }
 .abx-mv-tag { position:absolute; left:50%; bottom:18px; transform:translateX(-50%); background:linear-gradient(90deg,#c9931a,#e8b93c); color:#0a2a54; font-weight:800; padding:10px 22px; border-radius:999px; white-space:nowrap; box-shadow:0 16px 36px rgba(0,0,0,.28); }
 @media (min-width:992px){ .abx-mv-grid{grid-template-columns:1fr 1.05fr 1fr !important; align-items:stretch} .abx-mv-img{min-height:100%} }
+.abx-mv{background:#fff !important}
+.abx-mv-card{border-radius:0 !important;box-shadow:none !important}
+.abx-mv-img{border-radius:0 !important;box-shadow:none !important}
+.abx-mv-tag{position:static;transform:none;background:#fff;color:#0a2a54;box-shadow:none}

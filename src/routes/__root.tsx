@@ -126,6 +126,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context":"https://schema.org","@type":"LocalBusiness","name":"QMEP Electromechanical and Interior Works LLC","url":"https://www.qmep.ae/","telephone":"+971 58 593 3214","email":"info@qmep.ae","foundingDate":"2007","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"areaServed":["Dubai","Abu Dhabi","UAE"],"description":"Best MEP company in Dubai - turnkey Mechanical, Electrical, Plumbing, Fire Protection, ELV/BMS and Interior Fit-Out contractor since 2007.","makesOffer":["MEP Contracting","HVAC","Electrical","Plumbing","Fire Protection","ELV BMS","Interior Fit-Out","AMC Maintenance"]})}} />
       </head>
       <body>
         {children}

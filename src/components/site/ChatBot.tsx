@@ -9,7 +9,7 @@ export default function ChatBot(){
   const text=q.trim(); if(!text||busy) return;
   setMsgs(m=>[...m,{r:"me",t:text}]); setQ(""); setBusy(true);
   let ans="";
-  try{ const r:any=await askChat({data:{q:text}}); ans=r?.a||""; }catch{}
+  try{ const r:any=await askChat({data:{q:text,history:msgs}}); ans=r?.a||""; }catch{}
   if(!ans){
    const low=text.toLowerCase();
    const hit=(faqs as any[]).find(f=>low.split(/\s+/).some((w:string)=>w.length>3&&(f.q+" "+f.a).toLowerCase().includes(w)));

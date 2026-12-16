@@ -4,7 +4,7 @@ const KB = `QMEP Electromechanical and Interior Works LLC, Dubai, UAE. Establish
 Services: ${services.map((s:any)=>s.title+": "+(s.summary??"")).join(" | ")}
 FAQs: ${faqs.map((f:any)=>f.q+" "+f.a).join(" | ")}`;
 export const askChat = createServerFn({ method: "POST" })
- .validator((d:{q:string})=>d)
+ .inputValidator((d:{q:string})=>d)
  .handler(async ({data})=>{
   const key=process.env["GEMINI_API_KEY"];
   if(!key) return {a:"",fallback:true};

@@ -5587,3 +5587,9 @@ img { border-radius: 0; }
 .abx-glance-grid{grid-template-columns:1fr}
 .abx-value-qi{--qi-s:56px}
 .abx-pol-qi{--qi-s:50px;margin-bottom:.35rem}
+/* About = 4th revision restore (viewer-verified) */
+.abx-mv-grid, .abx-pillar-grid, .abx-glance-grid { display:grid !important; grid-template-columns:1fr !important; overflow:visible !important; }
+.abx-mv-grid > *, .abx-pillar-grid > *, .abx-glance-grid > * { flex:none !important; max-width:100% !important; width:100% !important; }
+[class*="abx-"] { border-radius:0 !important; }
+.abx-mv-card, .abx-value, .abx-pol-card, .abx-glance-item, .abx-clients-box { box-shadow:none !important; }
+.abx-values .abx-value { background:#f5f5f5 !important; }

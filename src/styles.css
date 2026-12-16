@@ -5730,3 +5730,11 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .hx-sub,.hx-actions{max-width:100%}
 }
 
+
+/* Headline gold line serif */
+@media(max-width:767.98px){
+.hx-title{position:relative;padding-left:18px;font-size:2.35rem !important}
+.hx-title::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:4px;background:linear-gradient(#f5c451,#fff,transparent)}
+.hx-accent{font-family:Georgia,serif;font-style:italic;font-weight:700;text-transform:uppercase;background:linear-gradient(90deg,#ffe9a8,#f5c451,#c98a12);-webkit-background-clip:text;background-clip:text;color:transparent !important}
+.hx-line:last-child{text-transform:uppercase}
+}

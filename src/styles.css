@@ -5697,3 +5697,15 @@ body{padding-bottom:84px}
 .qn{position:fixed !important;top:0;left:0;right:0;z-index:1000 !important}
 body{padding-top:82px}
 }
+
+/* Hero 10x unique modern 2026-12-16 */
+.hx-card{border-radius:36px !important;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 92%,88% 100%,0 100%)}
+.hx-title{font-size:clamp(2.6rem,9vw,6.5rem) !important;letter-spacing:-.04em;line-height:.92 !important;text-transform:uppercase}
+.hx-accent{background:linear-gradient(90deg,#f5c451,#fff3c4,#d99a1f);-webkit-background-clip:text;background-clip:text;color:transparent !important;font-style:italic}
+.hx-body{backdrop-filter:none}
+.hx-sub-item{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;background:rgba(6,25,55,.45)}
+.hx-btn-primary{border-radius:999px !important;background:linear-gradient(90deg,#d99a1f,#f5c451) !important;color:#071a38 !important;box-shadow:0 18px 40px rgba(217,154,31,.45)}
+.hx-btn-ghost{border-radius:999px !important;background:rgba(255,255,255,.12) !important;backdrop-filter:blur(12px)}
+.hx-trust{background:rgba(5,20,45,.72) !important;backdrop-filter:blur(18px);border-top:1px solid rgba(245,196,81,.5)}
+.hx-grid{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:72px 72px}
+@media(max-width:767.98px){.hx-card{border-radius:28px !important;clip-path:polygon(0 0,100% 0,100% 95%,82% 100%,0 100%)}.hx-title{font-size:3.1rem !important}}

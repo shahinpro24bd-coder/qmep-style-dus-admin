@@ -5745,3 +5745,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .hx-trust-item{padding:18px}
 .hx-trust-ico{background:linear-gradient(135deg,#f5c451,#c98a12) !important;border-radius:50% !important;color:#071a38 !important;box-shadow:0 10px 24px rgba(217,154,31,.45)}
 }
+
+@media(max-width:767.98px){
+.hx-trust{clip-path:polygon(0 12%,88% 0,100% 88%,12% 100%);border:none}
+.hx-trust-txt strong{font-size:1.25rem;letter-spacing:.02em}
+.hx-trust-txt small{color:#f5c451 !important}
+}

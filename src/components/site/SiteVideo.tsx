@@ -89,11 +89,7 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
     }
     // Phones: only the hero clip plays. Other clips stay on their poster so
     // video decoding never competes with scrolling.
-    if (typeof window !== "undefined" && window.matchMedia("(max-width: 991.98px)").matches) {
-      v.preload = "none";
-      v.pause();
-      return;
-    }
+    // Mobile: play when in view (muted autoplay), pause off-screen.
     let alive = true;
     let io: IntersectionObserver | undefined;
     void (eager ? Promise.resolve() : priorityReady).then(() => {

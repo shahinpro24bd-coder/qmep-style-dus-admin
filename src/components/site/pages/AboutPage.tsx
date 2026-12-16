@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import hero1Asset from "@/assets/hero-1.webp.asset.json";
 import about1Asset from "@/assets/about-1.webp.asset.json";
 import heritageAsset from "@/assets/project-heritage-village.webp.asset.json";
@@ -27,7 +27,7 @@ const approachIcons = ["fa-drafting-compass", "fa-boxes", "fa-tools", "fa-clipbo
 
 const sectors = ["Healthcare", "Cultural Heritage", "Residential Developments", "Commercial & Retail", "Hospitality & Restaurants", "Industrial Developments", "Design & Build Fit-Out", "DLP, O&M & AMC"];
 
-const valuesData = [
+const values = [
   { icon: "quality" as const, title: "Quality Excellence", text: "Maintaining high standards of workmanship, technical compliance and quality assurance throughout every stage of project delivery." },
   { icon: "speed" as const, title: "Speed and Efficiency", text: "Optimizing resources, streamlining processes and adopting effective execution strategies to achieve timely project completion." },
   { icon: "partnership" as const, title: "Client Satisfaction", text: "Understanding client requirements and delivering tailored engineering solutions that provide lasting value and after-sales support." },
@@ -191,14 +191,28 @@ export function AboutPage() {
         </div>
       </Reveal>
 
-      <Reveal className="cvu">
+      <Reveal className="abx-values">
         <div className="container">
-          <div className="cvu-head">
-            <span className="cvu-kicker"><span className="cvu-kicker-dot" /><T k="about.values.kicker" d="Core Values" line /></span>
-            <h2 className="cvu-title"><Words k="about.values.title" d="What Guides Every Project" /></h2>
-            <p className="cvu-lead"><T k="about.values.lead" d="Six core commitments shape how we engineer, execute and support every client across the UAE." /></p>
+          <div className="row g-5">
+            <div className="col-lg-4">
+              <div className="abx-sticky">
+                <span className="ind-kicker rx-left" style={dl(0)}><T k="about.values.kicker" d="Core Values" line /></span>
+                <h2 className="sd-title"><Words k="about.values.title" d="What Guides Every Project" /></h2>
+                <p className="rx-up" style={dl(400)}><T k="about.values.lead" d="Six core commitments shape how we engineer, execute and support every client across the UAE." /></p>
+                <span className="abx-values-big rx-zoom" style={dl(500)} aria-hidden="true">06</span>
+              </div>
+            </div>
+            <div className="col-lg-8">
+              {values.map((v, i) => (
+                <div key={v.title} className="abx-value rx-right" style={dl(250 + i * 120)}>
+                  <span className="abx-value-num">{String(i + 1).padStart(2, "0")}</span>
+                  <Qi name={v.icon} className="abx-value-qi" />
+                  <div><h3><T k={`about.value.${i}.title`} d={v.title} line /></h3><p className="mb-0"><T k={`about.value.${i}.text`} d={v.text} /></p></div>
+                  <i className="fa fa-arrow-right abx-value-arrow"></i>
+                </div>
+              ))}
+            </div>
           </div>
-          <CoreValuesWheel values={valuesData} />
         </div>
       </Reveal>
 
@@ -320,50 +334,5 @@ export function AboutPage() {
         </div>
       )}
     </>
-  );
-}
-
-function CoreValuesWheel({ values }: { values: typeof valuesData }) {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setActive((a) => (a + 1) % values.length), 3600);
-    return () => clearInterval(id);
-  }, [paused, values.length]);
-  const v = values[active];
-  return (
-    <div className="cvu-wrap">
-      <div className="cvu-wheel" role="tablist" aria-label="Core values">
-        <span className="cvu-ring" aria-hidden="true" />
-        <span className="cvu-ring cvu-ring-in" aria-hidden="true" />
-        <span className="cvu-hub" aria-hidden="true">
-          <img src={qmepLogo.url} alt="" />
-        </span>
-        {values.map((item, i) => (
-          <button
-            key={item.title}
-            type="button"
-            role="tab"
-            aria-selected={i === active}
-            className={`cvu-node cvu-pos-${i}${i === active ? " is-active" : ""}`}
-            onClick={() => { setActive(i); setPaused(true); }}
-            onMouseEnter={() => setActive(i)}
-            onFocus={() => setActive(i)}
-          >
-            <span className="cvu-node-icon"><Qi name={item.icon} /></span>
-            <span className="cvu-node-label"><T k={`about.value.${i}.title`} d={item.title} line /></span>
-          </button>
-        ))}
-      </div>
-      <div className="cvu-detail" key={active}>
-        <span className="cvu-detail-num">{String(active + 1).padStart(2, "0")} / 06</span>
-        <h3><T k={`about.value.${active}.title`} d={v.title} line /></h3>
-        <p><T k={`about.value.${active}.text`} d={v.text} /></p>
-        <span className="cvu-dots" aria-hidden="true">
-          {values.map((item, i) => <span key={item.title} className={i === active ? "is-on" : ""} />)}
-        </span>
-      </div>
-    </div>
   );
 }

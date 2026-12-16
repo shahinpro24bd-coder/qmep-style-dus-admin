@@ -5668,3 +5668,12 @@ body{padding-bottom:84px}
 .abx-value{display:flex !important;gap:16px !important;padding:22px 18px !important}
 .abx-value>*{min-width:0}
 @media(max-width:767.98px){.abx-value{flex-wrap:wrap}.abx-mv-card{text-align:left !important}.abx-mv-word{font-size:4.2rem !important;right:0 !important}}
+
+/* Mobile nav scrolled fix */
+@media(max-width:991.98px){
+.qn{overflow:visible !important}
+.qn-drawer{position:fixed !important;inset:86px 12px auto 12px !important;z-index:9999 !important;pointer-events:none}
+.qn-drawer.is-open{pointer-events:auto !important}
+.qn-drawer-panel{opacity:0;visibility:hidden;transform:translateY(-12px);max-height:calc(100dvh - 110px) !important}
+.qn-drawer.is-open .qn-drawer-panel{opacity:1 !important;visibility:visible !important;transform:none !important}
+}

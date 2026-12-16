@@ -5679,3 +5679,9 @@ body{padding-bottom:84px}
 }
 
 @media(max-width:991.98px){.qn{animation:none !important;transform:none !important}.qn-backdrop{z-index:900 !important}.qn{z-index:1000 !important}}
+
+/* Mobile nav identical anywhere */
+@media(max-width:991.98px){
+.qn-drawer{top:12px !important}
+.qn-drawer-panel{max-height:calc(100dvh - 24px) !important}
+}

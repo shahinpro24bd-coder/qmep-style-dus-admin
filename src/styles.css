@@ -5739,3 +5739,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .hx-line:last-child{text-transform:uppercase}
 }
 
+
+@media(max-width:767.98px){
+.hx-btn-primary{background:linear-gradient(90deg,#e8a91c,#f5c451) !important;color:#071a38 !important}
+.hx-btn-primary *{color:#071a38 !important}
+}

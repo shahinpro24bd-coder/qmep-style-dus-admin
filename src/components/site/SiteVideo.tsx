@@ -89,7 +89,7 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
     }
     // Phones: only the hero clip plays. Other clips stay on their poster so
     // video decoding never competes with scrolling.
-    // Mobile: play when in view (muted autoplay), pause off-screen.
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 991.98px)").matches && !eager) { v.preload="none"; v.pause(); return; }
     let alive = true;
     let io: IntersectionObserver | undefined;
     void (eager ? Promise.resolve() : priorityReady).then(() => {
@@ -102,7 +102,7 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
         if (e?.isIntersecting) void v.play().catch(() => {});
         else v.pause();
       }, { rootMargin: "60% 0px" });
-      io.observe(v); const g=()=>{v.muted=true;void v.play().catch(()=>{})}; window.addEventListener("scroll",g,{passive:true}); window.addEventListener("touchstart",g,{passive:true});
+      io.observe(v);
       if (v.readyState < 2) v.load();
     });
     return () => { alive = false; io?.disconnect(); };
@@ -117,7 +117,7 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       muted
       loop
       playsInline
-      autoPlay muted playsInline loop
+      autoPlay={priority||eager} muted playsInline loop
       preload={priority || eager ? "auto" : "metadata"}
       aria-hidden="true"
     >

@@ -5729,3 +5729,11 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .hx-accent{font-size:1em}
 .hx-sub,.hx-actions{max-width:100%}
 }
+
+/* Headline only unique */
+@media(max-width:767.98px){
+.hx-title{font-size:2.5rem !important;line-height:1.04 !important}
+.hx-line:first-child{color:transparent;-webkit-text-stroke:1.5px #fff}
+.hx-accent{position:relative;color:#f5c451 !important}
+.hx-accent::after{content:"";position:absolute;left:0;right:8%;bottom:-6px;height:5px;border-radius:99px;background:linear-gradient(90deg,#f5c451,transparent);transform:skewX(-18deg)}
+}

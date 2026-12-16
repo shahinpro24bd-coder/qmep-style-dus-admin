@@ -5692,3 +5692,8 @@ body{padding-bottom:84px}
 .qn{opacity:1 !important;visibility:visible !important}
 .qn-inner{opacity:1 !important;visibility:visible !important;background:#fff !important;position:relative;z-index:1001}
 .qn-backdrop{z-index:800 !important}
+
+@media(max-width:991.98px){
+.qn{position:fixed !important;top:0;left:0;right:0;z-index:1000 !important}
+body{padding-top:82px}
+}

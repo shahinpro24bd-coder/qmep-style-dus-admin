@@ -5744,3 +5744,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .hx-btn-primary{background:linear-gradient(90deg,#e8a91c,#f5c451) !important;color:#071a38 !important}
 .hx-btn-primary *{color:#071a38 !important}
 }
+
+@media(max-width:767.98px){
+.hx-sub-item{border-radius:8px 22px 8px 22px !important}
+}

@@ -5722,3 +5722,15 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .hx-btn{justify-content:center;border-radius:16px !important;padding:15px 10px !important}
 .hx-trust{border-radius:22px 22px 0 0;background:rgba(5,20,45,.88) !important}
 }
+
+/* Mobile hero 10x unique v2 */
+@media(max-width:767.98px){
+.hx-card{border-radius:0 0 44px 44px !important;clip-path:none}
+.hx-body{padding:24px 20px 132px !important}
+.hx-title{font-size:3.2rem !important;line-height:.98 !important}
+.hx-accent{display:block;font-size:1.18em}
+.hx-sub-item{border-radius:4px 14px 4px 14px}
+.hx-btn-primary{border-radius:4px 18px 4px 18px !important;background:linear-gradient(90deg,#c98a12,#f5c451) !important;color:#071a38 !important}
+.hx-btn-ghost{border-radius:18px 4px 18px 4px !important}
+.hx-trust{margin:0 14px 14px;border-radius:24px !important;border:1px solid rgba(245,196,81,.55)}
+}

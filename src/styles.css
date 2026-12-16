@@ -5710,3 +5710,15 @@ img,video{transform:translateZ(0)}
 section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 @media(max-width:991.98px){*{backdrop-filter:revert}}
 
+
+/* Mobile hero redesign */
+@media(max-width:767.98px){
+.hx-card{border-radius:30px !important;min-height:88svh}
+.hx-body{padding:28px 22px 120px !important;justify-content:flex-end}
+.hx-title{font-size:2.9rem !important;line-height:1.02 !important;letter-spacing:-.02em}
+.hx-sub{display:flex;flex-wrap:wrap;gap:7px}
+.hx-sub-item{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;backdrop-filter:blur(8px)}
+.hx-actions{display:grid !important;grid-template-columns:1fr 1fr;gap:10px}
+.hx-btn{justify-content:center;border-radius:16px !important;padding:15px 10px !important}
+.hx-trust{border-radius:22px 22px 0 0;background:rgba(5,20,45,.88) !important}
+}

@@ -87,9 +87,21 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
         window.removeEventListener("click", gesture);
       };
     }
-    // Phones: only the hero clip plays. Other clips stay on their poster so
-    // video decoding never competes with scrolling.
-    if (typeof window !== "undefined" && window.matchMedia("(max-width: 991.98px)").matches && !eager) { v.preload="none"; v.pause(); return; }
+    // Phones: only the hero clip plays straight away. Other clips stay on
+    // their poster so video decoding never competes with scrolling; an
+    // `eager` clip (home About) only starts downloading/playing once it is
+    // near the viewport, so its ~15MB never fights the hero on first load.
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 991.98px)").matches) {
+      v.preload = "none"; v.pause();
+      if (!eager || !autoPlay) return;
+      if (typeof IntersectionObserver === "undefined") { v.preload = "auto"; void v.play().catch(() => {}); return; }
+      const io = new IntersectionObserver(([e]) => {
+        if (e?.isIntersecting) { v.preload = "auto"; if (v.readyState < 2) v.load(); void v.play().catch(() => {}); }
+        else v.pause();
+      }, { rootMargin: "20% 0px" });
+      io.observe(v);
+      return () => io.disconnect();
+    }
     let alive = true;
     let io: IntersectionObserver | undefined;
     void (eager ? Promise.resolve() : priorityReady).then(() => {
@@ -117,8 +129,8 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       muted
       loop
       playsInline
-      autoPlay={priority||eager} muted playsInline loop
-      preload={priority || eager ? "auto" : "metadata"}
+      autoPlay={priority} muted playsInline loop
+      preload={priority ? "auto" : "none"}
       aria-hidden="true"
     >
       {mobile && <source src={mobile} type="video/mp4" media="(max-width: 767.98px)" />}

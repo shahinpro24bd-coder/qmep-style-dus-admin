@@ -231,7 +231,7 @@ export function HomeContent() {
 
             <div className="abx-media">
               <div className="abx-frame rv" style={{ ["--d" as string]: "120ms" }}>
-                <SiteVideo eager className="abx-video" mp4={custom(get("home.about.video", ""), legacyAboutVideo.url) || aboutVideoAsset.url} poster={custom(get("home.about.img1", ""), legacyAboutPoster.url) || aboutPosterAsset.url} />
+                <SiteVideo className="abx-video" mp4={custom(get("home.about.video", ""), legacyAboutVideo.url) || aboutVideoAsset.url} poster={custom(get("home.about.img1", ""), legacyAboutPoster.url) || aboutPosterAsset.url} />
                 <span className="abx-frame-shade" aria-hidden="true" />
                 <span className="abx-live"><span className="abx-live-dot" /> <T k="home.about.live" d="On Site · UAE" line /></span>
                 {edit && (

@@ -5712,3 +5712,7 @@ body{padding-top:82px}
 .hx-grid,.qn-glow::before,.qn-cta::before{animation:none !important}
 img,video{transform:translateZ(0)}
 }
+
+/* Premium + no hang */
+section{content-visibility:auto;contain-intrinsic-size:auto 800px}
+@media(max-width:991.98px){*{backdrop-filter:revert}}

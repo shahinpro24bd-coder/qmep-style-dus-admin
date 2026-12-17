@@ -5992,3 +5992,11 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-more{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:800}
 .svc3-media img{filter:saturate(1.12) contrast(1.05)}
 }
+
+@media(max-width:767.98px){
+.svc3-body{background:linear-gradient(150deg,#0b2f5e,#071a38) !important}
+.svc3-ctitle{color:#fff !important}
+.svc3-text{color:#c7d4ea !important}
+.svc3-more{color:#f5c451 !important}
+.svc3-media{height:230px !important}
+}

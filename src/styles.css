@@ -5977,3 +5977,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-body{margin-top:-18px;position:relative;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:22px 22px 0 0}
 .svc3-num{transform:rotate(6deg)}
 }
+
+@media(max-width:767.98px){
+@keyframes svcShine{0%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(240%) skewX(-18deg)}}
+.svc3-media::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:svcShine 3.6s ease-in-out infinite}
+.svc3-icon,.svc3-qi{box-shadow:0 12px 28px rgba(11,47,94,.4);border:2px solid #f5c451}
+}

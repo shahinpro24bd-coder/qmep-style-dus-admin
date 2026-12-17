@@ -5935,3 +5935,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-num{font-size:1rem !important;background:#e8a91c !important;color:#071a38 !important;-webkit-text-stroke:0}
 .svc3-media{height:200px !important;margin:14px;border-radius:4px}
 }
+
+/* Service floating overlap creative */
+@media(max-width:767.98px){
+.svc3-card{border:none !important;outline:none;border-radius:28px !important;margin-top:36px;box-shadow:0 24px 50px rgba(7,26,56,.18)}
+.svc3-media{height:190px !important;margin:-36px 18px 0;border-radius:22px;box-shadow:0 16px 34px rgba(7,26,56,.25)}
+}

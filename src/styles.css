@@ -6053,3 +6053,11 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-more{letter-spacing:.14em;text-transform:uppercase;font-weight:800;font-size:.78rem}
 .svc3-arrow{box-shadow:0 10px 24px rgba(232,169,28,.5)}
 .svc3-num{box-shadow:0 10px 24px rgba(7,26,56,.3)}
+
+.svc3-card{transition:transform .45s ease}
+.svc3-card:hover{transform:translateY(-8px)}
+.svc3-ctitle{position:relative;display:inline-block}
+.svc3-ctitle::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:42px;background:linear-gradient(90deg,#e8a91c,transparent);border-radius:99px;transition:width .45s ease}
+.svc3-card:hover .svc3-ctitle::after{width:100%}
+.svc3-media img{transition:transform .8s ease}
+.svc3-card:hover .svc3-media img{transform:scale(1.07)}

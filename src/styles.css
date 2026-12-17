@@ -6061,3 +6061,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-card:hover .svc3-ctitle::after{width:100%}
 .svc3-media img{transition:transform .8s ease}
 .svc3-card:hover .svc3-media img{transform:scale(1.07)}
+
+.svc3-media{height:260px !important}
+.svc3-ctitle{font-size:1.6rem !important}
+.svc3-item{filter:drop-shadow(0 28px 42px rgba(7,26,56,.28))}
+.svc3-num{font-size:1.3rem !important;padding:10px 16px !important}
+.svc3-body{padding:34px 30px !important}

@@ -5818,3 +5818,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 @media(max-width:767.98px){
 .qn-logo{background:#fff;border:2px solid #e8a91c;border-radius:999px;padding:6px 14px;animation:none;transform:none}
 }
+
+/* Nav professional final */
+@media(max-width:767.98px){
+.qn{background:rgba(255,255,255,.96) !important;backdrop-filter:blur(16px);border-bottom:1px solid rgba(7,26,56,.08);border-image:none}
+.qn-logo{background:transparent;border:none;border-radius:0;padding:0;animation:none;transform:none;filter:none;height:52px;width:auto}
+}

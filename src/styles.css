@@ -5913,3 +5913,10 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-media img{transition:transform .8s ease}
 .svc3-card:active .svc3-media img{transform:scale(1.08)}
 }
+
+@media(max-width:767.98px){
+.svc3-item{width:94% !important}
+.svc3-item:nth-child(even){margin-left:auto !important}
+.svc3-item:nth-child(odd){margin-right:auto !important}
+.svc3-card{transform:none !important}
+}

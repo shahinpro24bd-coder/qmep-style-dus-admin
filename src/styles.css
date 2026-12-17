@@ -5776,3 +5776,22 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .hx-trust-txt strong{color:#071a38 !important;font-family:inherit;font-style:normal}
 .hx-trust-txt small{color:#42526b !important}
 }
+/* Trust box: white dynamic rotating card (mobile only) */
+@media(max-width:767.98px){
+.hx-trust{position:relative !important;display:block !important;height:98px;margin:14px 16px 18px !important;padding:0 !important;overflow:hidden !important;background:#fff !important;border:1px solid rgba(232,169,28,.55) !important;border-left:6px solid #e8a91c !important;border-radius:6px 26px 26px 6px !important;box-shadow:0 20px 44px rgba(7,26,56,.20) !important;animation:none !important}
+.hx-trust::before{display:none !important}
+.hx-trust::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#e8a91c,#f5c451);transform-origin:left;animation:hxTrustBar 9s linear infinite}
+.hx-trust-item{position:absolute !important;inset:0;display:flex !important;align-items:center;gap:14px;width:100% !important;height:100%;padding:16px 18px !important;background:transparent !important;border:none !important;border-radius:0 !important;backdrop-filter:none !important;opacity:0;transform:translateY(14px);animation:hxTrustRotate 9s ease-in-out infinite}
+.hx-trust-item:nth-child(2){animation-delay:3s}
+.hx-trust-item:nth-child(3){animation-delay:6s}
+.hx-trust-ico{width:48px !important;height:48px !important;flex:0 0 48px;border-radius:14px !important;background:linear-gradient(135deg,#f5c451,#e8a91c) !important;color:#071a38 !important;font-size:1.05rem}
+.hx-trust-txt strong{color:#071a38 !important;font-family:Georgia,serif !important;font-style:italic;font-size:1.12rem}
+.hx-trust-txt small{color:#42526b !important}
+@keyframes hxTrustRotate{0%{opacity:0;transform:translateY(14px)}6%,30%{opacity:1;transform:translateY(0)}36%,100%{opacity:0;transform:translateY(-14px)}}
+@keyframes hxTrustBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media(max-width:767.98px) and (prefers-reduced-motion:reduce){
+.hx-trust-item{animation:none !important;opacity:0}
+.hx-trust-item:first-child{opacity:1;transform:none}
+.hx-trust::after{animation:none !important}
+}

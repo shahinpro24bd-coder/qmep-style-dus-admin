@@ -5903,3 +5903,13 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-more{color:#0b2f5e !important}
 .svc3-media{height:210px !important}
 }
+
+/* Service structure animation unique */
+@media(max-width:767.98px){
+.svc3-item:nth-child(even) .svc3-card{transform:translateX(14px)}
+.svc3-item:nth-child(odd) .svc3-card{transform:translateX(-6px)}
+.svc3-card{transition:transform .45s ease,box-shadow .45s ease}
+.svc3-card:active{transform:scale(.98)}
+.svc3-media img{transition:transform .8s ease}
+.svc3-card:active .svc3-media img{transform:scale(1.08)}
+}

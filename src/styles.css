@@ -6042,3 +6042,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-card{position:relative;z-index:1}
 
 .svc3-item::before{display:none !important}
+
+.svc3-item{filter:drop-shadow(0 18px 28px rgba(7,26,56,.16))}
+.svc3-body{padding:28px 26px !important}
+.svc3-ctitle{letter-spacing:-.02em}
+.svc3-text{line-height:1.65 !important}

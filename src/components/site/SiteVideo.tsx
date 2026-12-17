@@ -28,6 +28,7 @@ type Props = {
   mp4: string;
   av1?: string | undefined;
   mobile?: string | undefined;
+  mobileAv1?: string | undefined;
   poster?: string | undefined;
   className?: string;
   priority?: boolean;
@@ -38,7 +39,7 @@ type Props = {
   videoRef?: Ref<HTMLVideoElement>;
 };
 
-export function SiteVideo({ mp4, av1, mobile, poster, className, priority = false, eager = false, autoPlay = true, videoRef }: Props) {
+export function SiteVideo({ mp4, av1, mobile, mobileAv1, poster, className, priority = false, eager = false, autoPlay = true, videoRef }: Props) {
   const own = useRef<HTMLVideoElement | null>(null);
   const setRef = (el: HTMLVideoElement | null) => {
     own.current = el;
@@ -118,11 +119,11 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       if (v.readyState < 2) v.load();
     });
     return () => { alive = false; io?.disconnect(); };
-  }, [priority, eager, autoPlay, mp4, av1, mobile]);
+  }, [priority, eager, autoPlay, mp4, av1, mobile, mobileAv1]);
 
   return (
     <video
-      key={`${mobile ?? ""}|${av1 ?? ""}|${mp4}`}
+      key={`${mobileAv1 ?? ""}|${mobile ?? ""}|${av1 ?? ""}|${mp4}`}
       ref={setRef}
       className={className}
       poster={poster}
@@ -133,6 +134,7 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       preload={priority ? "auto" : "none"}
       aria-hidden="true"
     >
+      {mobileAv1 && <source src={mobileAv1} type={AV1_TYPE} media="(max-width: 767.98px)" />}
       {mobile && <source src={mobile} type="video/mp4" media="(max-width: 767.98px)" />}
       {av1 && <source src={av1} type={AV1_TYPE} />}
       <source src={mp4} type="video/mp4" />

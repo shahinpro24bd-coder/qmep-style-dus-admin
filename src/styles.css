@@ -6073,3 +6073,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-item{filter:drop-shadow(0 14px 24px rgba(7,26,56,.12))}
 .svc3-body{padding:26px 24px !important}
 .svc3-num{font-size:1rem !important;padding:7px 12px !important;box-shadow:none}
+
+.svc3-media-shade{display:none !important}
+.svc3-media::after{display:none !important}
+.svc3-media img{filter:none !important}
+.svc3-body{background:#fff !important;backdrop-filter:none !important}

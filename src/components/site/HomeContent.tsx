@@ -7,7 +7,7 @@ import sushiWamaAsset from "@/assets/project-sushiwama.webp.asset.json";
 import { selectedProjects } from "@/lib/projects";
 import { CtaBanner, Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle, WhoWeServe, WhyUs, useInView, REVEAL_MARGIN } from "@/components/site/Sections";
 import heroVideoAsset from "@/assets/hero-onsite-sharp-hd.mp4.asset.json";
-import heroVideoMobileAsset from "@/assets/hero-onsite-portrait-v7.mp4.asset.json";
+import heroVideoMobileAsset from "@/assets/hero-onsite-portrait-v8.mp4.asset.json";
 import heroPosterAsset from "@/assets/hero-onsite-sharp-poster.webp.asset.json";
 import aboutVideoAsset from "@/assets/about-electromechanical-hd.mp4.asset.json";
 import aboutPosterAsset from "@/assets/about-electromechanical-hd-poster.webp.asset.json";

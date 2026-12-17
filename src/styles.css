@@ -5804,8 +5804,3 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .abx-title{letter-spacing:-.02em}
 }
 
-@media(max-width:767.98px){
-.abx-lead{background:linear-gradient(120deg,#fff8e6,#fff);border-radius:0 20px 20px 0;padding:18px 18px 18px 20px;box-shadow:0 14px 34px rgba(7,26,56,.08)}
-.abx-lead::first-letter{font-family:Georgia,serif;font-style:italic;color:#c98a12;font-size:1.6em}
-.abx-text{padding:0 4px}
-}

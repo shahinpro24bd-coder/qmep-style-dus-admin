@@ -6067,3 +6067,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-item{filter:drop-shadow(0 28px 42px rgba(7,26,56,.28))}
 .svc3-num{font-size:1.3rem !important;padding:10px 16px !important}
 .svc3-body{padding:34px 30px !important}
+
+.svc3-media{height:220px !important}
+.svc3-ctitle{font-size:1.35rem !important}
+.svc3-item{filter:drop-shadow(0 14px 24px rgba(7,26,56,.12))}
+.svc3-body{padding:26px 24px !important}
+.svc3-num{font-size:1rem !important;padding:7px 12px !important;box-shadow:none}

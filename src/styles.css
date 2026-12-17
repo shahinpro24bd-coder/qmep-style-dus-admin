@@ -5804,3 +5804,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .abx-title{letter-spacing:-.02em}
 }
 
+
+@media(max-width:767.98px){
+.qn-logo{filter:drop-shadow(0 8px 18px rgba(7,26,56,.18));transform:scale(1.04);transform-origin:left center}
+.qn{border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#e8a91c,#0b2f5e,transparent) 1}
+}

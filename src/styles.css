@@ -5866,3 +5866,10 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-body{width:100% !important;padding:24px !important}
 .svc3-card{border-radius:24px !important;box-shadow:0 24px 54px rgba(7,26,56,.14) !important}
 }
+
+/* Service cards blueprint creative */
+@media(max-width:767.98px){
+.svc3-card{border-radius:0 36px 0 36px !important;background:linear-gradient(160deg,#fff,#eef4ff) !important;border:1px solid #c9d8f2 !important}
+.svc3-media{clip-path:polygon(0 0,92% 0,100% 100%,0 100%)}
+.svc3-num{font-size:1.4rem !important;background:transparent !important;color:#e8a91c !important;-webkit-text-stroke:1px #071a38}
+}

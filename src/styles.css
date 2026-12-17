@@ -5928,3 +5928,10 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-num{font-size:2.2rem !important;background:transparent !important;color:transparent !important;-webkit-text-stroke:2px #e8a91c}
 .svc3-media{height:170px !important}
 }
+
+/* Service gold frame editorial */
+@media(max-width:767.98px){
+.svc3-card{border:2px solid #e8a91c !important;border-radius:6px !important;outline:1px solid #071a38;outline-offset:-10px}
+.svc3-num{font-size:1rem !important;background:#e8a91c !important;color:#071a38 !important;-webkit-text-stroke:0}
+.svc3-media{height:200px !important;margin:14px;border-radius:4px}
+}

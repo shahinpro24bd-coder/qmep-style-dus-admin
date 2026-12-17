@@ -5797,3 +5797,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 }
 
 @media(max-width:767.98px){.hx-body{padding-bottom:28px !important}}
+
+@media(max-width:767.98px){
+.abx-lead{font-size:1.08rem !important;line-height:1.75 !important;color:#1d2f4d !important;border-left:4px solid #e8a91c;padding-left:16px}
+.abx-text{font-size:.98rem !important;line-height:1.8 !important;color:#5a6b84 !important}
+.abx-title{letter-spacing:-.02em}
+}

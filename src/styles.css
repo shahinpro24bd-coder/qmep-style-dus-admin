@@ -6036,3 +6036,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-body{background:rgba(255,255,255,.95) !important}
 
 .svc3-card{border:none !important;background:#fff !important;clip-path:polygon(0 1%,4% 0,12% 1%,22% 0,34% 1%,46% 0,58% 1%,70% 0,82% 1%,92% 0,100% 1%,100% 99%,92% 100%,80% 99%,68% 100%,56% 99%,44% 100%,32% 99%,20% 100%,10% 99%,0 100%) !important}
+
+.svc3-item{position:relative}
+.svc3-item::before{content:"";position:absolute;inset:8px -6px -8px 6px;background:#e8a91c;clip-path:polygon(0 1%,4% 0,12% 1%,22% 0,34% 1%,46% 0,58% 1%,70% 0,82% 1%,92% 0,100% 1%,100% 99%,92% 100%,80% 99%,68% 100%,56% 99%,44% 100%,32% 99%,20% 100%,10% 99%,0 100%);z-index:0}
+.svc3-card{position:relative;z-index:1}

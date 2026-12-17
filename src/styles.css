@@ -5841,3 +5841,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3{background:linear-gradient(180deg,#f4f8ff,#fff8e6) !important}
 .svc3-title{color:#071a38 !important}
 .svc3-head p{color:#42526b !important}
+
+/* Service cards 10x modern */
+.svc3-card{border-radius:28px !important;overflow:hidden;box-shadow:0 28px 60px rgba(7,26,56,.16) !important;border:1px solid rgba(232,169,28,.45) !important;background:#fff !important}
+.svc3-media{clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.svc3-num{background:#e8a91c !important;color:#071a38 !important;border-radius:999px !important}

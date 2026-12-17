@@ -6,8 +6,10 @@ import alWarqaAsset from "@/assets/project-al-warqa-g9.webp.asset.json";
 import sushiWamaAsset from "@/assets/project-sushiwama.webp.asset.json";
 import { selectedProjects } from "@/lib/projects";
 import { CtaBanner, Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle, WhoWeServe, WhyUs, useInView, REVEAL_MARGIN } from "@/components/site/Sections";
-import heroVideoAsset from "@/assets/hero-onsite-sharp-hd.mp4.asset.json";
-import heroVideoMobileAsset from "@/assets/hero-onsite-portrait-v8.mp4.asset.json";
+const heroVideoAsset = { url: "/media/hero-qmep-worker-v3.mp4"};
+const heroVideoAv1Asset = { url: "/media/hero-qmep-worker-v3.av1.mp4"};
+const heroVideoMobileAsset = { url: "/media/hero-qmep-worker-mobile-v3.mp4"};
+const heroVideoMobileAv1Asset = { url: "/media/hero-qmep-worker-mobile-v3.av1.mp4"};
 import heroPosterAsset from "@/assets/hero-onsite-sharp-poster.webp.asset.json";
 import aboutVideoAsset from "@/assets/about-electromechanical-hd.mp4.asset.json";
 import aboutPosterAsset from "@/assets/about-electromechanical-hd-poster.webp.asset.json";
@@ -160,7 +162,7 @@ export function HomeContent() {
       {/* Hero — corporate MEP hero: dark navy overlay on the services video, centred-left copy, two CTAs, trust bar */}
       <section className="hx">
         <div className="hx-card">
-          <SiteVideo priority className="hx-video" mp4={heroVideoAsset.url} mobile={heroVideoMobileAsset.url} poster={heroPosterAsset.url} />
+          <SiteVideo priority className="hx-video" mp4={heroVideoAsset.url} av1={heroVideoAv1Asset.url} mobile={heroVideoMobileAsset.url} mobileAv1={heroVideoMobileAv1Asset.url} poster={heroPosterAsset.url} />
           <div className="hx-shade" aria-hidden="true" />
           <div className="hx-grid" aria-hidden="true" />
 

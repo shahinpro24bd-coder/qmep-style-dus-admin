@@ -6007,3 +6007,11 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-text{color:#5a6b84 !important}
 .svc3-more{color:#0b2f5e !important}
 }
+
+@media(max-width:767.98px){
+.svc3-item{margin-bottom:28px !important}
+.svc3-card{box-shadow:10px 10px 0 rgba(232,169,28,.75),0 26px 52px rgba(7,26,56,.16)}
+.svc3-body{padding:30px 26px 28px !important}
+.svc3-text{font-size:.95rem !important}
+.svc3-arrow{width:46px;height:46px}
+}

@@ -5846,3 +5846,16 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-card{border-radius:28px !important;overflow:hidden;box-shadow:0 28px 60px rgba(7,26,56,.16) !important;border:1px solid rgba(232,169,28,.45) !important;background:#fff !important}
 .svc3-media{clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
 .svc3-num{background:#e8a91c !important;color:#071a38 !important;border-radius:999px !important}
+
+@media(max-width:767.98px){
+.svc3-media{height:180px !important}
+.svc3-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.svc3-body{padding:18px !important}
+}
+
+/* Service cards horizontal */
+@media(max-width:767.98px){
+.svc3-card{display:flex !important;flex-direction:row !important;align-items:stretch}
+.svc3-media{width:38% !important;height:auto !important;min-height:190px;clip-path:none}
+.svc3-body{width:62% !important}
+}

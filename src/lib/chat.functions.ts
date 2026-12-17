@@ -29,7 +29,7 @@ User: ${data.q}
 HARD RULE: Reply ONLY in the exact language and script of the last user message. Arabic script question = full Arabic script answer, never English/Roman. Urdu script (آپ کی سروسز) = answer in Urdu Nastaliq script only, NEVER Roman Urdu. English = English. Roman = Roman. Check your reply script before sending.
 Assistant:`;
   try{
-   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.7,maxOutputTokens:600}})});
+   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.5,maxOutputTokens:280}})});
    const j:any=await r.json();
    return {a:j?.candidates?.[0]?.content?.parts?.map((p:any)=>p.text).join("")??"",fallback:false};
   }catch{return {a:"",fallback:true};}

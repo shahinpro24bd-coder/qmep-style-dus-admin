@@ -5837,3 +5837,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-item{width:100% !important;max-width:100% !important;margin-bottom:22px}
 .svc3-marquee{display:none !important}
 }
+
+.svc3{background:linear-gradient(180deg,#f4f8ff,#fff8e6) !important}
+.svc3-title{color:#071a38 !important}
+.svc3-head p{color:#42526b !important}

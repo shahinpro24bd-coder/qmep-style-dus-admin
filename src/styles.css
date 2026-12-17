@@ -5770,3 +5770,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .hx-trust-item{display:flex;width:100%;animation:hxtick 9s infinite}
 @keyframes hxtick{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-100%)}66%,94%{transform:translateY(-200%)}100%{transform:translateY(0)}}
 }
+
+@media(max-width:767.98px){
+.hx-trust{background:#fff !important;border-left:6px solid #e8a91c !important;border-radius:6px 26px 26px 6px !important;box-shadow:0 20px 44px rgba(7,26,56,.18)}
+.hx-trust-txt strong{color:#071a38 !important;font-family:inherit;font-style:normal}
+.hx-trust-txt small{color:#42526b !important}
+}

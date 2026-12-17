@@ -5959,3 +5959,13 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-item:nth-child(even) .svc3-media{order:2}
 .svc3-item:nth-child(even) .svc3-body{order:1}
 }
+
+/* Service normal card creative design */
+@media(max-width:767.98px){
+.svc3-card{display:block !important;border-radius:28px !important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#e8a91c,#0b2f5e,#e8a91c) border-box !important;border:2px solid transparent !important;overflow:hidden;box-shadow:0 20px 46px rgba(7,26,56,.16)}
+.svc3-media{height:210px !important;margin:0;border-radius:0;order:initial}
+.svc3-body{padding:24px 22px !important;display:block}
+.svc3-item:nth-child(even) .svc3-media,.svc3-item:nth-child(even) .svc3-body{order:initial}
+.svc3-ctitle{font-size:1.35rem !important}
+.svc3-arrow{background:linear-gradient(135deg,#f5c451,#e8a91c) !important;box-shadow:0 8px 20px rgba(232,169,28,.45)}
+}

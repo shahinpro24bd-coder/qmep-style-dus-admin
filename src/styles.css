@@ -6015,3 +6015,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-text{font-size:.95rem !important}
 .svc3-arrow{width:46px;height:46px}
 }
+
+@media(max-width:767.98px){
+.svc3-card{border:none !important;clip-path:polygon(0 1%,4% 0,12% 1%,22% 0,34% 1%,46% 0,58% 1%,70% 0,82% 1%,92% 0,100% 1%,100% 99%,92% 100%,80% 99%,68% 100%,56% 99%,44% 100%,32% 99%,20% 100%,10% 99%,0 100%)}
+}

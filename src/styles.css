@@ -5895,3 +5895,11 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 }
 
 @media(max-width:767.98px){.svc3-more{color:#f5c451 !important}}
+
+@media(max-width:767.98px){
+.svc3-card{background:#fff !important;border-radius:24px !important}
+.svc3-ctitle{color:#071a38 !important}
+.svc3-text{color:#5a6b84 !important}
+.svc3-more{color:#0b2f5e !important}
+.svc3-media{height:210px !important}
+}

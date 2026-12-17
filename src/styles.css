@@ -5879,3 +5879,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-card{border:1px dashed #7ea6e0 !important}
 .svc3-ctitle{font-size:1.25rem !important}
 }
+
+@media(max-width:767.98px){
+.svc3-card{border-radius:24px !important;background:#fff !important;border:1px solid rgba(232,169,28,.4) !important}
+.svc3-media{height:210px !important;clip-path:none}
+.svc3-num{background:#e8a91c !important;color:#071a38 !important;-webkit-text-stroke:0;font-size:1rem !important}
+}

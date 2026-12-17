@@ -6023,3 +6023,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 @media(max-width:767.98px){
 .svc3-card{clip-path:none;border:1px solid rgba(232,169,28,.35) !important}
 }
+
+@media(max-width:767.98px){
+.svc3-card{clip-path:none;border:2px solid transparent !important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#e8a91c,#0b2f5e,#e8a91c) border-box !important;border-radius:30px 30px 30px 6px !important;box-shadow:10px 10px 0 rgba(232,169,28,.75),0 26px 52px rgba(7,26,56,.16)}
+.svc3-media{clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.svc3-body{background:rgba(255,255,255,.95) !important;margin-top:-18px;border-radius:22px 22px 0 0}
+}

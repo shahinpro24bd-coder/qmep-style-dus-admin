@@ -5873,3 +5873,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-media{clip-path:polygon(0 0,92% 0,100% 100%,0 100%)}
 .svc3-num{font-size:1.4rem !important;background:transparent !important;color:#e8a91c !important;-webkit-text-stroke:1px #071a38}
 }
+
+@media(max-width:767.98px){
+.svc3-media{height:150px !important}
+.svc3-card{border:1px dashed #7ea6e0 !important}
+.svc3-ctitle{font-size:1.25rem !important}
+}

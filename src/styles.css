@@ -6047,3 +6047,9 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .svc3-body{padding:28px 26px !important}
 .svc3-ctitle{letter-spacing:-.02em}
 .svc3-text{line-height:1.65 !important}
+
+.svc3-media img{filter:saturate(1.15) contrast(1.06)}
+.svc3-foot{border-top:1px dashed rgba(232,169,28,.6);padding-top:16px;margin-top:18px}
+.svc3-more{letter-spacing:.14em;text-transform:uppercase;font-weight:800;font-size:.78rem}
+.svc3-arrow{box-shadow:0 10px 24px rgba(232,169,28,.5)}
+.svc3-num{box-shadow:0 10px 24px rgba(7,26,56,.3)}

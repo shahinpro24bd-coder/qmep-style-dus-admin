@@ -5795,3 +5795,5 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .hx-trust-item:first-child{opacity:1;transform:none}
 .hx-trust::after{animation:none !important}
 }
+
+@media(max-width:767.98px){.hx-body{padding-bottom:28px !important}}

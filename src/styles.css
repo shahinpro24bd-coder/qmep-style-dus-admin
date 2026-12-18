@@ -6092,3 +6092,5 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .abx-pillar-grid{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:24px !important}
 .abx-pillars .abx-pillar{display:flex !important;flex-direction:column;height:100%}
 @media(max-width:991px){.abx-pillar-grid{grid-template-columns:1fr !important}}
+.abx-pillars .abx-pillar{opacity:1 !important;visibility:visible !important;transform:none !important;min-height:440px;position:relative;overflow:hidden}
+.abx-pillars .abx-pillar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

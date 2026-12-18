@@ -6118,6 +6118,6 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 @media(max-width:991px){.abx-path{grid-template-columns:1fr}}
 
 /* fix hang/design */
-*{animation-duration:.01ms !important;transition-duration:.15s !important}
+
 .qm-chat-toggle{bottom:96px !important;right:18px !important}
 body{padding-bottom:0 !important}

@@ -62,7 +62,7 @@ const HERO_SLOGANS = [
   { k: "home.hero.s3", a: "MEP Contractor", b: "of", c: "Choice." },
   { k: "home.hero.s4", a: "Building a Better", b: "Tomorrow", c: "Together." },
 ];
-const HERO_SLOGAN_MS = 4200;
+const HERO_SLOGAN_MS = 999999999;
 
 /** Rotating hero headline: each slogan's lines rise in, then slide up and out as the next one arrives. */
 function HeroTitle({ edit }: { edit: boolean }) {

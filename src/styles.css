@@ -6123,3 +6123,11 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 body{padding-bottom:0 !important}
 .qt-section .col-lg-7{display:none !important}
 .qt-section .col-lg-5{width:100%;max-width:820px;margin:auto;text-align:center}
+.qt-section h2,.qt-section .display-5{color:#fff !important}
+.qt-section .col-lg-7{display:block !important}
+.qt-section .col-lg-5{max-width:none;text-align:left}
+.qt-section{border-radius:28px;overflow:hidden}
+.qt-section .qt-line{border-radius:16px}
+.qt-section{background:linear-gradient(135deg,#071a33,#0b2a52);padding:64px 0}
+.qt-section h2{color:#fff !important;letter-spacing:-.02em}
+.qt-section .qt-line{background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.35)}

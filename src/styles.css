@@ -6085,3 +6085,17 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .hx-stats{display:none}
 @media(min-width:992px){.hx-stats{display:flex;flex-direction:column;gap:14px;position:absolute;right:48px;top:50%;transform:translateY(-50%);z-index:5}.hx-stats div{background:rgba(255,255,255,.94);border-left:4px solid #c9a227;border-radius:16px;padding:16px 22px;min-width:190px;box-shadow:0 18px 40px rgba(0,0,0,.25)}.hx-stats b{display:block;font-size:30px;color:#071a38}.hx-stats span{color:#5a6b84;font-size:14px}}
 
+
+/* What We Do modern v2 */
+.abx-pillars{background:#071a38 !important;padding:100px 0 !important;position:relative;overflow:hidden}
+.abx-pillars .sd-title{color:#fff !important}
+.abx-pillar-grid{display:grid !important;grid-template-columns:repeat(3,1fr);gap:24px !important}
+.abx-pillar{border-radius:24px !important;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);transition:.4s}
+.abx-pillar:hover{transform:translateY(-12px);border-color:#c9a227}
+.abx-pillar img{width:100%;height:220px;object-fit:cover}
+.abx-pillar-shade{display:none !important}
+.abx-pillar-letter{position:absolute;top:16px;right:16px;background:#c9a227;color:#071a38;border-radius:999px;padding:8px 14px;font-weight:800}
+.abx-pillar-body{position:static !important;padding:26px !important;background:transparent}
+.abx-pillar-body h3{color:#fff !important}.abx-pillar-body p{color:#cbd8ea !important;line-height:1.7}
+.abx-pillar-tags{display:flex;flex-wrap:wrap;gap:8px}.abx-pillar-tags span{border:1px solid rgba(201,162,39,.6);color:#f3d27a;border-radius:999px;padding:6px 11px;font-size:13px}
+@media(max-width:991px){.abx-pillar-grid{grid-template-columns:1fr}}

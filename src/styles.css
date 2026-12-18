@@ -6138,3 +6138,5 @@ body{padding-bottom:0 !important}
 .abx-values .abx-value{background:#fff !important;border:1px solid #d4af37 !important}
 .abx-values .abx-value h3,.abx-values .abx-value p,.abx-values h2,.abx-values p{color:#071a33 !important;opacity:1 !important}
 .fa,.fab{color:#d4af37 !important}
+.abx-value-qi,.abx-value-num{color:#b8860b !important;font-size:28px !important}
+.abx-value{border-radius:20px !important;padding:24px !important}

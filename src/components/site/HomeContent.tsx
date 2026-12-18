@@ -5,11 +5,9 @@ import heritageVillageAsset from "@/assets/project-heritage-village.webp.asset.j
 import alWarqaAsset from "@/assets/project-al-warqa-g9.webp.asset.json";
 import sushiWamaAsset from "@/assets/project-sushiwama.webp.asset.json";
 import { selectedProjects } from "@/lib/projects";
-import { CtaBanner, Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle, WhoWeServe, WhyUs, useInView, useSwipe, REVEAL_MARGIN } from "@/components/site/Sections";
-const heroVideoAsset = { url: "/media/hero-qmep-worker-v3.mp4"};
-const heroVideoAv1Asset = { url: "/media/hero-qmep-worker-v3.av1.mp4"};
-const heroVideoMobileAsset = { url: "/media/hero-qmep-worker-mobile-v4.mp4"};
-const heroVideoMobileAv1Asset = { url: "/media/hero-qmep-worker-mobile-v4.av1.mp4"};
+import { CtaBanner, Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle, WhoWeServe, WhyUs, useInView, REVEAL_MARGIN } from "@/components/site/Sections";
+import heroVideoAsset from "@/assets/hero-onsite-sharp-hd.mp4.asset.json";
+import heroVideoMobileAsset from "@/assets/hero-onsite-portrait-v9.mp4.asset.json";
 import heroPosterAsset from "@/assets/hero-onsite-sharp-poster.webp.asset.json";
 import aboutVideoAsset from "@/assets/about-electromechanical-hd.mp4.asset.json";
 import aboutPosterAsset from "@/assets/about-electromechanical-hd-poster.webp.asset.json";
@@ -156,17 +154,13 @@ export function HomeContent() {
     return () => { io.disconnect(); if (raf) cancelAnimationFrame(raf); };
   }, [edit, badgeTarget]);
   const [pjRef, pjIn] = useInView<HTMLElement>(0.1);
-  const pjSwipe = useSwipe(
-    () => setTab((t) => (t + 1) % featuredProjects.length),
-    () => setTab((t) => (t - 1 + featuredProjects.length) % featuredProjects.length),
-  );
   const cur = featuredProjects[tab]!;
   return (
     <>
       {/* Hero — corporate MEP hero: dark navy overlay on the services video, centred-left copy, two CTAs, trust bar */}
       <section className="hx">
         <div className="hx-card">
-          <SiteVideo priority className="hx-video" mp4={heroVideoAsset.url} av1={heroVideoAv1Asset.url} mobile={heroVideoMobileAsset.url} mobileAv1={heroVideoMobileAv1Asset.url} poster={heroPosterAsset.url} />
+          <SiteVideo priority className="hx-video" mp4={heroVideoAsset.url} mobile={heroVideoMobileAsset.url} poster={heroPosterAsset.url} />
           <div className="hx-shade" aria-hidden="true" />
           <div className="hx-grid" aria-hidden="true" />
 
@@ -187,7 +181,7 @@ export function HomeContent() {
             </div>
           </div>
 
-          <ul className="hx-trust hx-in" style={{ ["--d" as string]: "680ms" }}>
+          <div className="hx-stats"><div><b>2007</b><span>Established</span></div><div><b>250+</b><span>Projects</span></div><div><b>UAE</b><span>Dubai · Abu Dhabi</span></div></div><ul className="hx-trust hx-in" style={{ ["--d" as string]: "680ms" }}>
             {[
               { icon: "fa-drafting-compass", t: "Established 2007", d: "Nearly 20 years of UAE MEP experience" },
               { icon: "fa-award", t: "Speed & Quality", d: "Timely delivery without compromising workmanship" },
@@ -303,7 +297,7 @@ export function HomeContent() {
               </div>
             </div>
             <div className="col-lg-8 mx-rv" style={{ ["--d" as string]: "350ms" }}>
-              <div className="pjx-panel" role="tabpanel" {...pjSwipe}>
+              <div className="pjx-panel" role="tabpanel">
                 <div className="pjx-inner">
                   <div className="pjx-media" key={`m${tab}`}>
                     <Img k={`home.proj.${tab}.image`} d={cur.image} alt={cur.title} />

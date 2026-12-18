@@ -6106,3 +6106,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .abx-value-num{color:#c9a227 !important;font-weight:800}
 .abx-value-arrow{display:none}
 @media(max-width:991px){.abx-values .col-lg-8{grid-template-columns:1fr}}
+.abx-values{background:radial-gradient(circle at 50% 0,#17365f,#071a38 65%) !important;color:#fff}
+.abx-values .sd-title{color:#fff !important}.abx-values p{color:#cbd8ea !important}
+.abx-value{background:rgba(255,255,255,.07);border:1px solid rgba(201,162,39,.45);backdrop-filter:blur(12px);border-radius:28px;transition:.4s}
+.abx-value:hover{transform:translateY(-12px) rotate(-1deg);background:rgba(255,255,255,.12)}
+.abx-value h3{color:#fff !important}.abx-value p{color:#d6e2f2 !important}

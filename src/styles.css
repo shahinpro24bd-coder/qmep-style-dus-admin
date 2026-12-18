@@ -6111,3 +6111,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .abx-value{background:rgba(255,255,255,.07);border:1px solid rgba(201,162,39,.45);backdrop-filter:blur(12px);border-radius:28px;transition:.4s}
 .abx-value:hover{transform:translateY(-12px) rotate(-1deg);background:rgba(255,255,255,.12)}
 .abx-value h3{color:#fff !important}.abx-value p{color:#d6e2f2 !important}
+
+/* Our Approach row column */
+.abx-path{display:grid !important;grid-template-columns:repeat(5,1fr);gap:18px}
+.abx-step{background:#fff;border:1px solid #dbe5f2;border-radius:20px;padding:26px 18px;text-align:center;box-shadow:0 14px 35px rgba(7,26,56,.07)}
+@media(max-width:991px){.abx-path{grid-template-columns:1fr}}

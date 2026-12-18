@@ -6087,21 +6087,3 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 
 
 
-/* What We Do editorial v3 */
-.abx-pillars{background:#f6f8fb !important;padding:110px 0 !important}
-.abx-pillars .abx-head{text-align:left;max-width:760px;margin-bottom:56px}
-.abx-pillars .sd-title{color:#071a38 !important;font-size:clamp(42px,6vw,76px) !important;line-height:.95 !important}
-.abx-pillars .sd-title em{color:#c9a227 !important}
-.abx-pillar-grid{display:flex !important;flex-direction:column;gap:0 !important;border-top:1px solid #d8e2ef}
-.abx-pillars .abx-pillar{display:grid !important;grid-template-columns:110px 1fr 420px;align-items:center;gap:36px;padding:38px 10px;border-bottom:1px solid #d8e2ef;background:transparent;transition:.35s}
-.abx-pillar:hover{background:#fff;padding-left:24px;padding-right:24px}
-.abx-pillars .abx-pillar img{grid-column:3;grid-row:1;width:420px;height:250px;object-fit:cover;border-radius:22px}
-.abx-pillar-shade{display:none !important}
-.abx-pillars .abx-pillar-letter{grid-column:1;grid-row:1;font-size:96px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:2px #c9a227}
-.abx-pillars .abx-pillar-body{grid-column:2;grid-row:1;position:static !important;padding:0 !important;background:transparent}
-.abx-pillar-body h3{color:#071a38 !important;font-size:38px;margin-bottom:14px}
-.abx-pillar-body p{color:#52647c !important;font-size:17px;line-height:1.75}
-.abx-pillar-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
-.abx-pillar-tags span{background:#071a38;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
-@media(max-width:991px){.abx-pillar{grid-template-columns:64px 1fr;gap:18px}.abx-pillars .abx-pillar img{grid-column:1/-1;grid-row:2;width:100%;height:220px}.abx-pillar-letter{font-size:58px}.abx-pillar-body h3{font-size:28px}}
-.abx-pillars .abx-pillar-body p{color:#33465f !important;-webkit-text-fill-color:#33465f !important;background:none !important;opacity:1 !important}

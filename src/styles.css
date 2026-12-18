@@ -6114,3 +6114,4 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 }
 /* Hand swipe on rotating card sliders: vertical page scroll stays native */
 .wwhx-detail,.wwhx-stage,.prx-panel,.wcx-card,.pjx-panel{touch-action:pan-y}
+.pjx-media img,.wwhx-img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none}

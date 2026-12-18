@@ -181,7 +181,7 @@ export function HomeContent() {
             </div>
           </div>
 
-          <div className="hx-stats"><div><b>2007</b><span>Established</span></div><div><b>250+</b><span>Projects</span></div><div><b>UAE</b><span>Dubai · Abu Dhabi</span></div></div><ul className="hx-trust hx-in" style={{ ["--d" as string]: "680ms" }}>
+          <ul className="hx-trust hx-in" style={{ ["--d" as string]: "680ms" }}>
             {[
               { icon: "fa-drafting-compass", t: "Established 2007", d: "Nearly 20 years of UAE MEP experience" },
               { icon: "fa-award", t: "Speed & Quality", d: "Timely delivery without compromising workmanship" },

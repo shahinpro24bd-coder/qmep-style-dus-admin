@@ -5,7 +5,7 @@ import heritageVillageAsset from "@/assets/project-heritage-village.webp.asset.j
 import alWarqaAsset from "@/assets/project-al-warqa-g9.webp.asset.json";
 import sushiWamaAsset from "@/assets/project-sushiwama.webp.asset.json";
 import { selectedProjects } from "@/lib/projects";
-import { CtaBanner, Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle, WhoWeServe, WhyUs, useInView, REVEAL_MARGIN } from "@/components/site/Sections";
+import { CtaBanner, Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle, WhoWeServe, WhyUs, useInView, useSwipe, REVEAL_MARGIN } from "@/components/site/Sections";
 const heroVideoAsset = { url: "/media/hero-qmep-worker-v3.mp4"};
 const heroVideoAv1Asset = { url: "/media/hero-qmep-worker-v3.av1.mp4"};
 const heroVideoMobileAsset = { url: "/media/hero-qmep-worker-mobile-v4.mp4"};
@@ -156,6 +156,10 @@ export function HomeContent() {
     return () => { io.disconnect(); if (raf) cancelAnimationFrame(raf); };
   }, [edit, badgeTarget]);
   const [pjRef, pjIn] = useInView<HTMLElement>(0.1);
+  const pjSwipe = useSwipe(
+    () => setTab((t) => (t + 1) % featuredProjects.length),
+    () => setTab((t) => (t - 1 + featuredProjects.length) % featuredProjects.length),
+  );
   const cur = featuredProjects[tab]!;
   return (
     <>
@@ -299,7 +303,7 @@ export function HomeContent() {
               </div>
             </div>
             <div className="col-lg-8 mx-rv" style={{ ["--d" as string]: "350ms" }}>
-              <div className="pjx-panel" role="tabpanel">
+              <div className="pjx-panel" role="tabpanel" {...pjSwipe}>
                 <div className="pjx-inner">
                   <div className="pjx-media" key={`m${tab}`}>
                     <Img k={`home.proj.${tab}.image`} d={cur.image} alt={cur.title} />

@@ -6116,3 +6116,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 800px}
 .abx-path{display:grid !important;grid-template-columns:repeat(5,1fr);gap:18px}
 .abx-step{background:#fff;border:1px solid #dbe5f2;border-radius:20px;padding:26px 18px;text-align:center;box-shadow:0 14px 35px rgba(7,26,56,.07)}
 @media(max-width:991px){.abx-path{grid-template-columns:1fr}}
+
+/* fix hang/design */
+*{animation-duration:.01ms !important;transition-duration:.15s !important}
+.qm-chat-toggle{bottom:96px !important;right:18px !important}
+body{padding-bottom:0 !important}

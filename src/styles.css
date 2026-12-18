@@ -6142,3 +6142,4 @@ body{padding-bottom:0 !important}
 .abx-value{border-radius:20px !important;padding:24px !important}
 .abx-value-qi{background:#071a33 !important;color:#fff !important;border-radius:14px;padding:12px}
 .abx-value-qi{background:#e8eef7 !important;color:#fff !important}
+.abx-value-qi *,.abx-value-qi svg{color:#fff !important;fill:#fff !important;stroke:#fff !important}

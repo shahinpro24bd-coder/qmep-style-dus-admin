@@ -6212,3 +6212,9 @@ body{padding-bottom:0 !important}
 .cvspot-panel footer label{position:absolute;right:120px;bottom:38px;text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:#24344d}
 .cvspot-panel footer{flex-wrap:wrap}.cvspot-panel footer div{order:3;flex-basis:calc(100% - 110px)}
 .cvspot-list button.active .cvspot-mini{outline:1px solid #c79a2e;outline-offset:3px}
+
+.cvspot-panel{min-height:460px!important}.cvspot-values{opacity:.55}
+.cvspot-panel:before{width:55%;height:70%;opacity:.9}
+.abx-values.cvspot:before{background:repeating-linear-gradient(115deg,transparent 0 55px,rgba(185,138,30,.20) 56px,transparent 57px),repeating-linear-gradient(25deg,transparent 0 90px,rgba(7,26,51,.10) 91px,transparent 92px)}
+.cvspot-panel:after{left:3%;right:3%;border-radius:4px}
+.cvspot-panel footer label{right:110px}

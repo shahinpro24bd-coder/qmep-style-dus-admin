@@ -196,12 +196,12 @@ export function AboutPage() {
         <div className="container">
           <span className="ind-kicker">— CORE VALUES</span>
           <h2 className="sd-title">What Guides Every Project</h2>
-          <p>Six core commitments shape how we engineer,<br/>execute and support every client across the UAE.</p>
+          <p className="cvspot-lead">Six core commitments shape how we engineer,<br/>execute and support every client across the UAE.</p><span className="cvspot-values">VALUES</span>
           <div className="cvspot-grid">
             <div className="cvspot-panel">
               <Qi name={values[activeValue].icon} className="cvspot-icon" />
               <div><small>{String(activeValue+1).padStart(2,"0")} — CORE COMMITMENT</small><h3>{values[activeValue].title}</h3><p>{values[activeValue].text}</p></div>
-              <b>{String(activeValue+1).padStart(2,"0")}</b>
+              <b>{String(activeValue+1).padStart(2,"0")}</b><footer><span>{String(activeValue+1).padStart(2,"0")} / 06</span><div>{values.map((_,i)=>(<i key={i} className={i===activeValue?"on":""}/>))}</div><button onClick={()=>setActiveValue((activeValue+5)%6)}>‹</button><button onClick={()=>setActiveValue((activeValue+1)%6)}>›</button></footer>
             </div>
             <div className="cvspot-list">{values.map((v,i)=>(<button key={v.title} onClick={()=>setActiveValue(i)} className={i===activeValue?"active":""}><span>{String(i+1).padStart(2,"0")}</span><Qi name={v.icon} className="cvspot-mini"/><strong>{v.title}</strong><em>→</em></button>))}</div>
           </div>

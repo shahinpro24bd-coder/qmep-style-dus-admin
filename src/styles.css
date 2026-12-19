@@ -6218,3 +6218,4 @@ body{padding-bottom:0 !important}
 .abx-values.cvspot:before{background:repeating-linear-gradient(115deg,transparent 0 55px,rgba(185,138,30,.20) 56px,transparent 57px),repeating-linear-gradient(25deg,transparent 0 90px,rgba(7,26,51,.10) 91px,transparent 92px)}
 .cvspot-panel:after{left:3%;right:3%;border-radius:4px}
 .cvspot-panel footer label{right:110px}
+.cvspot-panel{min-height:380px!important;padding:42px 52px 105px!important}.cvspot-list button{height:64px!important;min-height:64px!important}.cvspot-panel p{font-size:20px!important;line-height:1.7!important}

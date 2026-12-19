@@ -6203,3 +6203,4 @@ body{padding-bottom:0 !important}
 .abx-values.cvspot .ind-kicker,.abx-values.cvspot h2.sd-title,.abx-values.cvspot .container>p,.abx-values.cvspot .cvspot-grid{position:relative;z-index:2}
 .abx-values.cvspot .cvspot-panel footer button:last-child{color:#fff!important}
 .abx-values.cvspot .cvspot-list button.active em{color:#fff!important}
+.cvspot .container{max-width:1280px}.cvspot-grid{grid-template-columns:1.55fr 1fr;align-items:stretch}.cvspot-panel{padding:70px}.cvspot-panel h3{font-size:64px;line-height:1}.cvspot-panel p{max-width:520px;font-size:19px;line-height:1.65}.cvspot-list button{height:82px}

@@ -6144,3 +6144,6 @@ body{padding-bottom:0 !important}
 .abx-value-qi{background:#e8eef7 !important;color:#fff !important}
 .abx-value-qi *,.abx-value-qi svg{color:#fff !important;fill:#fff !important;stroke:#fff !important}
 *{will-change:auto}html{scroll-behavior:auto}.abx-value,.svc3-card{transform:translateZ(0)}
+.abx-values{background:linear-gradient(135deg,#071a33,#0b2a52)!important}
+.abx-value{background:rgba(255,255,255,.08)!important;backdrop-filter:blur(12px);border:1px solid rgba(212,175,55,.4)!important}
+.abx-value h3,.abx-value p{color:#fff!important}

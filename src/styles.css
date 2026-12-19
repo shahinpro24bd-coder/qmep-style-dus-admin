@@ -6147,3 +6147,5 @@ body{padding-bottom:0 !important}
 .abx-values{background:linear-gradient(135deg,#071a33,#0b2a52)!important}
 .abx-value{background:rgba(255,255,255,.08)!important;backdrop-filter:blur(12px);border:1px solid rgba(212,175,55,.4)!important}
 .abx-value h3,.abx-value p{color:#fff!important}
+.abx-values{background:#fff!important}.abx-value{background:#fff!important;border:1px solid #d4af37!important;backdrop-filter:none}
+.abx-value h3,.abx-value p{color:#0b2a52!important}

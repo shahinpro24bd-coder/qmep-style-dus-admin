@@ -6156,3 +6156,50 @@ body{padding-bottom:0 !important}
 .cvspot h2,.cvspot>p,.cvspot .container>p{color:#071a33!important}.cvspot-list button.active,.cvspot-list button.active strong{color:#fff!important}.cvspot-panel b{z-index:0;opacity:.5}.cvspot-panel>*{position:relative;z-index:1}
 .abx-values.cvspot .container h2.sd-title{color:#071a33!important;-webkit-text-fill-color:#071a33!important}
 .cvspot{position:relative;overflow:hidden}.cvspot-values{position:absolute;right:-20px;top:35px;font-size:190px;font-weight:800;color:transparent;-webkit-text-stroke:1px #e3d3a5}.cvspot-panel{min-height:520px}.cvspot-panel footer{position:absolute;left:55px;right:55px;bottom:35px;display:flex;gap:20px;align-items:center}.cvspot-panel footer div{display:flex;gap:8px;flex:1}.cvspot-panel footer i{height:5px;flex:1;background:#e8e0cd;border-radius:9px}.cvspot-panel footer i.on{background:#c79a2e}.cvspot-list button{min-height:76px;box-shadow:0 8px 24px rgba(7,26,51,.07)}.cvspot-list span{color:#c79a2e;font-weight:800}.cvspot-list em{width:42px;height:42px;border:1px solid #d4af37;border-radius:50%;display:grid;place-items:center;font-style:normal}
+/* Core Values spotlight — match reference image (existing text unchanged) */
+.abx-values.cvspot{position:relative;overflow:hidden;background:linear-gradient(135deg,#fbfaf6,#f6f1e6)!important;padding:80px 0 90px}
+.abx-values.cvspot .container{position:relative;z-index:1}
+.abx-values.cvspot .ind-kicker{color:#b98a1e!important;letter-spacing:.35em;font-weight:700}
+.abx-values.cvspot h2.sd-title{color:#071a33!important;-webkit-text-fill-color:#071a33!important;font-weight:800;letter-spacing:-.02em}
+.abx-values.cvspot .cvspot-values{position:absolute;right:-30px;top:10px;font-size:200px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(185,138,30,.35);z-index:0;pointer-events:none}
+.abx-values.cvspot .cvspot-panel{background:linear-gradient(150deg,#ffffff 55%,#f3efe4);border:1px solid #d9b45c;border-radius:22px;padding:52px;min-height:520px;box-shadow:0 24px 50px -30px rgba(7,26,51,.35)}
+.abx-values.cvspot .cvspot-panel b{color:transparent!important;-webkit-text-stroke:2px rgba(7,26,51,.14);opacity:1;font-size:190px;top:18px;right:26px;line-height:1;z-index:0}
+.abx-values.cvspot .cvspot-panel small{color:#b98a1e!important;letter-spacing:.3em;font-weight:700}
+.abx-values.cvspot .cvspot-panel h3{color:#071a33!important;font-weight:800;position:relative;padding-bottom:18px}
+.abx-values.cvspot .cvspot-panel h3:after{content:"";position:absolute;left:0;bottom:0;width:64px;height:3px;background:#c79a2e;border-radius:3px}
+.abx-values.cvspot .cvspot-panel p{color:#24344d!important;max-width:430px}
+.abx-values.cvspot .qi-back,.abx-values.cvspot .qi-dot{display:none!important}
+.abx-values.cvspot .qi-face{background:linear-gradient(150deg,#0d2c52,#071a33)!important;color:#fff!important;border-radius:22%;box-shadow:0 18px 30px -16px rgba(7,26,51,.6)}
+.abx-values.cvspot .qi-face svg{color:#fff!important;stroke:#fff;width:52%;height:52%}
+.abx-values.cvspot .cvspot-icon{width:118px;height:118px;outline:1px solid rgba(185,138,30,.65);outline-offset:7px;border-radius:24px;background:transparent!important}
+.abx-values.cvspot .cvspot-mini{width:54px;height:54px;background:transparent!important}
+.abx-values.cvspot .cvspot-panel footer{position:absolute;left:52px;right:52px;bottom:34px;display:flex;gap:18px;align-items:center;z-index:2}
+.abx-values.cvspot .cvspot-panel footer span{color:#071a33;font-weight:700;letter-spacing:.15em}
+.abx-values.cvspot .cvspot-panel footer div{display:flex;gap:8px;flex:1}
+.abx-values.cvspot .cvspot-panel footer i{height:5px;flex:1;background:#e6ddc8;border-radius:9px}
+.abx-values.cvspot .cvspot-panel footer i.on{background:#c79a2e}
+.abx-values.cvspot .cvspot-panel footer button{width:42px;height:42px;border-radius:50%;border:1px solid #d9b45c;background:#fff;color:#071a33;font-size:20px;line-height:1}
+.abx-values.cvspot .cvspot-panel footer button:last-child{background:#071a33;color:#fff}
+.abx-values.cvspot .cvspot-list button{min-height:78px;border-radius:14px;box-shadow:0 10px 26px -18px rgba(7,26,51,.45);padding:12px 18px}
+.abx-values.cvspot .cvspot-list button>span:first-child{color:#b98a1e!important;font-weight:800;font-size:18px}
+.abx-values.cvspot .cvspot-list button.active{background:#071a33!important;box-shadow:inset 4px 0 0 #c79a2e}
+.abx-values.cvspot .cvspot-list button.active>span:first-child{color:#e3b94e!important}
+.abx-values.cvspot .cvspot-list button.active strong{color:#fff!important}
+.abx-values.cvspot .cvspot-list strong{color:#071a33!important}
+.abx-values.cvspot .cvspot-list em{margin-left:auto;width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(185,138,30,.55);border-radius:50%;display:grid;place-items:center;font-style:normal;color:#071a33}
+.abx-values.cvspot .cvspot-list button.active em{color:#fff;border-color:#c79a2e}
+@media(max-width:900px){
+ .abx-values.cvspot{padding:56px 0 64px}
+ .abx-values.cvspot .cvspot-values{font-size:96px;top:26px;right:-12px}
+ .abx-values.cvspot .cvspot-panel{padding:30px 26px 96px;min-height:0}
+ .abx-values.cvspot .cvspot-panel b{font-size:110px;top:14px;right:18px}
+ .abx-values.cvspot .cvspot-icon{width:92px;height:92px}
+ .abx-values.cvspot .cvspot-panel footer{left:26px;right:26px;bottom:26px}
+ .abx-values.cvspot .cvspot-list button{min-height:70px;gap:12px;padding:10px 14px}
+ .abx-values.cvspot .cvspot-mini{width:46px;height:46px}
+ .abx-values.cvspot .cvspot-list em{width:36px;height:36px;flex-basis:36px}
+}
+.abx-values.cvspot .cvspot-values{color:transparent!important;-webkit-text-fill-color:transparent;z-index:0}
+.abx-values.cvspot .ind-kicker,.abx-values.cvspot h2.sd-title,.abx-values.cvspot .container>p,.abx-values.cvspot .cvspot-grid{position:relative;z-index:2}
+.abx-values.cvspot .cvspot-panel footer button:last-child{color:#fff!important}
+.abx-values.cvspot .cvspot-list button.active em{color:#fff!important}

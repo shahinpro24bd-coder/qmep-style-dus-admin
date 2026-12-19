@@ -41,7 +41,7 @@ export function Img({ k, d, className, ...rest }: { k: string; d: string } & Img
   const saved = c.get(k, d);
   const usable = saved && !saved.startsWith("/assets/") && !saved.includes("id-preview--") && !(d.startsWith("/media/") && saved.startsWith("/__l5e/"));
   return (
-    <img {...rest} src={usable ? saved : d}
+    <img loading="lazy" decoding="async" {...rest} src={usable ? saved : d}
       className={c.edit ? `${className ?? ""} cms-img` : className}
       title={c.edit ? "Click to change image" : rest.title}
       onClick={c.edit ? (e) => { e.preventDefault(); e.stopPropagation(); c.pick(k); } : rest.onClick} />

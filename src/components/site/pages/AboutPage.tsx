@@ -102,6 +102,7 @@ const glance = [
 export function AboutPage() {
   const c = useEditable();
   const [openPolicy, setOpenPolicy] = useState<number | null>(null);
+  const [activeValue,setActiveValue]=useState(0);
   const policyDoc = openPolicy === null ? null : policies[openPolicy] ?? null;
   const commitRaw = c.get("about.commit.image", heritageAsset.url);
   const commitImg = commitRaw && !commitRaw.startsWith("/assets/") ? commitRaw : heritageAsset.url;
@@ -191,27 +192,18 @@ export function AboutPage() {
         </div>
       </Reveal>
 
-      <Reveal className="abx-values">
+      <Reveal className="abx-values cvspot">
         <div className="container">
-          <div className="row g-5">
-            <div className="col-lg-4">
-              <div className="abx-sticky">
-                <span className="ind-kicker rx-left" style={dl(0)}><T k="about.values.kicker" d="Core Values" line /></span>
-                <h2 className="sd-title"><Words k="about.values.title" d="What Guides Every Project" /></h2>
-                <p className="rx-up" style={dl(400)}><T k="about.values.lead" d="Six core commitments shape how we engineer, execute and support every client across the UAE." /></p>
-                <span className="abx-values-big rx-zoom" style={dl(500)} aria-hidden="true">06</span>
-              </div>
+          <span className="ind-kicker">— CORE VALUES</span>
+          <h2 className="sd-title">What Guides Every Project</h2>
+          <p>Six core commitments shape how we engineer,<br/>execute and support every client across the UAE.</p>
+          <div className="cvspot-grid">
+            <div className="cvspot-panel">
+              <Qi name={values[activeValue].icon} className="cvspot-icon" />
+              <div><small>{String(activeValue+1).padStart(2,"0")} — CORE COMMITMENT</small><h3>{values[activeValue].title}</h3><p>{values[activeValue].text}</p></div>
+              <b>{String(activeValue+1).padStart(2,"0")}</b>
             </div>
-            <div className="col-lg-8">
-              {values.map((v, i) => (
-                <div key={v.title} className="abx-value rx-right" style={dl(250 + i * 120)}>
-                  <span className="abx-value-num">{String(i + 1).padStart(2, "0")}</span>
-                  <Qi name={v.icon} className="abx-value-qi" />
-                  <div><h3><T k={`about.value.${i}.title`} d={v.title} line /></h3><p className="mb-0"><T k={`about.value.${i}.text`} d={v.text} /></p></div>
-                  <i className="fa fa-arrow-right abx-value-arrow"></i>
-                </div>
-              ))}
-            </div>
+            <div className="cvspot-list">{values.map((v,i)=>(<button key={v.title} onClick={()=>setActiveValue(i)} className={i===activeValue?"active":""}><span>{String(i+1).padStart(2,"0")}</span><Qi name={v.icon} className="cvspot-mini"/><strong>{v.title}</strong><em>→</em></button>))}</div>
           </div>
         </div>
       </Reveal>

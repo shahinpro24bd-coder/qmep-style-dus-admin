@@ -99,14 +99,14 @@ export function CareersPage() {
 
       <Reveal as="div" className="band py-5 crx">
         <span className="ab-gridbg" aria-hidden="true" />
-        <div className="container position-relative">
+        <div className="container position-relative crx-split"><div className="crx-photo"><img src="/media/hero-2.webp" alt="QMEP team" loading="lazy" /><div><strong>Real MEP Projects. Across the UAE.</strong><span>HVAC • Electrical • Plumbing • Fire Fighting</span></div></div><div className="crx-main">
           <SectionTitle k="careers.intro" kicker="Join Our Team" title="Build Your Career With QMEP" />
           <p className="text-center mx-auto mb-5 rx-up crx-lead" style={dl(300, { maxWidth: 820 })}>
             <T k="careers.intro.text" d="Our strength is our people: an experienced engineering team, a skilled workforce and dedicated professionals who take pride in quality work delivered on time. If you want to grow your career on real MEP projects across the UAE, we would like to hear from you." />
           </p>
           <div className="row g-4">
             {pillars.map((p, i) => (
-              <div key={p.title} className="col-lg-3 col-md-6">
+              <div key={p.title} className="col-lg-6 col-md-6">
                 <div className="rx-up h-100" style={dl(350 + i * 120)}>
                   <div className="crx-pillar h-100">
                     <Qi name={p.icon} className="crx-qi" />
@@ -128,7 +128,7 @@ export function CareersPage() {
                 </li>
               ))}
             </ol>
-          </div>
+          </div></div>
         </div>
       </Reveal>
 

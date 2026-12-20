@@ -6240,3 +6240,5 @@ img{content-visibility:auto}
 @media(max-width:900px){.crx-photo{min-height:340px!important;height:340px}}
 .crx .sd-head{align-items:flex-start!important;text-align:left!important;margin-bottom:12px!important}.crx .sd-head *{text-align:left!important;margin-left:0!important}.crx .sd-title{font-size:56px!important}.crx-lead{margin-bottom:24px!important;text-align:left!important}
 @media(max-width:900px){.crx .sd-title{font-size:38px!important}}
+.crx-split>div.text-center{max-width:none!important;margin:0 0 12px!important;text-align:left!important}.crx-split>div.text-center h2{font-size:56px!important;margin-bottom:8px!important}.crx-split>div.text-center h4{text-align:left!important}
+@media(max-width:900px){.crx-split>div.text-center h2{font-size:38px!important}}

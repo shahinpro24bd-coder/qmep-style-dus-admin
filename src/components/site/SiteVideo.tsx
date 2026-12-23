@@ -35,14 +35,10 @@ type Props = {
   eager?: boolean;
   /** false = the caller controls play/pause (e.g. the footer clip). */
   autoPlay?: boolean;
-  /** Loop only this segment (seconds) instead of the whole file — the hero
-   *  clip is a montage, and the owner wants one fixed scene forever. */
-  loopFrom?: number;
-  loopTo?: number;
   videoRef?: Ref<HTMLVideoElement>;
 };
 
-export function SiteVideo({ mp4, av1, mobile, poster, className, priority = false, eager = false, autoPlay = true, loopFrom, loopTo, videoRef }: Props) {
+export function SiteVideo({ mp4, av1, mobile, poster, className, priority = false, eager = false, autoPlay = true, videoRef }: Props) {
   const own = useRef<HTMLVideoElement | null>(null);
   const setRef = (el: HTMLVideoElement | null) => {
     own.current = el;
@@ -63,6 +59,9 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       const go = () => { markReady(); tryPlay(); };
       const onErr = () => markReady();
       const onVis = () => { if (document.visibilityState === "visible") tryPlay(); };
+      // The hero is ONE made video, always, played in full: the native
+      // `loop` attribute repeats the whole file (all scenes, full
+      // duration) forever — never a segment, never another clip.
       // Lock the chosen encode forever: once metadata loads, drop the other
       // <source> elements so a resize/rotation across the mobile breakpoint
       // can never re-run source selection and swap/restart the clip.
@@ -71,43 +70,14 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
         if (!cur) return;
         v.querySelectorAll("source").forEach((s) => { if (s.src !== cur) s.remove(); });
       };
-      // Fixed-scene loop: seek back inside the same scene before the montage
-      // cut, so the hero video never changes to another scene. A short
-      // opacity dip masks the loop jump.
-      let raf = 0;
-      let seeking = false;
-      const checkSeek = () => {
-        if (loopTo === undefined || loopFrom === undefined) return;
-        if (!v.paused && !seeking && v.currentTime >= loopTo) {
-          seeking = true;
-          v.style.opacity = "0.55";
-          v.currentTime = loopFrom;
-        }
-      };
-      const segLoop = () => {
-        raf = 0;
-        checkSeek();
-        if (!v.paused) raf = requestAnimationFrame(segLoop);
-      };
-      const onSeeked = () => { seeking = false; v.style.opacity = ""; };
-      const onPlay = () => { if (!raf) raf = requestAnimationFrame(segLoop); };
-      const onEnded = () => {
-        if (loopFrom !== undefined) { v.currentTime = loopFrom; tryPlay(); }
-      };
       if (v.readyState >= 3) go();
       // Autoplay/metadata may already have happened before this effect ran
-      // (SSR + hydration), so apply the lock/loop from current state too,
-      // and keep timeupdate as a backup trigger for the segment loop.
+      // (SSR + hydration), so apply the lock from current state too.
       if (v.readyState >= 1) lockSource();
-      if (!v.paused) onPlay();
-      v.addEventListener("timeupdate", checkSeek);
       v.addEventListener("loadedmetadata", lockSource);
       v.addEventListener("loadeddata", tryPlay);
       v.addEventListener("canplay", go);
       v.addEventListener("error", onErr, { once: true });
-      v.addEventListener("play", onPlay);
-      v.addEventListener("seeked", onSeeked);
-      v.addEventListener("ended", onEnded);
       document.addEventListener("visibilitychange", onVis);
       // Fallback: low-power mode / strict browsers start the clip on the first touch or scroll.
       const gesture = () => tryPlay();
@@ -123,15 +93,10 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       heroIo?.observe(v);
       return () => {
         heroIo?.disconnect();
-        if (raf) cancelAnimationFrame(raf);
-        v.removeEventListener("timeupdate", checkSeek);
         v.removeEventListener("loadedmetadata", lockSource);
         v.removeEventListener("loadeddata", tryPlay);
         v.removeEventListener("canplay", go);
         v.removeEventListener("error", onErr);
-        v.removeEventListener("play", onPlay);
-        v.removeEventListener("seeked", onSeeked);
-        v.removeEventListener("ended", onEnded);
         document.removeEventListener("visibilitychange", onVis);
         window.removeEventListener("touchstart", gesture);
         window.removeEventListener("scroll", gesture);
@@ -174,7 +139,7 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       io.observe(v);
     });
     return () => { alive = false; io?.disconnect(); };
-  }, [priority, eager, autoPlay, mp4, av1, mobile, loopFrom, loopTo]);
+  }, [priority, eager, autoPlay, mp4, av1, mobile]);
 
   return (
     <video
@@ -185,7 +150,7 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       muted
       loop
       playsInline
-      autoPlay={priority} muted playsInline loop
+      autoPlay={priority}
       preload={priority ? "auto" : "none"}
       aria-hidden="true"
     >

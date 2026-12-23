@@ -145,10 +145,10 @@ export function HomeContent() {
       {/* Hero — corporate MEP hero: dark navy overlay on the services video, centred-left copy, two CTAs, trust bar */}
       <section className="hx">
         <div className="hx-card">
-          {/* One fixed scene forever: the file is a 60s montage (cuts every ~10s);
-              loop only the first scene (0–9.6s, the poster scene) so the
-              hero video never changes. */}
-          <SiteVideo priority className="hx-video" mp4={heroVideoAsset.url} mobile={heroVideoMobileAsset.url} poster={heroPosterAsset.url} loopFrom={0.05} loopTo={9.6} />
+          {/* The owner's made enhanced hero video, always: it plays in full
+              (all scenes, full duration) and loops the same video forever.
+              No segment loop, no other clip, no source swap. */}
+          <SiteVideo priority className="hx-video" mp4={heroVideoAsset.url} mobile={heroVideoMobileAsset.url} poster={heroPosterAsset.url} />
           <div className="hx-shade" aria-hidden="true" />
           <div className="hx-grid" aria-hidden="true" />
 

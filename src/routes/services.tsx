@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicesPage } from "@/components/site/pages/ServicesPage";
+import { serviceImageUrls } from "@/lib/site";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -11,6 +12,8 @@ export const Route = createFileRoute("/services")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    // Service pictures already loaded before the visitor scrolls to them.
+    links: serviceImageUrls.map((href) => ({ rel: "preload", as: "image", href, fetchPriority: "low" as const })),
   }),
   component: Services,
 });

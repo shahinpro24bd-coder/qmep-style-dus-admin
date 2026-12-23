@@ -29,11 +29,16 @@ describe("About video sharp smooth playback (2026-12-23 new sharp video)", () =>
 
   it("plays only while actually visible, buffering when near", () => {
     const siteVideo = read("src/components/site/SiteVideo.tsx");
-    expect(siteVideo).toContain('rootMargin: "0px", threshold: 0.05');
+    expect(siteVideo).toContain('rootMargin: "0px", threshold: [0, 0.05, 0.25, 0.5, 0.75, 1]');
     expect(siteVideo).toContain('addEventListener("canplay", onReady)');
     expect(siteVideo).toContain("wantPlay");
     expect(siteVideo).toContain('eager ? "metadata"');
     expect(siteVideo).toContain("watchVisibility");
+    // One-by-one coordinator: only the most-visible clip plays, on phones
+    // too — the old phone rule paused non-eager clips forever.
+    expect(siteVideo).toContain("refreshClipWinner");
+    expect(siteVideo).toContain("clipRegistry");
+    expect(siteVideo).not.toContain('if (!eager) { v.preload = "none"; v.pause(); return; }');
     const home = read("src/components/site/HomeContent.tsx");
     expect(home).toContain('<SiteVideo eager className="abx-video"');
   });

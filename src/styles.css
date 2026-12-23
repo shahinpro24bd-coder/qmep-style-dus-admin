@@ -2012,6 +2012,8 @@ small, .small { color: #5A6472; }
 .abx-chip { position: absolute; right: 1rem; bottom: 5rem; display: inline-flex; align-items: center; gap: .75rem; padding: .8rem 1.1rem .8rem .8rem; border-radius: 6px;
   background: var(--abx-ink); border: 1px solid color-mix(in oklab, var(--about-paper) 22%, transparent); box-shadow: var(--about-shadow); }
 .abx-chip-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--abx-ink); background: linear-gradient(135deg, var(--brand-gold-light), var(--brand-gold)); }
+/* Bolt must stay navy on the gold tile: the late global .fa gold !important rule otherwise makes it gold-on-gold invisible. */
+.abx-chip-ico .fa { color: var(--abx-ink) !important; font-size: 1.05rem; }
 .abx-chip strong { display: block; font-size: .9rem; line-height: 1.1; color: var(--about-paper); }
 .abx-chip small { display: block; font-size: .78rem; color: var(--brand-gold-light); font-weight: 600; }
 

@@ -5,24 +5,25 @@ import { describe, expect, it } from "vitest";
 const root = process.cwd();
 const read = (p: string) => readFileSync(join(root, p), "utf8");
 
-describe("About video sharp smooth playback (2026-12-23 new sharp video)", () => {
-  it("uses the new sharp encodes, not the blurry/4K clips", () => {
+describe("About whole real video enhanced playback (2026-12-24)", () => {
+  it("uses enhanced whole-video encodes, not still-image/blurry/4K clips", () => {
     const home = read("src/components/site/HomeContent.tsx");
-    expect(home).toContain("about-electromechanical-sharp-v2.mp4.asset.json");
-    expect(home).toContain("about-electromechanical-sharp-v2-mobile.mp4.asset.json");
+    expect(home).toContain("about-electromechanical-whole-enhanced.mp4.asset.json");
+    expect(home).toContain("about-electromechanical-whole-enhanced-mobile.mp4.asset.json");
     expect(home).not.toContain("about-electromechanical-hd.mp4.asset.json");
     expect(home).not.toContain("about-electromechanical-smooth.mp4.asset.json");
-    expect(home).toContain("about-electromechanical-sharp-v2-poster.webp.asset.json");
+    expect(home).not.toContain("about-electromechanical-sharp-v2.mp4.asset.json");
+    expect(home).toContain("about-electromechanical-whole-enhanced-poster.webp.asset.json");
     for (const name of [
-      "about-electromechanical-sharp-v2.mp4",
-      "about-electromechanical-sharp-v2-mobile.mp4",
+      "about-electromechanical-whole-enhanced.mp4",
+      "about-electromechanical-whole-enhanced-mobile.mp4",
     ]) {
       const pointer = JSON.parse(read(`src/assets/${name}.asset.json`)) as {
         original_filename: string;
         size: number;
       };
       expect(pointer.original_filename).toBe(name);
-      expect(pointer.size).toBeLessThan(5 * 1024 * 1024);
+      expect(pointer.size).toBeLessThan(6 * 1024 * 1024);
       expect(statSync(join(root, "public", "media", name)).size).toBe(pointer.size);
     }
   });

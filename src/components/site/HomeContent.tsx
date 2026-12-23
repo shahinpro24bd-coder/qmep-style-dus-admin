@@ -24,9 +24,9 @@ import heroPosterAsset from "@/assets/hero-qmep-worker-poster.webp.asset.json";
 // engineer anchor. Faststart H.264: desktop portrait matched to the 5/6
 // frame (1080x1296), mobile frame-matched (1080x900),
 // visible-only playback preserved from the stutter fix.
-import aboutVideoAsset from "@/assets/about-electromechanical-sharp-v2.mp4.asset.json";
-import aboutVideoMobileAsset from "@/assets/about-electromechanical-sharp-v2-mobile.mp4.asset.json";
-import aboutPosterAsset from "@/assets/about-electromechanical-sharp-v2-poster.webp.asset.json";
+import aboutVideoAsset from "@/assets/about-electromechanical-whole-enhanced.mp4.asset.json";
+import aboutVideoMobileAsset from "@/assets/about-electromechanical-whole-enhanced-mobile.mp4.asset.json";
+import aboutPosterAsset from "@/assets/about-electromechanical-whole-enhanced-poster.webp.asset.json";
 import legacyAboutVideo from "@/assets/legacy/about-electromechanical.mp4.asset.json";
 import legacyAboutPoster from "@/assets/legacy/about-electromechanical-poster.webp.asset.json";
 import { SiteVideo } from "@/components/site/SiteVideo";

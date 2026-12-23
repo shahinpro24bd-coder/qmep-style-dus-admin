@@ -5,15 +5,17 @@ import { describe, expect, it } from "vitest";
 const root = process.cwd();
 const read = (p: string) => readFileSync(join(root, p), "utf8");
 
-describe("About video smooth playback (2026-12-23 stutter fix)", () => {
-  it("uses the optimized smooth encodes, not the 4K 15.5MB clip", () => {
+describe("About video sharp smooth playback (2026-12-23 new sharp video)", () => {
+  it("uses the new sharp encodes, not the blurry/4K clips", () => {
     const home = read("src/components/site/HomeContent.tsx");
-    expect(home).toContain("about-electromechanical-smooth.mp4.asset.json");
-    expect(home).toContain("about-electromechanical-smooth-mobile.mp4.asset.json");
+    expect(home).toContain("about-electromechanical-sharp.mp4.asset.json");
+    expect(home).toContain("about-electromechanical-sharp-mobile.mp4.asset.json");
     expect(home).not.toContain("about-electromechanical-hd.mp4.asset.json");
+    expect(home).not.toContain("about-electromechanical-smooth.mp4.asset.json");
+    expect(home).toContain("about-electromechanical-sharp-poster.webp.asset.json");
     for (const name of [
-      "about-electromechanical-smooth.mp4",
-      "about-electromechanical-smooth-mobile.mp4",
+      "about-electromechanical-sharp.mp4",
+      "about-electromechanical-sharp-mobile.mp4",
     ]) {
       const pointer = JSON.parse(read(`src/assets/${name}.asset.json`)) as {
         original_filename: string;

@@ -17,14 +17,16 @@ import { CtaBanner, Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle
 import heroVideoAsset from "@/assets/hero-qmep-worker-hd.mp4.asset.json";
 import heroVideoMobileAsset from "@/assets/hero-qmep-worker-mobile-v4.mp4.asset.json";
 import heroPosterAsset from "@/assets/hero-qmep-worker-poster.webp.asset.json";
-// Smooth About encodes (2026-12-23 stutter fix): the old live About clip was
-// 3840x2160 / 15.5 MB / ~15.5 Mbps for an 8s clip shown in a ~600px frame —
-// phone decode + bandwidth made it play "atke atke". These are the same
-// scene, faststart H.264: desktop portrait crop matched to the 5/6 frame
-// (1080x1296, ~4.1 Mbps), mobile landscape (1280x720, ~2.6 Mbps).
-import aboutVideoAsset from "@/assets/about-electromechanical-smooth.mp4.asset.json";
-import aboutVideoMobileAsset from "@/assets/about-electromechanical-smooth-mobile.mp4.asset.json";
-import aboutPosterAsset from "@/assets/about-electromechanical-hd-poster.webp.asset.json";
+// New sharp About video (2026-12-23): Shahin said the existing About video
+// was very blurry ("onek jhapsha") and ordered a same-style sharp video.
+// AI video generation is region-blocked, so this is a cinematic 8s seamless
+// slow push-in/pan made with ffmpeg from a sharp golden-hour rooftop
+// engineer anchor. Faststart H.264: desktop portrait matched to the 5/6
+// frame (1080x1296, ~3.4 Mbps), mobile landscape (1280x720, ~1.8 Mbps),
+// visible-only playback preserved from the stutter fix.
+import aboutVideoAsset from "@/assets/about-electromechanical-sharp.mp4.asset.json";
+import aboutVideoMobileAsset from "@/assets/about-electromechanical-sharp-mobile.mp4.asset.json";
+import aboutPosterAsset from "@/assets/about-electromechanical-sharp-poster.webp.asset.json";
 import legacyAboutVideo from "@/assets/legacy/about-electromechanical.mp4.asset.json";
 import legacyAboutPoster from "@/assets/legacy/about-electromechanical-poster.webp.asset.json";
 import { SiteVideo } from "@/components/site/SiteVideo";

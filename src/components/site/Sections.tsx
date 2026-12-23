@@ -15,27 +15,6 @@ const whySub = whySubAsset.url;
 import { T, Img, useEditable } from "@/lib/editable";
 import { Qi, hasQi } from "@/components/site/Icons";
 
-/** Hand swipe (touch or mouse drag) for rotating card sliders: swipe left = next, right = previous. Vertical scrolling stays native. */
-export function useSwipe(onNext: () => void, onPrev: () => void) {
-  const start = useRef<{ x: number; y: number } | null>(null);
-  return {
-    onTouchStart: (e: { touches: { clientX: number; clientY: number }[] }) => { const t = e.touches[0]; if (t) start.current = { x: t.clientX, y: t.clientY }; },
-    onTouchEnd: (e: { changedTouches: { clientX: number; clientY: number }[] }) => {
-      const t = e.changedTouches[0]; if (!t || !start.current) return;
-      const dx = t.clientX - start.current.x, dy = t.clientY - start.current.y;
-      start.current = null;
-      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) (dx < 0 ? onNext : onPrev)();
-    },
-    onMouseDown: (e: { clientX: number; clientY: number }) => { start.current = { x: e.clientX, y: e.clientY }; },
-    onMouseUp: (e: { clientX: number; clientY: number }) => {
-      if (!start.current) return;
-      const dx = e.clientX - start.current.x, dy = e.clientY - start.current.y;
-      start.current = null;
-      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) (dx < 0 ? onNext : onPrev)();
-    },
-  };
-}
-
 export function ServicesGrid() {
   const { edit, get } = useEditable();
   const ref = useRef<HTMLElement>(null);
@@ -141,6 +120,22 @@ export function useInView<T extends Element>(_threshold = 0) {
   return [ref, inView] as const;
 }
 
+/** True only while the element is actually on screen (unlike useInView's
+ *  one-way latch) — used to stop auto-advance timers re-rendering sections
+ *  the visitor has scrolled past, which caused scroll jank. */
+export function useOnScreen<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") { setOn(true); return; }
+    const io = new IntersectionObserver((es) => setOn(es.some((e) => e.isIntersecting)), { rootMargin: "10% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, on] as const;
+}
+
 export function WhyUs() {
   const { edit, get, pick } = useEditable();
   const [ref, inView] = useInView<HTMLElement>(0.12);
@@ -158,10 +153,6 @@ export function WhyUs() {
     return () => window.clearTimeout(t);
   }, [inView, paused, edit, active, feats.length]);
 
-  const whySwipe = useSwipe(
-    () => { setActive((a) => (a + 1) % feats.length); setPaused(true); },
-    () => { setActive((a) => (a - 1 + feats.length) % feats.length); setPaused(true); },
-  );
   // Cursor spotlight on cards and a gentle 3D tilt on the photo stack (mouse only).
   const spot = (e: RPointerEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -202,7 +193,7 @@ export function WhyUs() {
               ))}
             </h2>
             <p className="wcx-lead wcx-rv" style={{ ["--d" as string]: "450ms" }}><T k="why.lead" d="At QMEP, Speed and Quality are our core strengths — backed by nearly 20 years of UAE experience, technical excellence and uncompromising quality assurance." /></p>
-            <div className="row g-3" onPointerLeave={() => setPaused(false)} {...whySwipe}>
+            <div className="row g-3" onPointerLeave={() => setPaused(false)}>
               {feats.map((w, i) => (
                 <div key={w.title} className="col-sm-6 wcx-rv" style={{ ["--d" as string]: `${550 + i * 120}ms` }}>
                   <div
@@ -355,21 +346,18 @@ function WhoGlass({ audiences }: { audiences: Audience[] }) {
 function WhoHex({ audiences }: { audiences: Audience[] }) {
   const { edit } = useEditable();
   const [ref, inView] = useInView<HTMLElement>(0.05);
+  const [screenRef, onScreen] = useOnScreen<HTMLElement>();
   const [active, setActive] = useState(1);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
-    if (edit || paused) return;
+    if (edit || paused || !onScreen) return;
     if (typeof window !== "undefined" && (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(max-width: 991.98px)").matches)) return;
-    const t = setInterval(() => setActive((v) => (v + 1) % audiences.length), 4200);
+    const t = setInterval(() => { if (!document.hidden) setActive((v) => (v + 1) % audiences.length); }, 4200);
     return () => clearInterval(t);
-  }, [edit, paused, audiences.length]);
-  const hexSwipe = useSwipe(
-    () => { setActive((v) => (v + 1) % audiences.length); setPaused(true); },
-    () => { setActive((v) => (v - 1 + audiences.length) % audiences.length); setPaused(true); },
-  );
+  }, [edit, paused, onScreen, audiences.length]);
   const a = audiences[active];
   return (
-    <section ref={ref} className={`band wwhx ${inView || edit ? "is-in" : ""}`}>
+    <section ref={(el) => { ref.current = el; screenRef.current = el; }} className={`band wwhx ${inView || edit ? "is-in" : ""}`}>
       <div className="wwhx-fx" aria-hidden="true">
         <span className="wwhx-gridbg" />
         <span className="wwhx-orb wwhx-orb-a" />
@@ -377,7 +365,7 @@ function WhoHex({ audiences }: { audiences: Audience[] }) {
       </div>
       <div className="container position-relative">
         <WhoHead prefix="wwhx" />
-        <div className="wwhx-stage" {...hexSwipe}>
+        <div className="wwhx-stage">
           {audiences.map((item, i) => {
             const slot = active === i ? "center" : ["tl", "tr", "bc"][audiences.filter((_, j) => j !== active).indexOf(item)];
             return (
@@ -403,7 +391,7 @@ function WhoHex({ audiences }: { audiences: Audience[] }) {
             );
           })}
         </div>
-        <div className="wwhx-detail" key={active} {...hexSwipe}>
+        <div className="wwhx-detail" key={active}>
           <span className="wwhx-detail-icon"><i className={`fa ${a.icon}`}></i></span>
           <span className="wwhx-detail-sub"><T k={`aud.${active}.sub`} d={a.sub} line /></span>
           <h3 className="wwhx-detail-title"><T k={`aud.${active}.title`} d={a.title} /></h3>
@@ -512,23 +500,20 @@ const processIcons = ["fa-drafting-compass", "fa-truck-loading", "fa-tools", "fa
 export function Process() {
   const { edit, get } = useEditable();
   const [ref, inView] = useInView<HTMLElement>(0.08);
+  const [screenRef, onScreen] = useOnScreen<HTMLElement>();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
-    if (edit || paused || !inView) return;
+    if (edit || paused || !inView || !onScreen) return;
     if (typeof window !== "undefined" && (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(max-width: 991.98px)").matches)) return;
-    const t = setInterval(() => setActive((v) => (v + 1) % processSteps.length), 3800);
+    const t = setInterval(() => { if (!document.hidden) setActive((v) => (v + 1) % processSteps.length); }, 3800);
     return () => clearInterval(t);
-  }, [edit, paused, inView]);
+  }, [edit, paused, inView, onScreen]);
   const title = get("prc.title", "Full Project Lifecycle Delivery");
   const words = title.split(/\s+/).filter(Boolean);
-  const prcSwipe = useSwipe(
-    () => { setActive((v) => (v + 1) % processSteps.length); setPaused(true); },
-    () => { setActive((v) => (v - 1 + processSteps.length) % processSteps.length); setPaused(true); },
-  );
   const step = processSteps[active];
   return (
-    <section ref={ref} className={`band prx ${inView || edit ? "is-in" : ""}`} aria-label="Our Work Process">
+    <section ref={(el) => { ref.current = el; screenRef.current = el; }} className={`band prx ${inView || edit ? "is-in" : ""}`} aria-label="Our Work Process">
       <div className="prx-fx" aria-hidden="true">
         <span className="prx-gridbg" />
         <span className="prx-orb prx-orb-a" />
@@ -575,7 +560,7 @@ export function Process() {
             ))}
           </div>
 
-          <div className="prx-panel" key={active} {...prcSwipe}>
+          <div className="prx-panel" key={active}>
             <span className="prx-panel-ghost" aria-hidden="true">{String(active + 1).padStart(2, "0")}</span>
             <span className="prx-panel-ring" aria-hidden="true" />
             <span className="prx-panel-icon"><i className={`fa ${processIcons[active] ?? "fa-check"}`}></i></span>
@@ -639,7 +624,7 @@ export function Faq() {
 
         <div className="fqc-chat fqc-chat-single">
           <div className="fqc-chat-head">
-            <span className="fqc-avatar"><img src={qmepLogoAsset.url} alt="QMEP" /></span>
+            <span className="fqc-avatar"><img src={qmepLogoAsset.url} alt="QMEP" loading="lazy" decoding="async" /></span>
             <span className="fqc-chat-who">
               <strong>QMEP</strong>
               <small><span className="fqc-online" /> Ask our team</small>
@@ -655,7 +640,7 @@ export function Faq() {
                 </div>
                 <div className="fqc-typing" aria-hidden="true"><span /><span /><span /></div>
                 <div className="fqc-msg fqc-msg-a">
-                  <span className="fqc-msg-avatar"><img src={qmepLogoAsset.url} alt="" /></span>
+                  <span className="fqc-msg-avatar"><img src={qmepLogoAsset.url} alt="" loading="lazy" decoding="async" /></span>
                   <div className="fqc-bubble fqc-bubble-a"><p><T k={`faqs.${qi}.a`} d={faqs[qi].a} /></p></div>
                 </div>
               </div>

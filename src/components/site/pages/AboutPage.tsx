@@ -238,7 +238,7 @@ export function AboutPage() {
               <div key={pol.title} className="col-lg-4 rx-up" style={dl(200 + i * 120)}>
                 <article className="abx-pol-card h-100">
                   <div className="abx-pol-head">
-                    <img src={qmepLogo.url} alt="QMEP" className="abx-pol-logo" />
+                    <img src={qmepLogo.url} alt="QMEP" className="abx-pol-logo" loading="lazy" decoding="async" />
                     <span className="abx-pol-slogan">{SLOGAN}</span>
                   </div>
                   <div className="abx-pol-body">
@@ -309,7 +309,7 @@ export function AboutPage() {
             </button>
             <div className="abx-doc">
               <div className="abx-doc-head">
-                <img src={qmepLogo.url} alt="QMEP" />
+                <img src={qmepLogo.url} alt="QMEP" loading="lazy" decoding="async" />
                 <span>{SLOGAN}</span>
               </div>
               <p className="abx-doc-company">QMEP Electromechanical Works LLC</p>

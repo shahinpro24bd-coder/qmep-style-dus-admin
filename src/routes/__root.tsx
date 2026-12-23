@@ -98,11 +98,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" },
       { rel: "stylesheet", href: "/vendor/google-fonts.css" },
       { rel: "stylesheet", href: "/vendor/font-awesome.css" },
       { rel: "stylesheet", href: "/vendor/bootstrap-icons.css" },
-      { rel: "stylesheet", href: "/vendor/animate.min.css?v=2" },
       { rel: "stylesheet", href: "/vendor/bootstrap.min.css?v=2" },
       { rel: "stylesheet", href: "/vendor/template.css?v=2" },
       { rel: "stylesheet", href: appCss },
@@ -146,12 +145,26 @@ function RootComponent() {
   }, [content]);
   const router = useRouter();
   useEffect(() => {
-    // Fetch every main page's code up front so menu clicks open instantly.
-    const pages = ["/", "/about", "/services", "/projects", "/careers", "/amc", "/industries", "/contact"] as const;
-    const t = setTimeout(() => {
-      pages.forEach((to) => router.preloadRoute({ to }).catch(() => {}));
-    }, 300);
-    return () => clearTimeout(t);
+    // Warm other pages' code only when the browser is truly idle, one page
+    // at a time, so parsing those chunks never creates long tasks while the
+    // visitor is scrolling the first screen. Skipped on data-saver / 2G.
+    const conn = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (conn?.saveData || conn?.effectiveType === "2g" || conn?.effectiveType === "slow-2g") return;
+    const pages = ["/about", "/services", "/projects", "/careers", "/amc", "/industries", "/contact"] as const;
+    let cancelled = false;
+    let timer = 0;
+    const warm = (i: number) => {
+      if (cancelled || i >= pages.length) return;
+      const next = () => { timer = window.setTimeout(() => warm(i + 1), 600); };
+      router.preloadRoute({ to: pages[i] }).then(next, next);
+    };
+    const start = () => warm(0);
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(start, { timeout: 6000 });
+      return () => { cancelled = true; window.cancelIdleCallback?.(id); window.clearTimeout(timer); };
+    }
+    timer = window.setTimeout(start, 4000);
+    return () => { cancelled = true; window.clearTimeout(timer); };
   }, [router]);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const bare = path.startsWith("/admin") || path.startsWith("/auth");

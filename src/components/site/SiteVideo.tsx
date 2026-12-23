@@ -28,7 +28,6 @@ type Props = {
   mp4: string;
   av1?: string | undefined;
   mobile?: string | undefined;
-  mobileAv1?: string | undefined;
   poster?: string | undefined;
   className?: string;
   priority?: boolean;
@@ -39,7 +38,7 @@ type Props = {
   videoRef?: Ref<HTMLVideoElement>;
 };
 
-export function SiteVideo({ mp4, av1, mobile, mobileAv1, poster, className, priority = false, eager = false, autoPlay = true, videoRef }: Props) {
+export function SiteVideo({ mp4, av1, mobile, poster, className, priority = false, eager = false, autoPlay = true, videoRef }: Props) {
   const own = useRef<HTMLVideoElement | null>(null);
   const setRef = (el: HTMLVideoElement | null) => {
     own.current = el;
@@ -107,23 +106,28 @@ export function SiteVideo({ mp4, av1, mobile, mobileAv1, poster, className, prio
     let io: IntersectionObserver | undefined;
     void (eager ? Promise.resolve() : priorityReady).then(() => {
       if (!alive) return;
-      v.preload = "auto";
-      if (!autoPlay) { v.load(); return; }
-      if (typeof IntersectionObserver === "undefined") { void v.play().catch(() => {}); return; }
-      // Buffer now; play only near the viewport so off-screen clips don't cost decoding time.
+      if (typeof IntersectionObserver === "undefined") {
+        v.preload = "auto";
+        if (autoPlay) void v.play().catch(() => {}); else v.load();
+        return;
+      }
+      // Download only when the clip is approaching the viewport (not the
+      // whole file up front), play in view, pause off-screen — decoding
+      // and buffering far-off clips was competing with scrolling.
       io = new IntersectionObserver(([e]) => {
-        if (e?.isIntersecting) void v.play().catch(() => {});
-        else v.pause();
-      }, { rootMargin: "60% 0px" });
+        if (e?.isIntersecting) {
+          if (v.preload !== "auto") { v.preload = "auto"; if (v.readyState < 2) v.load(); }
+          if (autoPlay) void v.play().catch(() => {});
+        } else v.pause();
+      }, { rootMargin: "80% 0px" });
       io.observe(v);
-      if (v.readyState < 2) v.load();
     });
     return () => { alive = false; io?.disconnect(); };
-  }, [priority, eager, autoPlay, mp4, av1, mobile, mobileAv1]);
+  }, [priority, eager, autoPlay, mp4, av1, mobile]);
 
   return (
     <video
-      key={`${mobileAv1 ?? ""}|${mobile ?? ""}|${av1 ?? ""}|${mp4}`}
+      key={`${mobile ?? ""}|${av1 ?? ""}|${mp4}`}
       ref={setRef}
       className={className}
       poster={poster}
@@ -134,7 +138,6 @@ export function SiteVideo({ mp4, av1, mobile, mobileAv1, poster, className, prio
       preload={priority ? "auto" : "none"}
       aria-hidden="true"
     >
-      {mobileAv1 && <source src={mobileAv1} type={AV1_TYPE} media="(max-width: 767.98px)" />}
       {mobile && <source src={mobile} type="video/mp4" media="(max-width: 767.98px)" />}
       {av1 && <source src={av1} type={AV1_TYPE} />}
       <source src={mp4} type="video/mp4" />

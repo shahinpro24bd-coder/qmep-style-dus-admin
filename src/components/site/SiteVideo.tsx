@@ -112,31 +112,77 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
     // About + Services could decode at the same time, which made the
     // About clip stutter ("atke atke") on phones.
     const watchVisibility = (nearMargin: string) => {
-      if (typeof IntersectionObserver === "undefined") {
+      // Robust autoplay (owner phone report 2026-12-23: About clip looked
+      // static/not playing). The old code called load() then play() once;
+      // on a slow phone that single play() could be rejected/aborted before
+      // data arrived and nothing ever retried, leaving the poster frozen.
+      // Now: load exactly once, remember that the clip should be playing
+      // while visible, and retry on every readiness signal.
+      let wantPlay = false;
+      let loadStarted = v.readyState > 0;
+      const ensureLoad = () => {
         v.preload = "auto";
-        if (autoPlay) void v.play().catch(() => {}); else v.load();
-        return () => {};
+        if (!loadStarted && v.readyState === 0) { loadStarted = true; v.load(); }
+      };
+      const tryPlay = () => {
+        if (!wantPlay || !autoPlay || document.visibilityState !== "visible") return;
+        v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
+        if (v.paused) void v.play().catch(() => { /* canplay/gesture retries below */ });
+      };
+      const onReady = () => tryPlay();
+      const onVis = () => tryPlay();
+      const gesture = () => tryPlay();
+      const gestureOpts = { passive: true } as const;
+      v.addEventListener("loadedmetadata", onReady);
+      v.addEventListener("loadeddata", onReady);
+      v.addEventListener("canplay", onReady);
+      v.addEventListener("canplaythrough", onReady);
+      document.addEventListener("visibilitychange", onVis);
+      window.addEventListener("touchstart", gesture, gestureOpts);
+      window.addEventListener("scroll", gesture, gestureOpts);
+      window.addEventListener("click", gesture, gestureOpts);
+      const cleanup = () => {
+        v.removeEventListener("loadedmetadata", onReady);
+        v.removeEventListener("loadeddata", onReady);
+        v.removeEventListener("canplay", onReady);
+        v.removeEventListener("canplaythrough", onReady);
+        document.removeEventListener("visibilitychange", onVis);
+        window.removeEventListener("touchstart", gesture);
+        window.removeEventListener("scroll", gesture);
+        window.removeEventListener("click", gesture);
+      };
+      if (typeof IntersectionObserver === "undefined") {
+        wantPlay = true;
+        ensureLoad();
+        tryPlay();
+        return cleanup;
       }
       const nearIo = new IntersectionObserver(([e]) => {
-        if (e?.isIntersecting && v.preload !== "auto") {
-          v.preload = "auto";
-          if (v.readyState < 2) v.load();
-        }
+        if (e?.isIntersecting) ensureLoad();
       }, { rootMargin: nearMargin });
       const visIo = new IntersectionObserver(([e]) => {
         if (e?.isIntersecting) {
-          if (v.preload !== "auto") { v.preload = "auto"; if (v.readyState < 2) v.load(); }
-          if (autoPlay) void v.play().catch(() => {});
-        } else v.pause();
-      }, { rootMargin: "0px", threshold: 0.15 });
+          wantPlay = true;
+          ensureLoad();
+          tryPlay();
+        } else {
+          wantPlay = false;
+          v.pause();
+        }
+      }, { rootMargin: "0px", threshold: 0.05 });
       nearIo.observe(v);
       visIo.observe(v);
-      return () => { nearIo.disconnect(); visIo.disconnect(); };
+      // Eager clips (home About, right below the hero) start buffering as
+      // soon as the hero can play, so the clip is already running — not
+      // still downloading behind its poster — when the visitor scrolls to it.
+      if (eager) void priorityReady.then(() => ensureLoad());
+      return () => { nearIo.disconnect(); visIo.disconnect(); cleanup(); };
     };
     if (typeof window !== "undefined" && window.matchMedia("(max-width: 991.98px)").matches) {
-      v.preload = "none"; v.pause();
-      if (!eager || !autoPlay) return;
-      return watchVisibility("35% 0px");
+      if (!eager) { v.preload = "none"; v.pause(); return; }
+      if (!autoPlay) return;
+      v.preload = "metadata";
+      return watchVisibility("120% 0px");
     }
     let alive = true;
     let stop: (() => void) | undefined;
@@ -157,7 +203,7 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       loop
       playsInline
       autoPlay={priority}
-      preload={priority ? "auto" : "none"}
+      preload={priority ? "auto" : eager ? "metadata" : "none"}
       aria-hidden="true"
     >
       {mobile && <source src={mobile} type="video/mp4" media="(max-width: 767.98px)" />}

@@ -24,6 +24,24 @@ const priorityReady: Promise<void> =
 
 export const AV1_TYPE = 'video/mp4; codecs="av01.0.08M.08"';
 
+/**
+ * One-by-one playback coordinator (owner report 2026-12-23 night:
+ * "age ekta ekta cholto, ekhon choltese na"). Every non-priority clip
+ * registers its visible ratio; only the most-visible clip may play, all
+ * others pause. This restores the old one-at-a-time behaviour on every
+ * screen size instead of several clips decoding together (hang/stutter)
+ * or — as on phones before — section clips never playing at all.
+ */
+type ClipEntry = { ratio: number; setPlaying: (on: boolean) => void };
+const clipRegistry = new Set<ClipEntry>();
+function refreshClipWinner() {
+  let winner: ClipEntry | undefined;
+  for (const entry of clipRegistry) {
+    if (entry.ratio >= 0.05 && (!winner || entry.ratio > winner.ratio)) winner = entry;
+  }
+  for (const entry of clipRegistry) entry.setPlaying(entry === winner);
+}
+
 type Props = {
   mp4: string;
   av1?: string | undefined;
@@ -86,10 +104,12 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       window.addEventListener("scroll", gesture, opts);
       window.addEventListener("click", gesture, opts);
       tryPlay();
-      // Pause the hero clip while it is off-screen so scrolling stays smooth on phones.
+      // Pause the hero clip once it is mostly scrolled away so only ONE
+      // clip decodes at a time (the old 20% rootMargin kept the hero
+      // playing alongside the About clip). It resumes in the hero.
       const heroIo = typeof IntersectionObserver === "undefined" ? undefined : new IntersectionObserver(([e]) => {
-        if (e?.isIntersecting) tryPlay(); else v.pause();
-      }, { rootMargin: "20% 0px" });
+        if (e && e.intersectionRatio >= 0.2) tryPlay(); else v.pause();
+      }, { rootMargin: "0px", threshold: [0, 0.2, 0.5] });
       heroIo?.observe(v);
       return () => {
         heroIo?.disconnect();
@@ -103,14 +123,11 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
         window.removeEventListener("click", gesture);
       };
     }
-    // Phones: only the hero clip plays straight away. Other clips stay on
-    // their poster so video decoding never competes with scrolling; an
-    // `eager` clip (home About) only starts downloading/playing once it is
-    // near the viewport, so its ~15MB never fights the hero on first load.
-    // Non-priority clips: buffer when near the viewport, but only PLAY
-    // while actually visible. Playing from 80% rootMargin meant hero +
-    // About + Services could decode at the same time, which made the
-    // About clip stutter ("atke atke") on phones.
+    // Every non-priority clip, phones included: buffer when near the
+    // viewport, PLAY only while actually visible, and only the single
+    // most-visible clip plays (coordinator above) — one by one, like
+    // before. The old phone rule paused every non-eager clip forever, so
+    // Services/Why videos never played on mobile at all.
     const watchVisibility = (nearMargin: string) => {
       // Robust autoplay (owner phone report 2026-12-23: About clip looked
       // static/not playing). The old code called load() then play() once;
@@ -160,28 +177,36 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       const nearIo = new IntersectionObserver(([e]) => {
         if (e?.isIntersecting) ensureLoad();
       }, { rootMargin: nearMargin });
+      // Register with the one-by-one coordinator: this clip plays only
+      // while it is the most-visible section clip on screen.
+      const entry: ClipEntry = {
+        ratio: 0,
+        setPlaying: (on) => {
+          if (on) { wantPlay = true; ensureLoad(); tryPlay(); }
+          else { wantPlay = false; v.pause(); }
+        },
+      };
+      clipRegistry.add(entry);
       const visIo = new IntersectionObserver(([e]) => {
-        if (e?.isIntersecting) {
-          wantPlay = true;
-          ensureLoad();
-          tryPlay();
-        } else {
-          wantPlay = false;
-          v.pause();
-        }
-      }, { rootMargin: "0px", threshold: 0.05 });
+        entry.ratio = e?.isIntersecting ? e.intersectionRatio : 0;
+        refreshClipWinner();
+      }, { rootMargin: "0px", threshold: [0, 0.05, 0.25, 0.5, 0.75, 1] });
       nearIo.observe(v);
       visIo.observe(v);
       // Eager clips (home About, right below the hero) start buffering as
       // soon as the hero can play, so the clip is already running — not
       // still downloading behind its poster — when the visitor scrolls to it.
       if (eager) void priorityReady.then(() => ensureLoad());
-      return () => { nearIo.disconnect(); visIo.disconnect(); cleanup(); };
+      return () => {
+        nearIo.disconnect(); visIo.disconnect(); cleanup();
+        clipRegistry.delete(entry); refreshClipWinner();
+      };
     };
+    if (!autoPlay) return;
     if (typeof window !== "undefined" && window.matchMedia("(max-width: 991.98px)").matches) {
-      if (!eager) { v.preload = "none"; v.pause(); return; }
-      if (!autoPlay) return;
-      v.preload = "metadata";
+      // Phones: same one-by-one visible playback as desktop. Eager About
+      // buffers early; other clips buffer when near, play when visible.
+      v.preload = eager ? "metadata" : "none";
       return watchVisibility("120% 0px");
     }
     let alive = true;

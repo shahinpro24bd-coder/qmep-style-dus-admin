@@ -6309,3 +6309,6 @@ img{content-visibility:auto}
   .hx-title { font-size: clamp(2.8rem, 7vw, 3.6rem); }
   .hx-trust-item + .hx-trust-item { border-left: 0; border-top: 1px solid rgba(7,26,56,.10); }
 }
+
+/* Hero video fixed-scene loop: brief opacity dip masks the loop seek. */
+.hx-video { transition: opacity .18s ease; }

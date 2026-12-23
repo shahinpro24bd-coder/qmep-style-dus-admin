@@ -55,40 +55,18 @@ const audiences = [
 ];
 
 
-// Hero headline slogans: they take turns on the first screen (first one keeps the original admin keys).
-const HERO_SLOGANS = [
-  { k: "home.hero.h1", a: "Where Quality", b: "Meets", c: "Speed." },
-  { k: "home.hero.s2", a: "20 Years of", b: "MEP", c: "Excellence." },
-  { k: "home.hero.s3", a: "MEP Contractor", b: "of", c: "Choice." },
-  { k: "home.hero.s4", a: "Building a Better", b: "Tomorrow", c: "Together." },
-];
-const HERO_SLOGAN_MS = 999999999;
+// Hero headline: ONE fixed slogan permanently (owner order 2026-12-23 —
+// nothing on the hero may change by itself; the old rotation is removed).
+const HERO_SLOGAN = { k: "home.hero.h1", a: "Where Quality", b: "Meets", c: "Speed." };
 
-/** Rotating hero headline: each slogan's lines rise in, then slide up and out as the next one arrives. */
 function HeroTitle({ edit }: { edit: boolean }) {
-  const [tick, setTick] = useState(0);
-  useEffect(() => {
-    if (edit) return;
-    const id = window.setInterval(() => { if (!document.hidden) setTick((t) => t + 1); }, HERO_SLOGAN_MS);
-    return () => window.clearInterval(id);
-  }, [edit]);
-  const n = HERO_SLOGANS.length;
-  const cur = tick % n;
-  const prev = tick > 0 ? (tick - 1) % n : -1;
+  const s = HERO_SLOGAN;
   return (
     <h1 className={`hx-title hx-slogans${edit ? " is-edit" : ""}`}>
-      {HERO_SLOGANS.map((s, i) => {
-        const on = edit || i === cur;
-        const out = !edit && i === prev;
-        // First appearance keeps the page-load stagger; later swaps are quicker.
-        const d = tick === 0 ? ["120ms", "220ms"] : out ? ["0ms", "50ms"] : ["430ms", "520ms"];
-        return (
-          <span key={s.k} className={`hx-slogan${on ? " is-on" : ""}${out ? " is-out" : ""}`} aria-hidden={on ? undefined : true}>
-            <span className="hx-line"><span style={{ ["--d" as string]: d[0] }}><T k={`${s.k}a`} d={s.a} line /></span></span>
-            <span className="hx-line"><span style={{ ["--d" as string]: d[1] }}><T k={`${s.k}b`} d={s.b} line /> <em className="hx-accent"><T k={`${s.k}c`} d={s.c} line /></em></span></span>
-          </span>
-        );
-      })}
+      <span className="hx-slogan is-on">
+        <span className="hx-line"><span style={{ ["--d" as string]: "120ms" }}><T k={`${s.k}a`} d={s.a} line /></span></span>
+        <span className="hx-line"><span style={{ ["--d" as string]: "220ms" }}><T k={`${s.k}b`} d={s.b} line /> <em className="hx-accent"><T k={`${s.k}c`} d={s.c} line /></em></span></span>
+      </span>
     </h1>
   );
 }
@@ -167,7 +145,10 @@ export function HomeContent() {
       {/* Hero — corporate MEP hero: dark navy overlay on the services video, centred-left copy, two CTAs, trust bar */}
       <section className="hx">
         <div className="hx-card">
-          <SiteVideo priority className="hx-video" mp4={heroVideoAsset.url} mobile={heroVideoMobileAsset.url} poster={heroPosterAsset.url} />
+          {/* One fixed scene forever: the file is a 60s montage (cuts every ~10s);
+              loop only the first scene (0–9.6s, the poster scene) so the
+              hero video never changes. */}
+          <SiteVideo priority className="hx-video" mp4={heroVideoAsset.url} mobile={heroVideoMobileAsset.url} poster={heroPosterAsset.url} loopFrom={0.05} loopTo={9.6} />
           <div className="hx-shade" aria-hidden="true" />
           <div className="hx-grid" aria-hidden="true" />
 

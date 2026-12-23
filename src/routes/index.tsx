@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HomeContent } from "@/components/site/HomeContent";
-import heroPosterAsset from "@/assets/hero-onsite-sharp-poster.webp.asset.json";
+// Poster of Shahin's locked hero worker video (see HomeContent lock note).
+import heroPosterAsset from "@/assets/hero-qmep-worker-poster.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({

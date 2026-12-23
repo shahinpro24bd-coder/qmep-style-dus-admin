@@ -59,7 +59,22 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       const go = () => { markReady(); tryPlay(); };
       const onErr = () => markReady();
       const onVis = () => { if (document.visibilityState === "visible") tryPlay(); };
+      // The hero is ONE made video, always, played in full: the native
+      // `loop` attribute repeats the whole file (all scenes, full
+      // duration) forever — never a segment, never another clip.
+      // Lock the chosen encode forever: once metadata loads, drop the other
+      // <source> elements so a resize/rotation across the mobile breakpoint
+      // can never re-run source selection and swap/restart the clip.
+      const lockSource = () => {
+        const cur = v.currentSrc;
+        if (!cur) return;
+        v.querySelectorAll("source").forEach((s) => { if (s.src !== cur) s.remove(); });
+      };
       if (v.readyState >= 3) go();
+      // Autoplay/metadata may already have happened before this effect ran
+      // (SSR + hydration), so apply the lock from current state too.
+      if (v.readyState >= 1) lockSource();
+      v.addEventListener("loadedmetadata", lockSource);
       v.addEventListener("loadeddata", tryPlay);
       v.addEventListener("canplay", go);
       v.addEventListener("error", onErr, { once: true });
@@ -78,6 +93,7 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       heroIo?.observe(v);
       return () => {
         heroIo?.disconnect();
+        v.removeEventListener("loadedmetadata", lockSource);
         v.removeEventListener("loadeddata", tryPlay);
         v.removeEventListener("canplay", go);
         v.removeEventListener("error", onErr);
@@ -127,14 +143,14 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
 
   return (
     <video
-      key={`${mobile ?? ""}|${av1 ?? ""}|${mp4}`}
+      key={priority ? "priority-fixed" : `${mobile ?? ""}|${av1 ?? ""}|${mp4}`}
       ref={setRef}
       className={className}
       poster={poster}
       muted
       loop
       playsInline
-      autoPlay={priority} muted playsInline loop
+      autoPlay={priority}
       preload={priority ? "auto" : "none"}
       aria-hidden="true"
     >

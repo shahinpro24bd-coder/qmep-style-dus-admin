@@ -6259,3 +6259,53 @@ img{content-visibility:auto}
   section.band, section.abx, section.crx, section.cvspot { content-visibility: auto; contain-intrinsic-size: auto 900px; }
   section.hx { content-visibility: visible; contain-intrinsic-size: none; }
 }
+
+/* ===== Hero: desktop matches the mobile hero design language (2026-12-23) =====
+   Mobile hero is the reference: full-width card, content anchored low, gold
+   vertical line + white sans headline with gold italic serif final word,
+   glass leaf-radius pills, gold primary CTA, white trust card with gold edge.
+   Desktop keeps the same language, scaled up; trust shows all three items. */
+@media (min-width: 768px) {
+  .hx { padding: 0; }
+  .hx-card { border-radius: 0 0 36px 36px; min-height: clamp(640px, calc(100svh - 150px), 880px);
+    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 5vw, 5rem) clamp(1.4rem, 2.4vw, 2rem); }
+  .hx-shade { background:
+    linear-gradient(0deg, rgba(5,11,26,.88) 0%, rgba(6,16,40,.5) 46%, rgba(8,22,54,.14) 78%, rgba(8,22,54,.05) 100%),
+    linear-gradient(90deg, rgba(5,11,26,.55) 0%, rgba(6,16,40,.22) 42%, rgba(8,22,54,0) 72%); }
+  .hx-video { object-position: center 35%; }
+  .hx-body { justify-content: flex-end; max-width: 840px; padding: clamp(3rem, 8vh, 5.5rem) 0 clamp(1.6rem, 3.5vh, 2.4rem); }
+  .hx-title { position: relative; padding-left: 28px; font-size: clamp(3.2rem, 5.6vw, 5.4rem); line-height: 1.02; letter-spacing: -.02em; }
+  .hx-title::before { content: ""; position: absolute; left: 0; top: 10px; height: 2.02em; width: 5px; border-radius: 5px;
+    background: linear-gradient(#f5c451, #fff, transparent); }
+  .hx-line:last-child { text-transform: uppercase; }
+  .hx-accent { font-family: Georgia, serif; font-style: italic; font-weight: 700; text-transform: uppercase;
+    background: linear-gradient(90deg, #ffe9a8, #f5c451, #c98a12);
+    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  .hx-sub { gap: 10px; margin: 1.5rem 0 1.9rem; }
+  .hx-sub-item { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35);
+    border-radius: 10px 26px 10px 26px; padding: 8px 16px; color: #fff; }
+  .hx-sub-item:not(.hx-sub-last)::after { margin: 0 0 0 .65rem; }
+  .hx-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: min(580px, 100%); }
+  .hx-btn { height: 58px; border-radius: 16px; padding: 0 1.4rem; font-size: 1.02rem; }
+  .hx-btn-primary { background: linear-gradient(90deg, #e8a91c, #f5c451); color: #071a38;
+    box-shadow: 0 18px 36px -16px rgba(232,169,28,.65), inset 0 1px 0 rgba(255,255,255,.35); }
+  .hx-btn-primary * { color: #071a38; }
+  .hx-btn-primary:hover { color: #071a38; box-shadow: 0 24px 44px -16px rgba(232,169,28,.75), inset 0 1px 0 rgba(255,255,255,.4); }
+  .hx-btn-ghost { background: rgba(5,20,45,.28); border: 1.5px solid rgba(255,255,255,.8); }
+  .hx-trust { position: relative; overflow: hidden; background: #fff; border: 1px solid rgba(232,169,28,.55);
+    border-left: 6px solid #e8a91c; border-radius: 8px 30px 30px 8px;
+    box-shadow: 0 20px 44px rgba(7,26,56,.20); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .hx-trust::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+    background: linear-gradient(90deg, #e8a91c, #f5c451); }
+  .hx-trust-item { padding: 1.05rem 1.4rem; }
+  .hx-trust-item + .hx-trust-item { border-left: 1px solid rgba(7,26,56,.10); }
+  .hx-trust-ico { width: 48px; height: 48px; border-radius: 14px; border: none;
+    background: linear-gradient(135deg, #f5c451, #e8a91c); color: #071a38; }
+  .hx-trust-ico i { color: #071a38 !important; -webkit-text-fill-color: #071a38; }
+  .hx-trust-txt strong { color: #071a38; font-family: Georgia, serif; font-style: italic; font-size: 1.12rem; }
+  .hx .hx-trust-txt small { color: #42526b; }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .hx-title { font-size: clamp(2.8rem, 7vw, 3.6rem); }
+  .hx-trust-item + .hx-trust-item { border-left: 0; border-top: 1px solid rgba(7,26,56,.10); }
+}

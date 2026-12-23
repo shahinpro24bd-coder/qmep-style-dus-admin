@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
       { rel: "preload", as: "image", href: heroPosterAsset.url, fetchPriority: "high" },
       // Service cards: fetch early at low priority (hero/CSS/JS first) so
       // the pictures are already loaded before scrolling to Services.
-      ...serviceImageUrls.map((href) => ({ rel: "preload", as: "image", href, fetchPriority: "low" as const })),
+      ...serviceImageUrls.map((href) => ({ rel: "preload", as: "image", href })),
     ],
   }),
   component: HomeContent,

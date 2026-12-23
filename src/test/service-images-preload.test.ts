@@ -8,12 +8,12 @@ const read = (p: string) => readFileSync(join(root, p), "utf8");
 // Shahin 2026-12-24: service images loaded late; they must already be
 // loaded before the visitor scrolls to the services section.
 describe("service images preloaded (no late load)", () => {
-  it("home + services heads preload every service picture at low priority", () => {
+  it("home + services heads preload every service picture", () => {
     for (const f of ["src/routes/index.tsx", "src/routes/services.tsx"]) {
       const s = read(f);
       expect(s).toContain("serviceImageUrls");
       expect(s).toContain('rel: "preload", as: "image"');
-      expect(s).toContain('fetchPriority: "low"');
+      expect(s).not.toContain('fetchPriority: "low"');
     }
     // Hero poster stays the only high-priority preload on home.
     expect(read("src/routes/index.tsx")).toContain('fetchPriority: "high"');
@@ -21,10 +21,10 @@ describe("service images preloaded (no late load)", () => {
 
   it("service card/detail images are eager with fixed dimensions", () => {
     expect(read("src/components/site/Sections.tsx")).toContain(
-      'className="svc3-img" alt={s.title} loading="eager" fetchPriority="low" width={600} height={900}',
+      'className="svc3-img" alt={s.title} loading="eager" fetchPriority="auto" decoding="sync" width={600} height={900}',
     );
     expect(read("src/components/site/pages/ServicesPage.tsx")).toContain(
-      'className="svd-img" alt={s.title} loading="eager" fetchPriority="low" width={600} height={900}',
+      'className="svd-img" alt={s.title} loading="eager" fetchPriority="auto" decoding="sync" width={600} height={900}',
     );
   });
 
@@ -34,5 +34,16 @@ describe("service images preloaded (no late load)", () => {
     const pointer = JSON.parse(read("src/assets/service-interior-card.webp.asset.json")) as { size: number };
     expect(pointer.size).toBeLessThan(80 * 1024);
     expect(statSync(join(root, "public/media/service-interior-card.webp")).size).toBe(pointer.size);
+  });
+});
+
+// Shahin 2026-12-24: still flashing — reveal fade/clip + async decode blanked
+// already-loaded images while scrolling. No flash allowed.
+describe("service images no flash", () => {
+  it("cards/media have no reveal fade or clip animation", () => {
+    const css = read("src/styles.css");
+    expect(css).toContain(".svc3-item{opacity:1 !important;transform:none !important;transition:none !important}");
+    expect(css).toContain(".svc3-img,.svd-img{opacity:1 !important;animation:none !important}");
+    expect(read("src/components/site/pages/ServicesPage.tsx")).not.toContain("rx-clip");
   });
 });

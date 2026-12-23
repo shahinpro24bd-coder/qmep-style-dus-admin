@@ -13,7 +13,7 @@ export const Route = createFileRoute("/services")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     // Service pictures already loaded before the visitor scrolls to them.
-    links: serviceImageUrls.map((href) => ({ rel: "preload", as: "image", href, fetchPriority: "low" as const })),
+    links: serviceImageUrls.map((href) => ({ rel: "preload", as: "image", href })),
   }),
   component: Services,
 });

@@ -6315,3 +6315,9 @@ img{content-visibility:auto}
 
 /* Hero video fixed-scene loop: brief opacity dip masks the loop seek. */
 .hx-video { transition: opacity .18s ease; }
+/* Service images no-flash (Shahin 2026-12-24): cards/media must never fade,
+   clip-reveal or blank while scrolling — image is already loaded, show it. */
+.svc3-item{opacity:1 !important;transform:none !important;transition:none !important}
+.svc3-media,.svd-media{background:#0b2a52}
+.svc3-img,.svd-img{opacity:1 !important;animation:none !important}
+.rx:not(.is-in) .svd-media,.rx.is-in .svd-media{opacity:1 !important;animation:none !important;clip-path:none !important}

@@ -58,7 +58,7 @@ export function ServicesGrid() {
             <div key={s.slug} className="col-lg-4 col-md-6 svc3-item" style={{ ["--i" as string]: i }}>
               <Link to="/services/$slug" params={{ slug: s.slug }} className="svc3-card">
                 <span className="svc3-media">
-                  <Img k={`services.${i}.image`} d={s.image} className="svc3-img" alt={s.title} loading="eager" fetchPriority="low" width={600} height={900} />
+                  <Img k={`services.${i}.image`} d={s.image} className="svc3-img" alt={s.title} loading="eager" fetchPriority="auto" decoding="sync" width={600} height={900} />
                   <span className="svc3-media-shade" aria-hidden="true" />
                   <span className="svc3-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                   {hasQi(s.slug) ? <Qi name={s.slug} className="svc3-qi" /> : <span className="svc3-icon"><i className={`fa ${s.icon}`}></i></span>}

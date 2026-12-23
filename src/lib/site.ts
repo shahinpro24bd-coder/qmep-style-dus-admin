@@ -8,7 +8,7 @@ import fireAsset from "@/assets/service-fire.webp.asset.json";
 const fire = fireAsset.url;
 import elvAsset from "@/assets/service-elv.webp.asset.json";
 const elv = elvAsset.url;
-import interiorSiteAsset from "@/assets/project-yaba-arzaz-site.webp.asset.json";
+import interiorSiteAsset from "@/assets/service-interior-card.webp.asset.json";
 const interior = interiorSiteAsset.url;
 
 // Company details shown on the site. Licence and registration numbers are confidential: never add them here.
@@ -178,3 +178,8 @@ export const faqs = [
   { q: "Which areas of the UAE do you operate in?", a: "Headquartered in Deira, Dubai (Office 101-519, Hor Al Anz), we execute MEP and interior fit-out projects across Dubai, Abu Dhabi and the wider UAE." },
   { q: "How can I request a quotation or pre-qualification proposal?", a: "Submit your project requirements via our website quotation form, call our Dubai office on +971 4 229 7339, or reach us on WhatsApp at +971 58 5933214." },
 ];
+
+// Service card pictures, preloaded in the page head (low priority, after
+// the hero) so they are already downloaded/decoded before the visitor
+// scrolls to the services section — no late pop-in on phones.
+export const serviceImageUrls: string[] = services.map((s) => s.image);

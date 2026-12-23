@@ -37,7 +37,7 @@ export function ServicesPage() {
               <Reveal as="div" key={s.slug} id={s.slug} className="row g-5 align-items-center mb-5 svd-row">
                 <div className={`col-lg-5 ${flip ? "order-lg-2" : ""}`}>
                   <div className={`svd-media ${flip ? "rx-clip-r" : "rx-clip"}`} style={dl(0)}>
-                    <Img k={`services.${n}.image`} d={s.image} className="svd-img" alt={s.title} />
+                    <Img k={`services.${n}.image`} d={s.image} className="svd-img" alt={s.title} loading="eager" fetchPriority="low" width={600} height={900} />
                     <span className="svd-badge rx-pop" style={dl(650)}><i className={`fa ${s.icon}`}></i></span>
                   </div>
                 </div>

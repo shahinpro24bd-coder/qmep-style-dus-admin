@@ -1,0 +1,38 @@
+import { readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const root = process.cwd();
+const read = (p: string) => readFileSync(join(root, p), "utf8");
+
+// Shahin 2026-12-24: service images loaded late; they must already be
+// loaded before the visitor scrolls to the services section.
+describe("service images preloaded (no late load)", () => {
+  it("home + services heads preload every service picture at low priority", () => {
+    for (const f of ["src/routes/index.tsx", "src/routes/services.tsx"]) {
+      const s = read(f);
+      expect(s).toContain("serviceImageUrls");
+      expect(s).toContain('rel: "preload", as: "image"');
+      expect(s).toContain('fetchPriority: "low"');
+    }
+    // Hero poster stays the only high-priority preload on home.
+    expect(read("src/routes/index.tsx")).toContain('fetchPriority: "high"');
+  });
+
+  it("service card/detail images are eager with fixed dimensions", () => {
+    expect(read("src/components/site/Sections.tsx")).toContain(
+      'className="svc3-img" alt={s.title} loading="eager" fetchPriority="low" width={600} height={900}',
+    );
+    expect(read("src/components/site/pages/ServicesPage.tsx")).toContain(
+      'className="svd-img" alt={s.title} loading="eager" fetchPriority="low" width={600} height={900}',
+    );
+  });
+
+  it("interior card uses the optimized 600x900 encode, not the 169KB original", () => {
+    const site = read("src/lib/site.ts");
+    expect(site).toContain("service-interior-card.webp.asset.json");
+    const pointer = JSON.parse(read("src/assets/service-interior-card.webp.asset.json")) as { size: number };
+    expect(pointer.size).toBeLessThan(80 * 1024);
+    expect(statSync(join(root, "public/media/service-interior-card.webp")).size).toBe(pointer.size);
+  });
+});

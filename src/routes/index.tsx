@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HomeContent } from "@/components/site/HomeContent";
 // Poster of Shahin's locked hero worker video (see HomeContent lock note).
 import heroPosterAsset from "@/assets/hero-qmep-worker-poster.webp.asset.json";
+import { serviceImageUrls } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -14,7 +15,12 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     // Fetch the hero cover picture first so the top of the page never shows an empty frame.
-    links: [{ rel: "preload", as: "image", href: heroPosterAsset.url, fetchPriority: "high" }],
+    links: [
+      { rel: "preload", as: "image", href: heroPosterAsset.url, fetchPriority: "high" },
+      // Service cards: fetch early at low priority (hero/CSS/JS first) so
+      // the pictures are already loaded before scrolling to Services.
+      ...serviceImageUrls.map((href) => ({ rel: "preload", as: "image", href, fetchPriority: "low" as const })),
+    ],
   }),
   component: HomeContent,
 });

@@ -6,9 +6,17 @@ import alWarqaAsset from "@/assets/project-al-warqa-g9.webp.asset.json";
 import sushiWamaAsset from "@/assets/project-sushiwama.webp.asset.json";
 import { selectedProjects } from "@/lib/projects";
 import { CtaBanner, Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle, WhoWeServe, WhyUs, useInView, REVEAL_MARGIN } from "@/components/site/Sections";
-import heroVideoAsset from "@/assets/hero-onsite-sharp-hd.mp4.asset.json";
-import heroVideoMobileAsset from "@/assets/hero-onsite-portrait-v9.mp4.asset.json";
-import heroPosterAsset from "@/assets/hero-onsite-sharp-poster.webp.asset.json";
+// PERMANENT HERO VIDEO LOCK (Shahin, 2026-12-23): the made worker/gauge
+// background video below is the exact hero video Shahin confirmed
+// ("Hya eitai, background e always play koro" + "Make Sure next time
+// kokhono nije nije jeno eita change na hoye jay"). It must ALWAYS play
+// in the hero background, full duration, looping. Do NOT change, rotate,
+// CMS-override, or swap it for any other clip without Shahin's explicit
+// order. Desktop/mobile are encodes of this same worker video only.
+// Guarded by src/test/hero-video-lock.test.ts — changing these fails tests.
+import heroVideoAsset from "@/assets/hero-qmep-worker-hd.mp4.asset.json";
+import heroVideoMobileAsset from "@/assets/hero-qmep-worker-mobile-v4.mp4.asset.json";
+import heroPosterAsset from "@/assets/hero-qmep-worker-poster.webp.asset.json";
 import aboutVideoAsset from "@/assets/about-electromechanical-hd.mp4.asset.json";
 import aboutPosterAsset from "@/assets/about-electromechanical-hd-poster.webp.asset.json";
 import legacyAboutVideo from "@/assets/legacy/about-electromechanical.mp4.asset.json";
@@ -145,9 +153,10 @@ export function HomeContent() {
       {/* Hero — corporate MEP hero: dark navy overlay on the services video, centred-left copy, two CTAs, trust bar */}
       <section className="hx">
         <div className="hx-card">
-          {/* The owner's made enhanced hero video, always: it plays in full
-              (all scenes, full duration) and loops the same video forever.
-              No segment loop, no other clip, no source swap. */}
+          {/* Shahin's confirmed made worker/gauge background video, always:
+              hardcoded assets above, no CMS/content override, plays in
+              full and loops the same video forever. No rotation, no
+              segment loop, no other clip, no source swap/remount. */}
           <SiteVideo priority className="hx-video" mp4={heroVideoAsset.url} mobile={heroVideoMobileAsset.url} poster={heroPosterAsset.url} />
           <div className="hx-shade" aria-hidden="true" />
           <div className="hx-grid" aria-hidden="true" />

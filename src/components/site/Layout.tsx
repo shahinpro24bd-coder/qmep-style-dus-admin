@@ -90,16 +90,32 @@ export function Navbar() {
   }, [pathname, toActive]);
 
   useEffect(() => {
-    const on = () => {
+    // rAF-throttled: at most one update per frame, state only on change,
+    // and the page height is cached instead of forcing layout per event.
+    let raf = 0;
+    let max = 0;
+    let wasScrolled = false;
+    const measure = () => { max = document.documentElement.scrollHeight - window.innerHeight; };
+    const update = () => {
+      raf = 0;
       const y = window.scrollY;
-      setScrolled(y > 40);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const now = y > 40;
+      if (now !== wasScrolled) { wasScrolled = now; setScrolled(now); }
       headerRef.current?.style.setProperty("--qn-p", String(max > 0 ? Math.min(1, y / max) : 0));
     };
-    on();
+    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
+    measure();
+    update();
+    const t = window.setTimeout(measure, 1500);
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
+    window.addEventListener("resize", measure);
+    return () => {
+      window.clearTimeout(t);
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", measure);
+    };
+  }, [pathname]);
 
   useEffect(() => { setOpen(false); }, [pathname]);
 
@@ -336,10 +352,17 @@ export function Footer() {
 function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const on = () => setShow(window.scrollY > 300);
-    on();
+    let raf = 0;
+    let was = false;
+    const update = () => {
+      raf = 0;
+      const now = window.scrollY > 300;
+      if (now !== was) { was = now; setShow(now); }
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    return () => { if (raf) cancelAnimationFrame(raf); window.removeEventListener("scroll", on); };
   }, []);
   return (
     <>

@@ -5,11 +5,9 @@ import heritageVillageAsset from "@/assets/project-heritage-village.webp.asset.j
 import alWarqaAsset from "@/assets/project-al-warqa-g9.webp.asset.json";
 import sushiWamaAsset from "@/assets/project-sushiwama.webp.asset.json";
 import { selectedProjects } from "@/lib/projects";
-import { CtaBanner, Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle, WhoWeServe, WhyUs, useInView, useSwipe, REVEAL_MARGIN } from "@/components/site/Sections";
-const heroVideoAsset = { url: "/media/hero-qmep-worker-v3.mp4"};
-const heroVideoAv1Asset = { url: "/media/hero-qmep-worker-v3.av1.mp4"};
-const heroVideoMobileAsset = { url: "/media/hero-qmep-worker-mobile-v4.mp4"};
-const heroVideoMobileAv1Asset = { url: "/media/hero-qmep-worker-mobile-v4.av1.mp4"};
+import { CtaBanner, Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle, WhoWeServe, WhyUs, useInView, REVEAL_MARGIN } from "@/components/site/Sections";
+import heroVideoAsset from "@/assets/hero-onsite-sharp-hd.mp4.asset.json";
+import heroVideoMobileAsset from "@/assets/hero-onsite-portrait-v9.mp4.asset.json";
 import heroPosterAsset from "@/assets/hero-onsite-sharp-poster.webp.asset.json";
 import aboutVideoAsset from "@/assets/about-electromechanical-hd.mp4.asset.json";
 import aboutPosterAsset from "@/assets/about-electromechanical-hd-poster.webp.asset.json";
@@ -114,20 +112,27 @@ export function HomeContent() {
     const el = abRef.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
+    let near = false;
     const update = () => {
       raf = 0;
+      if (!near) return;
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      if (r.bottom < -200 || r.top > vh + 200) return;
       const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
       el.style.setProperty("--abp", p.toFixed(4));
       el.style.setProperty("--abd", Math.min(1, Math.abs(p - 0.5) * 2).toFixed(4));
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
+    const onScroll = () => { if (near && !raf) raf = requestAnimationFrame(update); };
+    // Only listen while the About section is near the viewport, so the
+    // rest of the page scrolls without this handler/layout reads.
+    const io = typeof IntersectionObserver === "undefined" ? undefined : new IntersectionObserver((es) => {
+      near = es.some((e) => e.isIntersecting);
+      if (near) onScroll();
+    }, { rootMargin: "30% 0px" });
+    if (io) io.observe(el); else { near = true; update(); }
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
+    return () => { io?.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
   }, []);
   // "20+ years" counts up once the video's info bar is actually on screen.
   const badgeRaw = get("home.about.badgeNum", "20");
@@ -156,17 +161,13 @@ export function HomeContent() {
     return () => { io.disconnect(); if (raf) cancelAnimationFrame(raf); };
   }, [edit, badgeTarget]);
   const [pjRef, pjIn] = useInView<HTMLElement>(0.1);
-  const pjSwipe = useSwipe(
-    () => setTab((t) => (t + 1) % featuredProjects.length),
-    () => setTab((t) => (t - 1 + featuredProjects.length) % featuredProjects.length),
-  );
   const cur = featuredProjects[tab]!;
   return (
     <>
       {/* Hero — corporate MEP hero: dark navy overlay on the services video, centred-left copy, two CTAs, trust bar */}
       <section className="hx">
         <div className="hx-card">
-          <SiteVideo priority className="hx-video" mp4={heroVideoAsset.url} av1={heroVideoAv1Asset.url} mobile={heroVideoMobileAsset.url} mobileAv1={heroVideoMobileAv1Asset.url} poster={heroPosterAsset.url} />
+          <SiteVideo priority className="hx-video" mp4={heroVideoAsset.url} mobile={heroVideoMobileAsset.url} poster={heroPosterAsset.url} />
           <div className="hx-shade" aria-hidden="true" />
           <div className="hx-grid" aria-hidden="true" />
 
@@ -303,7 +304,7 @@ export function HomeContent() {
               </div>
             </div>
             <div className="col-lg-8 mx-rv" style={{ ["--d" as string]: "350ms" }}>
-              <div className="pjx-panel" role="tabpanel" {...pjSwipe}>
+              <div className="pjx-panel" role="tabpanel">
                 <div className="pjx-inner">
                   <div className="pjx-media" key={`m${tab}`}>
                     <Img k={`home.proj.${tab}.image`} d={cur.image} alt={cur.title} />

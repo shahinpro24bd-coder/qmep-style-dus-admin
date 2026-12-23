@@ -75,8 +75,8 @@ export function ProjectsPage() {
               <i className="fa fa-times"></i>
             </button>
             <div className="pj-modal-media">
-              <img src={active.image} alt={active.title} />
-              {active.galleryImage && <img src={active.galleryImage} alt={`${active.title} — site execution`} />}
+              <img src={active.image} alt={active.title} loading="lazy" decoding="async" />
+              {active.galleryImage && <img src={active.galleryImage} alt={`${active.title} — site execution`} loading="lazy" decoding="async" />}
             </div>
             <div className="pj-modal-body">
               <span className="pj-modal-tag">{active.sector} · {active.location}</span>

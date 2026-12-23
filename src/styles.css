@@ -6242,4 +6242,20 @@ img{content-visibility:auto}
 @media(max-width:900px){.crx .sd-title{font-size:38px!important}}
 .crx-split>div.text-center{max-width:none!important;margin:0 0 12px!important;text-align:left!important}.crx-split>div.text-center h2{font-size:56px!important;margin-bottom:8px!important}.crx-split>div.text-center h4{text-align:left!important}
 @media(max-width:900px){.crx-split>div.text-center h2{font-size:38px!important}}
-.crx-main>div.text-center,.crx .sd-head{max-width:none!important;margin:0 0 12px!important;text-align:left!important;align-items:flex-start!important;justify-content:flex-start!important}.crx-main>div.text-center h2,.crx .sd-title{font-size:56px!important;margin-bottom:8px!important;text-align:left!important}.crx-main>div.text-center h4{text-align:left!important}@media(max-width:900px){.crx-main>div.text-center h2,.crx .sd-title{font-size:38px!important}}
+
+/* ===== Scroll/hang performance pass 2026-12-23 (mobile-first, look preserved) =====
+   Fixed header blur over scrolling content is the classic phone repaint cost;
+   the header background is already ~solid white, so dropping the blur is
+   visually identical. Same for large glass panels: slightly deeper tint
+   replaces the blur. Premium motion/features stay on. */
+@media (max-width: 991.98px) {
+  .qn { background: #fff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .hx-trust-item { background: rgba(5,20,45,.86) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .ft-copy, .phx .breadcrumb { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .abx-commit { background-attachment: scroll !important; }
+  /* Decorative floating orbs: keep the glow, drop the permanent layer hint */
+  [class*="-orb"] { will-change: auto !important; }
+  /* Long pages: skip rendering far off-screen sections until approached */
+  section.band, section.abx, section.crx, section.cvspot { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+  section.hx { content-visibility: visible; contain-intrinsic-size: none; }
+}

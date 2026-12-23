@@ -8,14 +8,14 @@ const read = (p: string) => readFileSync(join(root, p), "utf8");
 describe("About video sharp smooth playback (2026-12-23 new sharp video)", () => {
   it("uses the new sharp encodes, not the blurry/4K clips", () => {
     const home = read("src/components/site/HomeContent.tsx");
-    expect(home).toContain("about-electromechanical-sharp.mp4.asset.json");
-    expect(home).toContain("about-electromechanical-sharp-mobile.mp4.asset.json");
+    expect(home).toContain("about-electromechanical-sharp-v2.mp4.asset.json");
+    expect(home).toContain("about-electromechanical-sharp-v2-mobile.mp4.asset.json");
     expect(home).not.toContain("about-electromechanical-hd.mp4.asset.json");
     expect(home).not.toContain("about-electromechanical-smooth.mp4.asset.json");
-    expect(home).toContain("about-electromechanical-sharp-poster.webp.asset.json");
+    expect(home).toContain("about-electromechanical-sharp-v2-poster.webp.asset.json");
     for (const name of [
-      "about-electromechanical-sharp.mp4",
-      "about-electromechanical-sharp-mobile.mp4",
+      "about-electromechanical-sharp-v2.mp4",
+      "about-electromechanical-sharp-v2-mobile.mp4",
     ]) {
       const pointer = JSON.parse(read(`src/assets/${name}.asset.json`)) as {
         original_filename: string;
@@ -29,7 +29,10 @@ describe("About video sharp smooth playback (2026-12-23 new sharp video)", () =>
 
   it("plays only while actually visible, buffering when near", () => {
     const siteVideo = read("src/components/site/SiteVideo.tsx");
-    expect(siteVideo).toContain('rootMargin: "0px", threshold: 0.15');
+    expect(siteVideo).toContain('rootMargin: "0px", threshold: 0.05');
+    expect(siteVideo).toContain('addEventListener("canplay", onReady)');
+    expect(siteVideo).toContain("wantPlay");
+    expect(siteVideo).toContain('eager ? "metadata"');
     expect(siteVideo).toContain("watchVisibility");
     const home = read("src/components/site/HomeContent.tsx");
     expect(home).toContain('<SiteVideo eager className="abx-video"');

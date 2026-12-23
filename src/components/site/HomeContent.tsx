@@ -20,13 +20,13 @@ import heroPosterAsset from "@/assets/hero-qmep-worker-poster.webp.asset.json";
 // New sharp About video (2026-12-23): Shahin said the existing About video
 // was very blurry ("onek jhapsha") and ordered a same-style sharp video.
 // AI video generation is region-blocked, so this is a cinematic 8s seamless
-// slow push-in/pan made with ffmpeg from a sharp golden-hour rooftop
+// clearly-visible push-in/pan (v2: 16% zoom, owner said v1 looked static) made with ffmpeg from a sharp golden-hour rooftop
 // engineer anchor. Faststart H.264: desktop portrait matched to the 5/6
-// frame (1080x1296, ~3.4 Mbps), mobile landscape (1280x720, ~1.8 Mbps),
+// frame (1080x1296), mobile frame-matched (1080x900),
 // visible-only playback preserved from the stutter fix.
-import aboutVideoAsset from "@/assets/about-electromechanical-sharp.mp4.asset.json";
-import aboutVideoMobileAsset from "@/assets/about-electromechanical-sharp-mobile.mp4.asset.json";
-import aboutPosterAsset from "@/assets/about-electromechanical-sharp-poster.webp.asset.json";
+import aboutVideoAsset from "@/assets/about-electromechanical-sharp-v2.mp4.asset.json";
+import aboutVideoMobileAsset from "@/assets/about-electromechanical-sharp-v2-mobile.mp4.asset.json";
+import aboutPosterAsset from "@/assets/about-electromechanical-sharp-v2-poster.webp.asset.json";
 import legacyAboutVideo from "@/assets/legacy/about-electromechanical.mp4.asset.json";
 import legacyAboutPoster from "@/assets/legacy/about-electromechanical-poster.webp.asset.json";
 import { SiteVideo } from "@/components/site/SiteVideo";

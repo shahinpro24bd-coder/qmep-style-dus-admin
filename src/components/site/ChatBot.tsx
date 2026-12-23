@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { askChat } from "@/lib/chat.functions";
-import { company, faqs } from "@/lib/site";
+import { fallbackChatAnswer, localChatAnswer } from "@/lib/chat-local";
 export default function ChatBot(){
  const [open,setOpen]=useState(false);
  const [msgs,setMsgs]=useState<{r:string;t:string}[]>([{r:"bot",t:"Hello! Ask me anything about QMEP services, projects or contact."}]);
@@ -8,13 +8,20 @@ export default function ChatBot(){
  async function send(){
   const text=q.trim(); if(!text||busy) return;
   setMsgs(m=>[...m,{r:"me",t:text}]); setQ(""); setBusy(true);
-  let ans="";
-  try{ const r:any=await askChat({data:{q:text,history:msgs}}); ans=(r?.a||"").replace(/[*#_`]/g,""); }catch{}
+  // Common questions answer instantly on the device; only nuanced
+  // questions wait for the AI model.
+  let ans=localChatAnswer(text) || "";
   if(!ans){
-   const low=text.toLowerCase();
-   const hit=(faqs as any[]).find(f=>low.split(/\s+/).some((w:string)=>w.length>3&&(f.q+" "+f.a).toLowerCase().includes(w)));
-   ans=(hit?hit.a:`For this, please contact us on WhatsApp ${company.mobile} or call ${company.phone}.`).replace(/[*#_`]/g,"");
+   try{
+    const history=msgs.slice(-4).map(m=>({r:m.r,t:m.t.slice(0,300)}));
+    const r:any=await Promise.race([
+     askChat({data:{q:text,history}}),
+     new Promise((_,reject)=>setTimeout(()=>reject(new Error("chat-timeout")),3200)),
+    ]);
+    ans=(r?.a||"").replace(/[*#_`]/g,"");
+   }catch{}
   }
+  if(!ans) ans=fallbackChatAnswer(text).replace(/[*#_`]/g,"");
   setMsgs(m=>[...m,{r:"bot",t:ans}]); setBusy(false);
  }
  return <>

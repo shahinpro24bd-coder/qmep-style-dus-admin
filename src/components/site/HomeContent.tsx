@@ -17,7 +17,13 @@ import { CtaBanner, Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle
 import heroVideoAsset from "@/assets/hero-qmep-worker-hd.mp4.asset.json";
 import heroVideoMobileAsset from "@/assets/hero-qmep-worker-mobile-v4.mp4.asset.json";
 import heroPosterAsset from "@/assets/hero-qmep-worker-poster.webp.asset.json";
-import aboutVideoAsset from "@/assets/about-electromechanical-hd.mp4.asset.json";
+// Smooth About encodes (2026-12-23 stutter fix): the old live About clip was
+// 3840x2160 / 15.5 MB / ~15.5 Mbps for an 8s clip shown in a ~600px frame —
+// phone decode + bandwidth made it play "atke atke". These are the same
+// scene, faststart H.264: desktop portrait crop matched to the 5/6 frame
+// (1080x1296, ~4.1 Mbps), mobile landscape (1280x720, ~2.6 Mbps).
+import aboutVideoAsset from "@/assets/about-electromechanical-smooth.mp4.asset.json";
+import aboutVideoMobileAsset from "@/assets/about-electromechanical-smooth-mobile.mp4.asset.json";
 import aboutPosterAsset from "@/assets/about-electromechanical-hd-poster.webp.asset.json";
 import legacyAboutVideo from "@/assets/legacy/about-electromechanical.mp4.asset.json";
 import legacyAboutPoster from "@/assets/legacy/about-electromechanical-poster.webp.asset.json";
@@ -228,7 +234,7 @@ export function HomeContent() {
 
             <div className="abx-media">
               <div className="abx-frame rv" style={{ ["--d" as string]: "120ms" }}>
-                <SiteVideo className="abx-video" mp4={custom(get("home.about.video", ""), legacyAboutVideo.url) || aboutVideoAsset.url} poster={custom(get("home.about.img1", ""), legacyAboutPoster.url) || aboutPosterAsset.url} />
+                <SiteVideo eager className="abx-video" mp4={custom(get("home.about.video", ""), legacyAboutVideo.url) || aboutVideoAsset.url} mobile={custom(get("home.about.video", ""), legacyAboutVideo.url) ? undefined : aboutVideoMobileAsset.url} poster={custom(get("home.about.img1", ""), legacyAboutPoster.url) || aboutPosterAsset.url} />
                 <span className="abx-frame-shade" aria-hidden="true" />
                 <span className="abx-live"><span className="abx-live-dot" /> <T k="home.about.live" d="On Site · UAE" line /></span>
                 {edit && (

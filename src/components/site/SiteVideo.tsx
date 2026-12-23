@@ -107,38 +107,44 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
     // their poster so video decoding never competes with scrolling; an
     // `eager` clip (home About) only starts downloading/playing once it is
     // near the viewport, so its ~15MB never fights the hero on first load.
-    if (typeof window !== "undefined" && window.matchMedia("(max-width: 991.98px)").matches) {
-      v.preload = "none"; v.pause();
-      if (!eager || !autoPlay) return;
-      if (typeof IntersectionObserver === "undefined") { v.preload = "auto"; void v.play().catch(() => {}); return; }
-      const io = new IntersectionObserver(([e]) => {
-        if (e?.isIntersecting) { v.preload = "auto"; if (v.readyState < 2) v.load(); void v.play().catch(() => {}); }
-        else v.pause();
-      }, { rootMargin: "20% 0px" });
-      io.observe(v);
-      return () => io.disconnect();
-    }
-    let alive = true;
-    let io: IntersectionObserver | undefined;
-    void (eager ? Promise.resolve() : priorityReady).then(() => {
-      if (!alive) return;
+    // Non-priority clips: buffer when near the viewport, but only PLAY
+    // while actually visible. Playing from 80% rootMargin meant hero +
+    // About + Services could decode at the same time, which made the
+    // About clip stutter ("atke atke") on phones.
+    const watchVisibility = (nearMargin: string) => {
       if (typeof IntersectionObserver === "undefined") {
         v.preload = "auto";
         if (autoPlay) void v.play().catch(() => {}); else v.load();
-        return;
+        return () => {};
       }
-      // Download only when the clip is approaching the viewport (not the
-      // whole file up front), play in view, pause off-screen — decoding
-      // and buffering far-off clips was competing with scrolling.
-      io = new IntersectionObserver(([e]) => {
+      const nearIo = new IntersectionObserver(([e]) => {
+        if (e?.isIntersecting && v.preload !== "auto") {
+          v.preload = "auto";
+          if (v.readyState < 2) v.load();
+        }
+      }, { rootMargin: nearMargin });
+      const visIo = new IntersectionObserver(([e]) => {
         if (e?.isIntersecting) {
           if (v.preload !== "auto") { v.preload = "auto"; if (v.readyState < 2) v.load(); }
           if (autoPlay) void v.play().catch(() => {});
         } else v.pause();
-      }, { rootMargin: "80% 0px" });
-      io.observe(v);
+      }, { rootMargin: "0px", threshold: 0.15 });
+      nearIo.observe(v);
+      visIo.observe(v);
+      return () => { nearIo.disconnect(); visIo.disconnect(); };
+    };
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 991.98px)").matches) {
+      v.preload = "none"; v.pause();
+      if (!eager || !autoPlay) return;
+      return watchVisibility("35% 0px");
+    }
+    let alive = true;
+    let stop: (() => void) | undefined;
+    void (eager ? Promise.resolve() : priorityReady).then(() => {
+      if (!alive) return;
+      stop = watchVisibility("80% 0px");
     });
-    return () => { alive = false; io?.disconnect(); };
+    return () => { alive = false; stop?.(); };
   }, [priority, eager, autoPlay, mp4, av1, mobile]);
 
   return (

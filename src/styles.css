@@ -1998,8 +1998,9 @@ small, .small { color: #5A6472; }
 .abx-media::before { content: ""; position: absolute; top: 2rem; bottom: 1.5rem; left: 0; right: 1.5rem; border: 1px solid color-mix(in oklab, var(--brand-gold) 55%, transparent); pointer-events: none; }
 .abx-frame { position: relative; aspect-ratio: 5 / 6; border-radius: 8px; overflow: hidden; background: var(--dark); box-shadow: var(--about-shadow); }
 .abx-frame::after { content: ""; position: absolute; inset: 10px; border-radius: 3px; border: 1px solid color-mix(in oklab, var(--about-paper) 35%, transparent); pointer-events: none; }
-.abx-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.6s cubic-bezier(.2,.8,.2,1); }
-.abx.is-in .abx-video { transform: scale(1); }
+/* No transform/transition on the playing video itself — repainting a
+   scaled video every frame contributed to About playback stutter. */
+.abx-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .abx-frame-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--abx-ink) 75%, transparent)); pointer-events: none; }
 .abx-live { position: absolute; top: 24px; left: 24px; display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .85rem; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
   color: var(--about-paper); background: color-mix(in oklab, var(--abx-ink) 75%, transparent); backdrop-filter: blur(10px); border: 1px solid color-mix(in oklab, var(--about-paper) 18%, transparent); }
@@ -2011,6 +2012,8 @@ small, .small { color: #5A6472; }
 .abx-chip { position: absolute; right: 1rem; bottom: 5rem; display: inline-flex; align-items: center; gap: .75rem; padding: .8rem 1.1rem .8rem .8rem; border-radius: 6px;
   background: var(--abx-ink); border: 1px solid color-mix(in oklab, var(--about-paper) 22%, transparent); box-shadow: var(--about-shadow); }
 .abx-chip-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--abx-ink); background: linear-gradient(135deg, var(--brand-gold-light), var(--brand-gold)); }
+/* Bolt must stay navy on the gold tile: the late global .fa gold !important rule otherwise makes it gold-on-gold invisible. */
+.abx-chip-ico .fa { color: var(--abx-ink) !important; font-size: 1.05rem; }
 .abx-chip strong { display: block; font-size: .9rem; line-height: 1.1; color: var(--about-paper); }
 .abx-chip small { display: block; font-size: .78rem; color: var(--brand-gold-light); font-weight: 600; }
 

@@ -1,0 +1,35 @@
+import { readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const root = process.cwd();
+const read = (p: string) => readFileSync(join(root, p), "utf8");
+
+describe("About video smooth playback (2026-12-23 stutter fix)", () => {
+  it("uses the optimized smooth encodes, not the 4K 15.5MB clip", () => {
+    const home = read("src/components/site/HomeContent.tsx");
+    expect(home).toContain("about-electromechanical-smooth.mp4.asset.json");
+    expect(home).toContain("about-electromechanical-smooth-mobile.mp4.asset.json");
+    expect(home).not.toContain("about-electromechanical-hd.mp4.asset.json");
+    for (const name of [
+      "about-electromechanical-smooth.mp4",
+      "about-electromechanical-smooth-mobile.mp4",
+    ]) {
+      const pointer = JSON.parse(read(`src/assets/${name}.asset.json`)) as {
+        original_filename: string;
+        size: number;
+      };
+      expect(pointer.original_filename).toBe(name);
+      expect(pointer.size).toBeLessThan(5 * 1024 * 1024);
+      expect(statSync(join(root, "public", "media", name)).size).toBe(pointer.size);
+    }
+  });
+
+  it("plays only while actually visible, buffering when near", () => {
+    const siteVideo = read("src/components/site/SiteVideo.tsx");
+    expect(siteVideo).toContain('rootMargin: "0px", threshold: 0.15');
+    expect(siteVideo).toContain("watchVisibility");
+    const home = read("src/components/site/HomeContent.tsx");
+    expect(home).toContain('<SiteVideo eager className="abx-video"');
+  });
+});

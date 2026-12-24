@@ -2012,8 +2012,6 @@ small, .small { color: #5A6472; }
 .abx-chip { position: absolute; right: 1rem; bottom: 5rem; display: inline-flex; align-items: center; gap: .75rem; padding: .8rem 1.1rem .8rem .8rem; border-radius: 6px;
   background: var(--abx-ink); border: 1px solid color-mix(in oklab, var(--about-paper) 22%, transparent); box-shadow: var(--about-shadow); }
 .abx-chip-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--abx-ink); background: linear-gradient(135deg, var(--brand-gold-light), var(--brand-gold)); }
-/* Bolt must stay navy on the gold tile: the late global .fa gold !important rule otherwise makes it gold-on-gold invisible. */
-.abx-chip-ico .fa { color: var(--abx-ink) !important; font-size: 1.05rem; }
 .abx-chip strong { display: block; font-size: .9rem; line-height: 1.1; color: var(--about-paper); }
 .abx-chip small { display: block; font-size: .78rem; color: var(--brand-gold-light); font-weight: 600; }
 
@@ -6315,9 +6313,20 @@ img{content-visibility:auto}
 
 /* Hero video fixed-scene loop: brief opacity dip masks the loop seek. */
 .hx-video { transition: opacity .18s ease; }
+
 /* Service images no-flash (Shahin 2026-12-24): cards/media must never fade,
    clip-reveal or blank while scrolling — image is already loaded, show it. */
 .svc3-item{opacity:1 !important;transform:none !important;transition:none !important}
 .svc3-media,.svd-media{background:#0b2a52}
 .svc3-img,.svd-img{opacity:1 !important;animation:none !important}
 .rx:not(.is-in) .svd-media,.rx.is-in .svd-media{opacity:1 !important;animation:none !important;clip-path:none !important}
+
+/* Scroll-hang fix (Shahin 2026-12-24): content-visibility on the Services
+   section/images made the browser render+decode the whole block in one
+   burst while scrolling (hang + images looking not-loaded). Exempt it;
+   cheaper shadow on phones instead of drop-shadow filter repaint. */
+section.svc3, .svc3 img, .svd-media img { content-visibility: visible !important; contain-intrinsic-size: none !important; }
+@media (max-width: 767.98px) {
+  .svc3-item { filter: none !important; }
+  .svc3-card { box-shadow: 0 18px 28px rgba(7,26,56,.16); }
+}

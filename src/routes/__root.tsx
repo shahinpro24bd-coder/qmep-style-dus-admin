@@ -18,7 +18,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { applyContent } from "@/lib/cms";
 import { getSiteContent } from "@/lib/cms.functions";
 import type { SiteContent } from "@/lib/cms";
-import { preloadSiteImages } from "@/lib/preload-images";
+import { preloadSiteImages, predecodeImages } from "@/lib/preload-images";
+import { serviceImageUrls } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -142,6 +143,7 @@ function RootComponent() {
   useEffect(() => {
     const extra = JSON.stringify(content ?? {}).match(/\/api\/public\/img\/[\w.-]+/g) ?? [];
     preloadSiteImages(Array.from(new Set(extra)));
+    predecodeImages(serviceImageUrls);
   }, [content]);
   const router = useRouter();
   useEffect(() => {

@@ -101,6 +101,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" },
       { rel: "stylesheet", href: "/vendor/google-fonts.css" },
+      { rel: "preload", href: "/vendor/fonts/28b4864697d34d13.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+      { rel: "preload", href: "/vendor/fonts/85b74afe32cc8c7c.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "/vendor/font-awesome.css" },
       { rel: "stylesheet", href: "/vendor/bootstrap-icons.css" },
       { rel: "stylesheet", href: "/vendor/bootstrap.min.css?v=2" },

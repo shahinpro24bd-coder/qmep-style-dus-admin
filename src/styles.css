@@ -6367,3 +6367,52 @@ section.svc3, .svc3 img, .svd-media img { content-visibility: visible !important
   .m-wa::before { animation: none !important; }
   .qn, .m-wa { transform: translateZ(0); }
 }
+
+/* ===== Netflix-style instant scroll (Shahin approved 2026-12-24) =====
+   Netflix comparison: sections pre-painted, no reveal waiting state.
+   QMEP desktop scroll left full viewports blank (About/Services/Why/
+   Projects/FAQ) — reveal opacity-0 + IntersectionObserver + stagger,
+   content-visibility tiles, masked hero entrance. PR #58 fixed phones
+   only; this applies the same pre-painted rule at ALL widths.
+   Design at rest is identical premium; content is simply already there.
+   Hero worker video, one-by-one videos, service preload/no-flash,
+   trust crossfade and chatbot are untouched. */
+section, img, .band, footer { content-visibility: visible !important; contain-intrinsic-size: none !important; }
+/* Every reveal/entrance class: visible immediately, no blank state */
+.rx :is(.rx-up,.rx-left,.rx-right,.rx-zoom,.rx-pop,.rx-clip,.rx-clip-r,.rx-rise),
+.rx .svx-word > span, .rx .ft-in,
+.svx-item, .svx-kicker, .svx-lead, .svx-help, .svx-word > span,
+.svc3-kicker, .svc3-lead, .svc3-help, .svc3-word > span,
+.wcx-rv, .wcx-check, .mx-rv, .abx .rv, .abm .rv,
+.abm-title-split .abm-w > span, .hx-in,
+.wwg-kicker, .wwg-lead, .wwg-word > span,
+.wwhx-kicker, .wwhx-lead, .wwhx-word > span,
+.wwst-kicker, .wwst-lead, .wwst-word > span,
+.prx-kicker, .prx-lead, .prx-word > span,
+.fqc-kicker, .fqc-lead, .fqc-word > span {
+  opacity: 1 !important; transform: none !important; animation: none !important;
+  transition: none !important; filter: none !important; clip-path: none !important;
+}
+.rx .ind-kicker::before, .rx .ft-h::after { transform: none !important; transition: none !important; }
+/* Section bodies that faded in only with .is-in (Why/Projects/Process/FAQ/CTA) */
+.wcx .wcx-card, .wwhx .wwhx-card, .prx .prx-panel, .fqc .fqc-card,
+.mx .mx-card, .abx .abx-card, .svc3 .svc3-item { opacity: 1 !important; }
+/* Decorative infinite paint stops repainting at every width (shapes stay) */
+[class*="-orb"], [class*="-gridbg"], .qn-glow::before, .qn-cta::before,
+.svx-scan, .wcx-ghost, .abx-ghost, .prx-ghostword { animation: none !important; will-change: auto !important; }
+/* Marquee keeps its look, moves on compositor transform only */
+.abx-marquee-track { will-change: transform; }
+/* Sticky header + floating buttons: cheap paint, no blur/shadow repaint */
+.qn, .m-wa { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; transform: translateZ(0); }
+.m-wa::before { animation: none !important; }
+/* Icon glyphs: FA font-display:block hid glyphs until font arrived;
+   fonts are preloaded in __root, keep glyphs in their own colour */
+.fa, .fab, .far, .fas { -webkit-text-fill-color: currentColor; }
+.abx-w > span, .wcx-corner, .abm-corner { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
+.wcx-check-tick { transform: none !important; }
+.wcx-check-tick path { stroke-dashoffset: 0 !important; }
+.fqc-chip, .fqc-chat, .fqc-msg-q, .fqc-msg-a, .prx-step, .wwhx-stage,
+.wwg-card, .svc3-help, .phx-line {
+  opacity: 1 !important; transform: none !important; animation: none !important;
+  transition: none !important; filter: none !important; clip-path: none !important;
+}

@@ -1,6 +1,5 @@
-import { createElement, useEffect, useRef, useState, type CSSProperties, type HTMLAttributes } from "react";
+import { createElement, type CSSProperties, type HTMLAttributes } from "react";
 import { T, useEditable } from "@/lib/editable";
-import { REVEAL_MARGIN } from "@/components/site/Sections";
 
 type RevealProps = HTMLAttributes<HTMLElement> & { as?: "section" | "div" | "footer" | "article" | "header" };
 
@@ -10,20 +9,9 @@ type RevealProps = HTMLAttributes<HTMLElement> & { as?: "section" | "div" | "foo
  * (staggered with the `--d` delay, see `dl()`). Don't nest one Reveal inside another.
  */
 export function Reveal({ as = "section", className = "", children, ...rest }: RevealProps) {
-  const { edit } = useEditable();
-  const ref = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") { setInView(true); return; }
-    const io = new IntersectionObserver(
-      (es) => { if (es.some((e) => e.isIntersecting)) { setInView(true); io.disconnect(); } },
-      { rootMargin: REVEAL_MARGIN },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return createElement(as, { ...rest, ref, className: `rx ${inView || edit ? "is-in" : ""} ${className}`.trim() }, children);
+  // Netflix-style (Shahin 2026-12-24): content is pre-painted from first
+  // render — no IntersectionObserver blank waiting state while scrolling.
+  return createElement(as, { ...rest, className: `rx is-in ${className}`.trim() }, children);
 }
 
 /** Entrance delay for an `.rx-*` element, in milliseconds. */

@@ -25,3 +25,28 @@ export function preloadSiteImages(extra: string[] = []) {
   if (document.readyState === "complete") window.setTimeout(idle, 4000);
   else window.addEventListener("load", () => window.setTimeout(idle, 4000), { once: true });
 }
+
+// Service card pictures: already preloaded in <head>; decode them one by
+// one at idle (off the scroll path) so the bitmap is ready before the
+// visitor scrolls to Services — no sync-decode jank, no flash.
+export function predecodeImages(urls: string[]) {
+  if (typeof window === "undefined") return;
+  const list = Array.from(new Set(urls)).slice(0, 8);
+  let i = 0;
+  const step = () => {
+    if (i >= list.length) return;
+    const img = new Image();
+    img.decoding = "async";
+    img.src = list[i++];
+    const done = () => {
+      if (typeof window.requestIdleCallback === "function")
+        window.requestIdleCallback(step, { timeout: 2000 });
+      else window.setTimeout(step, 120);
+    };
+    if (typeof img.decode === "function") img.decode().then(done, done);
+    else { img.onload = done; img.onerror = done; }
+  };
+  if (typeof window.requestIdleCallback === "function")
+    window.requestIdleCallback(step, { timeout: 3000 });
+  else window.setTimeout(step, 800);
+}

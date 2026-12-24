@@ -21,10 +21,10 @@ describe("service images preloaded (no late load)", () => {
 
   it("service card/detail images are eager with fixed dimensions", () => {
     expect(read("src/components/site/Sections.tsx")).toContain(
-      'className="svc3-img" alt={s.title} loading="eager" fetchPriority="auto" decoding="sync" width={600} height={900}',
+      'className="svc3-img" alt={s.title} loading="eager" fetchPriority="auto" decoding="async" width={600} height={900}',
     );
     expect(read("src/components/site/pages/ServicesPage.tsx")).toContain(
-      'className="svd-img" alt={s.title} loading="eager" fetchPriority="auto" decoding="sync" width={600} height={900}',
+      'className="svd-img" alt={s.title} loading="eager" fetchPriority="auto" decoding="async" width={600} height={900}',
     );
   });
 
@@ -45,5 +45,14 @@ describe("service images no flash", () => {
     expect(css).toContain(".svc3-item{opacity:1 !important;transform:none !important;transition:none !important}");
     expect(css).toContain(".svc3-img,.svd-img{opacity:1 !important;animation:none !important}");
     expect(read("src/components/site/pages/ServicesPage.tsx")).not.toContain("rx-clip");
+  });
+});
+// Scroll-hang guard: no sync decode, services exempt from content-visibility.
+import { readFileSync as _r } from "node:fs";
+describe("scroll hang guard", () => {
+  it("async decode + predecode + cv exempt", () => {
+    expect(_r("src/components/site/Sections.tsx", "utf8")).not.toContain('decoding="sync"');
+    expect(_r("src/lib/preload-images.ts", "utf8")).toContain("predecodeImages");
+    expect(_r("src/styles.css", "utf8")).toContain("section.svc3");
   });
 });

@@ -6330,3 +6330,40 @@ section.svc3, .svc3 img, .svd-media img { content-visibility: visible !important
   .svc3-item { filter: none !important; }
   .svc3-card { box-shadow: 0 18px 28px rgba(7,26,56,.16); }
 }
+
+/* ===== Phone scroll paint fix (Shahin recording 2026-12-24) =====
+   Recording showed fast-scroll jumps, blank pale sections for seconds and a
+   blank-white hero trust card. Causes: content-visibility:auto on every
+   section/img (unpainted tiles on fast scroll), reveal initial opacity:0
+   waiting on IntersectionObserver + stagger, and backdrop-filter re-enabled
+   by a later revert rule. Same look at rest; cheaper paint while scrolling. */
+@media (max-width: 991.98px) {
+  section, img, .band, footer { content-visibility: visible !important; contain-intrinsic-size: none !important; }
+  * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  /* Reveal content is simply there on phones — no blank waiting state */
+  .rx :is(.rx-up,.rx-left,.rx-right,.rx-zoom,.rx-pop,.rx-clip,.rx-clip-r,.rx-rise),
+  .rx .svx-word > span, .rx .ft-in, .svx-item, .svx-kicker, .svx-lead, .svx-help,
+  .wcx-rv, .wcx-check, .mx-rv, .abm-title-split .abm-w > span, .hx-in {
+    opacity: 1 !important; transform: none !important; animation: none !important;
+    transition: none !important; filter: none !important; clip-path: none !important;
+  }
+  .rx .ind-kicker::before, .rx .ft-h::after { transform: none !important; transition: none !important; }
+  /* Hero trust: solid card, text always visible, no float/blank frame */
+  /* Rotating trust card had a ~0.8s blank-white gap each cycle (visible
+     6-30% of 9s, next item delayed 3s). Continuous crossfade, never blank. */
+  .hx-trust { opacity: 1 !important; animation: none !important; transform: none !important; background: #fff !important; }
+  .hx-trust-item { background: transparent !important; animation: hxTrustRotateFix 9s ease-in-out infinite !important; animation-play-state: running !important; }
+  .hx-trust-item:nth-child(2) { animation-delay: 3s !important; }
+  .hx-trust-item:nth-child(3) { animation-delay: 6s !important; }
+  .hx-trust-txt strong { color: #071a38 !important; opacity: 1 !important; }
+  .hx .hx-trust-txt small { color: #42526b !important; opacity: 1 !important; }
+  .hx-trust-ico, .hx-trust-ico i { color: #071a38 !important; }
+  @keyframes hxTrustRotateFix { 0%,33% { opacity: 1; transform: translateY(0); } 38%,100% { opacity: 0; transform: translateY(-10px); } }
+  /* Decorative infinite paint: keep the glow shapes, stop repainting them */
+  [class*="-orb"], [class*="-gridbg"], .qn-glow::before, .qn-cta::before,
+  .svx-scan, .wcx-ghost, .abx-ghost, .prx-ghostword { animation: none !important; will-change: auto !important; }
+  img, video { transform: none; }
+  .svc3-card { box-shadow: 8px 8px 0 rgba(232,169,28,.8), 0 14px 28px rgba(7,26,56,.14) !important; transition: none !important; }
+  .m-wa::before { animation: none !important; }
+  .qn, .m-wa { transform: translateZ(0); }
+}

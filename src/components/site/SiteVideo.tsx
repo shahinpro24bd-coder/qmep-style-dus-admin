@@ -108,8 +108,8 @@ export function SiteVideo({ mp4, av1, mobile, poster, className, priority = fals
       // clip decodes at a time (the old 20% rootMargin kept the hero
       // playing alongside the About clip). It resumes in the hero.
       const heroIo = typeof IntersectionObserver === "undefined" ? undefined : new IntersectionObserver(([e]) => {
-        if (e && e.intersectionRatio >= 0.2) tryPlay(); else v.pause();
-      }, { rootMargin: "0px", threshold: [0, 0.2, 0.5] });
+        if (e && e.intersectionRatio >= 0.35) tryPlay(); else v.pause();
+      }, { rootMargin: "0px", threshold: [0, 0.35, 0.5] });
       heroIo?.observe(v);
       return () => {
         heroIo?.disconnect();

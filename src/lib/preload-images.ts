@@ -26,12 +26,12 @@ export function preloadSiteImages(extra: string[] = []) {
   else window.addEventListener("load", () => window.setTimeout(idle, 4000), { once: true });
 }
 
-// Service card pictures: already preloaded in <head>; decode them one by
+// Service + featured project pictures: preloaded in <head>; decode one by
 // one at idle (off the scroll path) so the bitmap is ready before the
 // visitor scrolls to Services — no sync-decode jank, no flash.
 export function predecodeImages(urls: string[]) {
   if (typeof window === "undefined") return;
-  const list = Array.from(new Set(urls)).slice(0, 8);
+  const list = Array.from(new Set(urls)).slice(0, 12);
   let i = 0;
   const step = () => {
     if (i >= list.length) return;

@@ -305,7 +305,7 @@ export function HomeContent() {
               <div className="pjx-panel" role="tabpanel">
                 <div className="pjx-inner">
                   <div className="pjx-media" key={`m${tab}`}>
-                    <Img k={`home.proj.${tab}.image`} d={cur.image} alt={cur.title} />
+                    <Img k={`home.proj.${tab}.image`} d={cur.image} alt={cur.title} loading="eager" fetchPriority="auto" decoding="async" width={1000} height={625} />
                     <span className="pjx-chip"><span className="pjx-chip-dot" />{cur.location}</span>
                   </div>
                   <div className="pjx-body" key={`b${tab}`}>

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProjectsPage } from "@/components/site/pages/ProjectsPage";
+import { projectImageUrls } from "@/lib/projects";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -11,6 +12,8 @@ export const Route = createFileRoute("/projects")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    // Project cards already loaded before scrolling (same rule as services).
+    links: projectImageUrls.map((href) => ({ rel: "preload", as: "image", href })),
   }),
   component: Projects,
 });

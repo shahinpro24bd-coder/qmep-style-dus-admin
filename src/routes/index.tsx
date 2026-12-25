@@ -3,6 +3,7 @@ import { HomeContent } from "@/components/site/HomeContent";
 // Poster of Shahin's locked hero worker video (see HomeContent lock note).
 import heroPosterAsset from "@/assets/hero-qmep-worker-poster.webp.asset.json";
 import { serviceImageUrls } from "@/lib/site";
+import { featuredProjectImageUrls } from "@/lib/projects";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,6 +21,8 @@ export const Route = createFileRoute("/")({
       // Service cards: fetch early at low priority (hero/CSS/JS first) so
       // the pictures are already loaded before scrolling to Services.
       ...serviceImageUrls.map((href) => ({ rel: "preload", as: "image", href })),
+      // Featured project tabs: same already-loaded rule as services.
+      ...featuredProjectImageUrls.map((href) => ({ rel: "preload", as: "image", href })),
     ],
   }),
   component: HomeContent,

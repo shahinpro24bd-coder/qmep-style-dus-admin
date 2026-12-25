@@ -6416,3 +6416,8 @@ section, img, .band, footer { content-visibility: visible !important; contain-in
   opacity: 1 !important; transform: none !important; animation: none !important;
   transition: none !important; filter: none !important; clip-path: none !important;
 }
+
+/* Projects images already-loaded, no flash (2026-12-26): preloaded +
+   idle pre-decoded like services; no tab-switch zoom/fade blanking. */
+.pjx-media img, .pj-media img { opacity: 1 !important; animation: none !important; }
+.pjx-media, .pj-media { content-visibility: visible !important; contain-intrinsic-size: none !important; }

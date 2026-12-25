@@ -36,7 +36,7 @@ export function ProjectsPage() {
             {shown.map((p, i) => (
               <article key={p.id} className="pj-card rx-up" style={dl(base + i * 110)}>
                 <div className="pj-media">
-                  <Img k={`projects.${p.id}.img`} d={p.image} alt={p.title} />
+                  <Img k={`projects.${p.id}.img`} d={p.image} alt={p.title} loading="eager" fetchPriority="auto" decoding="async" width={1000} height={625} />
                   <span className="pj-shade" aria-hidden="true" />
                   <span className="pj-chip rx-left" style={dl(base + 300 + i * 110)}><i className={`fa ${p.icon}`}></i>{p.sector}</span>
                   <span className="pj-num">{p.code}</span>
@@ -75,7 +75,7 @@ export function ProjectsPage() {
               <i className="fa fa-times"></i>
             </button>
             <div className="pj-modal-media">
-              <img src={active.image} alt={active.title} loading="lazy" decoding="async" />
+              <img src={active.image} alt={active.title} loading="eager" decoding="async" width={1000} height={625} />
               {active.galleryImage && <img src={active.galleryImage} alt={`${active.title} — site execution`} loading="lazy" decoding="async" />}
             </div>
             <div className="pj-modal-body">

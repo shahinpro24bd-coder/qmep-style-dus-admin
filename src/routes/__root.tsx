@@ -20,6 +20,7 @@ import { getSiteContent } from "@/lib/cms.functions";
 import type { SiteContent } from "@/lib/cms";
 import { preloadSiteImages, predecodeImages } from "@/lib/preload-images";
 import { serviceImageUrls } from "@/lib/site";
+import { featuredProjectImageUrls } from "@/lib/projects";
 
 function NotFoundComponent() {
   return (
@@ -145,7 +146,7 @@ function RootComponent() {
   useEffect(() => {
     const extra = JSON.stringify(content ?? {}).match(/\/api\/public\/img\/[\w.-]+/g) ?? [];
     preloadSiteImages(Array.from(new Set(extra)));
-    predecodeImages(serviceImageUrls);
+    predecodeImages([...serviceImageUrls, ...featuredProjectImageUrls]);
   }, [content]);
   const router = useRouter();
   useEffect(() => {

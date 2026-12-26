@@ -96,6 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "geo.region", content: "AE-DU" },
       { name: "geo.placename", content: "Dubai" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#0a1f44" },
     ],
     links: [
 
@@ -111,8 +112,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: "/vendor/bootstrap.min.css?v=2" },
       { rel: "stylesheet", href: "/vendor/template.css?v=2" },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "icon", href: "/favicon-v2.ico", sizes: "16x16 32x32 48x48" },
+      { rel: "icon", href: "/favicon-v2.png", type: "image/png", sizes: "512x512" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon-v2.png", sizes: "180x180" },
     ],
   }),
   // A dropped connection (e.g. while the preview reloads) must not blank the site: fall back to built-in content.

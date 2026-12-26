@@ -9,8 +9,10 @@ export const Route = createFileRoute("/industries")({
       { property: "og:title", content: "Industries We Serve | QMEP" },
       { property: "og:description", content: "Multidisciplinary MEP and fit-out expertise tailored to every UAE sector." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.qmep.ae/industries" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://www.qmep.ae/industries" }],
   }),
   component: Industries,
 });

@@ -10,10 +10,11 @@ export const Route = createFileRoute("/services")({
       { property: "og:title", content: "MEP, Fire Safety, ELV & Interior Fit-Out Services | QMEP" },
       { property: "og:description", content: "Turnkey MEP and interior fit-out from concept design and BIM to testing, commissioning, handover and maintenance." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.qmep.ae/services" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     // Service pictures already loaded before the visitor scrolls to them.
-    links: serviceImageUrls.map((href) => ({ rel: "preload", as: "image", href })),
+    links: [{ rel: "canonical", href: "https://www.qmep.ae/services" }, ...serviceImageUrls.map((href) => ({ rel: "preload", as: "image", href }))],
   }),
   component: Services,
 });

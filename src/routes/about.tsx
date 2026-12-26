@@ -9,8 +9,10 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "About QMEP Electromechanical and Interior Works LLC" },
       { property: "og:description", content: "Speed and Quality are our core strengths. Read our Vision, Mission and our Quality, HSE and Sustainability Policies." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.qmep.ae/about" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://www.qmep.ae/about" }],
   }),
   component: About,
 });

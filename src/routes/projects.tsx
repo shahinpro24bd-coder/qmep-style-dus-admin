@@ -10,10 +10,11 @@ export const Route = createFileRoute("/projects")({
       { property: "og:title", content: "Selected Project Portfolio | QMEP" },
       { property: "og:description", content: "Delivering quality across healthcare, cultural heritage, residential and hospitality fit-out projects in the UAE." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.qmep.ae/projects" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     // Project cards already loaded before scrolling (same rule as services).
-    links: projectImageUrls.map((href) => ({ rel: "preload", as: "image", href })),
+    links: [{ rel: "canonical", href: "https://www.qmep.ae/projects" }, ...projectImageUrls.map((href) => ({ rel: "preload", as: "image", href }))],
   }),
   component: Projects,
 });

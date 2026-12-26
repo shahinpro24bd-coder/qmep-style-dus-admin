@@ -19,8 +19,10 @@ export const Route = createFileRoute("/services_/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:type", content: "website" },
+        { property: "og:url", content: `https://www.qmep.ae/services/${loaderData?.slug ?? ""}` },
         { name: "twitter:card", content: "summary_large_image" },
       ],
+      links: [{ rel: "canonical", href: `https://www.qmep.ae/services/${loaderData?.slug ?? ""}` }],
     };
   },
   notFoundComponent: () => (

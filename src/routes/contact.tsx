@@ -9,8 +9,10 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Contact QMEP — Dubai, UAE" },
       { property: "og:description", content: "Office 101-519, Hor Al Anz, Deira, P.O. Box 66916, Dubai, UAE. Request a quotation today." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.qmep.ae/contact" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://www.qmep.ae/contact" }],
   }),
   component: Contact,
 });

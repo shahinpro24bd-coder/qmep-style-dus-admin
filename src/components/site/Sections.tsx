@@ -47,7 +47,7 @@ export function ServicesGrid() {
           <span className="svc3-kicker"><span className="svc3-kicker-dot" /><T k="svcgrid.kicker" d="Our Services" line /></span>
           <h2 className="svc3-title">
             {edit ? <T k="svcgrid.title" d="Comprehensive Engineering Solutions" /> : words.map((w, n) => (
-              <span key={n} className={`svc3-word${n === words.length - 1 ? " svc3-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
+              <span key={n}><span className={`svc3-word${n === words.length - 1 ? " svc3-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>{n < words.length - 1 ? " " : ""}</span>
             ))}
           </h2>
           <p className="svc3-lead"><T k="svcgrid.lead" d="QMEP Electromechanical and Interior Works LLC provides integrated engineering, MEP and interior fit-out solutions — from concept design and BIM coordination to procurement, installation, testing, commissioning and maintenance." /></p>
@@ -194,7 +194,7 @@ export function WhyUs() {
             <span className="svx-kicker wcx-rv" style={{ ["--d" as string]: "0ms" }}><span className="svx-kicker-dot" /><T k="why.kicker" d="Why Choose QMEP?" line /></span>
             <h2 className="display-5 wcx-title">
               {edit ? <T k="why.title" d={titleD} /> : words.map((w, n) => (
-                <span key={n} className={`svx-word ${n >= words.length - 2 ? "wcx-hl" : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
+                <span key={n}><span className={`svx-word ${n >= words.length - 2 ? "wcx-hl" : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>{n < words.length - 1 ? " " : ""}</span>
               ))}
             </h2>
             <p className="wcx-lead wcx-rv" style={{ ["--d" as string]: "450ms" }}><T k="why.lead" d="From healthcare and hospitality to residential and commercial projects, QMEP delivers turnkey MEP and interior fit-out across Dubai and the wider UAE — design and BIM through TAB, handover and AMC." /></p>
@@ -540,7 +540,7 @@ export function Process() {
           <span className="prx-kicker"><span className="prx-kicker-dot" /><T k="prc.kicker" d="Our Work Process" line /></span>
           <h2 className="prx-title">
             {edit ? <T k="prc.title" d="Full Project Lifecycle Delivery" /> : words.map((w, n) => (
-              <span key={n} className={`prx-word${n >= words.length - 2 ? " prx-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
+              <span key={n}><span className={`prx-word${n >= words.length - 2 ? " prx-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>{n < words.length - 1 ? " " : ""}</span>
             ))}
           </h2>
           <p className="prx-lead"><T k="prc.lead" d="From concept design, 3D/BIM coordination and authority approvals through procurement, installation, testing, commissioning, handover and ongoing maintenance." /></p>
@@ -635,7 +635,7 @@ export function Faq() {
           <span className="fqc-kicker"><span className="fqc-kicker-dot" /><T k="faq.kicker" d="FAQ" line /></span>
           <h2 className="fqc-title">
             {edit ? <T k="faq.title" d="Frequently Asked Questions" /> : words.map((w, n) => (
-              <span key={n} className={`fqc-word${n >= words.length - 1 ? " fqc-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
+              <span key={n}><span className={`fqc-word${n >= words.length - 1 ? " fqc-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>{n < words.length - 1 ? " " : ""}</span>
             ))}
           </h2>
           <p className="fqc-lead"><T k="faq.lead" d="Quick answers about our services, experience and how to request a quotation." /></p>
@@ -696,7 +696,8 @@ export function Faq() {
   );
 }
 
-export function QuoteForm() {
+export function QuoteForm({ variant = "quote" }: { variant?: "quote" | "amc" }) {
+  const isAmc = variant === "amc";
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -705,7 +706,7 @@ export function QuoteForm() {
     const f = new FormData(e.currentTarget);
     const v = (k: string) => String(f.get(k) ?? "").trim();
     setBusy(true); setErr("");
-    let details = v("details");
+    let details = `${isAmc ? "[AMC Inquiry]" : "[Quote Request]"} ${v("details")}`;
     const attachment = f.get("attachment");
     if (attachment instanceof File && attachment.size > 0) {
       try {
@@ -722,7 +723,7 @@ export function QuoteForm() {
     const { supabase } = await import("@/integrations/supabase/client");
     const { error } = await supabase.from("quote_requests").insert({
       name: v("name"), company: v("company") || null, phone: v("phone"), email: v("email") || null,
-      location: v("location"), service: v("service"), property_type: v("property_type") || null, details,
+      location: v("location"), service: isAmc ? `AMC Inquiry — ${v("service")}` : v("service"), property_type: v("property_type") || (isAmc ? "AMC / Maintenance" : null), details,
     });
     setBusy(false);
     if (error) setErr("Sorry, we couldn't send your request. Please try again or call us.");
@@ -739,7 +740,7 @@ export function QuoteForm() {
   const h = { height: 55 };
   return (
     <form onSubmit={submit} className="qt-form row g-3 mx-0">
-      <div className="col-12 qt-form-head"><span className="qt-form-tag"><T k="form.tag" d="Request a Quotation" line /></span><h3 className="mb-1"><T k="form.title" d="Tell Us About Your Project" /></h3><p className="mb-0"><T k="form.note" d="Share your project requirements and our team will get back to you." /></p></div>
+      <div className="col-12 qt-form-head"><span className="qt-form-tag">{isAmc ? "AMC Inquiry" : <T k="form.tag" d="Request a Quotation" line />}</span><h3 className="mb-1">{isAmc ? "Tell Us About Your Building" : <T k="form.title" d="Tell Us About Your Project" />}</h3><p className="mb-0">{isAmc ? "Share your maintenance requirements and our team will get back to you with a tailored AMC proposal." : <T k="form.note" d="Share your project requirements and our team will get back to you." />}</p></div>
       <div className="col-12 col-sm-6"><input name="name" required maxLength={120} className="form-control" placeholder="Full Name" style={h} /></div>
       <div className="col-12 col-sm-6"><input name="company" maxLength={120} className="form-control" placeholder="Company Name (Optional)" style={h} /></div>
       <div className="col-12 col-sm-6"><input name="phone" required maxLength={40} type="tel" className="form-control" placeholder="Phone Number" style={h} /></div>
@@ -747,9 +748,8 @@ export function QuoteForm() {
       <div className="col-12 col-sm-6"><input name="location" required maxLength={200} className="form-control" placeholder="Project Location" style={h} /></div>
       <div className="col-12 col-sm-6">
         <select name="service" required className="form-select" style={h} defaultValue="">
-          <option value="" disabled>Service Required</option>
-          {services.map((s) => <option key={s.slug}>{s.title}</option>)}
-          <option>Other</option>
+          <option value="" disabled>{isAmc ? "Maintenance Plan Required" : "Service Required"}</option>
+          {isAmc ? (<><option>Annual Maintenance Contract (AMC)</option><option>Operation &amp; Maintenance (O&amp;M)</option><option>Defects Liability Period (DLP)</option><option>Other Maintenance</option></>) : (<>{services.map((s) => <option key={s.slug}>{s.title}</option>)}<option>Other</option></>)}
         </select>
       </div>
       <div className="col-12">
@@ -759,14 +759,14 @@ export function QuoteForm() {
           <option>Hospitality &amp; Restaurant Fit-Out</option><option>Cultural Heritage &amp; Renovation</option><option>Industrial &amp; Infrastructure</option><option>Other</option>
         </select>
       </div>
-      <div className="col-12"><textarea name="details" required maxLength={3000} className="form-control" rows={5} placeholder="Project Details"></textarea></div>
+      <div className="col-12"><textarea name="details" required maxLength={3000} className="form-control" rows={5} placeholder={isAmc ? "Building type, systems to maintain, current issues" : "Project Details"}></textarea></div>
       <div className="col-12">
         <label className="form-label small mb-1" htmlFor="quote-attachment">Drawings / BOQ (optional, PDF, Excel, CSV or DWG, max 10MB)</label>
         <input id="quote-attachment" name="attachment" type="file" className="form-control" accept=".pdf,.xls,.xlsx,.csv,.dwg" aria-describedby="quote-privacy" />
       </div>
       <div className="col-12"><p id="quote-privacy" className="qt-privacy mb-0"><i className="fa fa-lock" aria-hidden="true"></i> <T k="form.privacy" d="Your details and any drawings or BOQ you attach are used only to prepare your quotation. Files are stored privately and are never shared publicly." /></p></div>
       {err && <div className="col-12 text-danger" role="alert">{err}</div>}
-      <div className="col-12"><button className="btn btn-primary w-100 py-3" type="submit" disabled={busy}>{busy ? "Sending…" : <T k="form.button" d="Request a Quotation" line />}</button></div>
+      <div className="col-12"><button className="btn btn-primary w-100 py-3" type="submit" disabled={busy}>{busy ? "Sending…" : isAmc ? "Request AMC Proposal" : <T k="form.button" d="Request a Quotation" line />}</button></div>
     </form>
   );
 }

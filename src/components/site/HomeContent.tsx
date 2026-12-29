@@ -128,8 +128,11 @@ export function HomeContent() {
   // "Since 2007 / nearly 20 years" until the 20th anniversary.)
   // Stale CMS guard: an old saved "20" / "Years of Excellence" badge must
   // never resurface — established 2007 is "nearly 20 years", not 20+.
-  const badgeSaved = get("home.about.badgeNum", "6");
-  const badgeRaw = /^20\+?$/.test(badgeSaved.trim()) ? "6" : badgeSaved;
+  const badgeSaved = get("home.about.badgeNum", "6").trim();
+  // Hard clamp: a stale/corrupt CMS value (negative, huge, "20+") must never
+  // render as an odd counter such as "-1051+" — fall back to the real count.
+  const badgeParsed = /^\d+$/.test(badgeSaved) ? parseInt(badgeSaved, 10) : NaN;
+  const badgeRaw = Number.isFinite(badgeParsed) && badgeParsed >= 1 && badgeParsed <= 99 && badgeParsed !== 20 ? String(badgeParsed) : "6";
   const badgeLbl1Saved = get("home.about.badge1", "Core MEP");
   const badgeLbl2Saved = get("home.about.badge2", "Services");
   const badgeStaleYears = /year|excellence/i.test(`${badgeLbl1Saved} ${badgeLbl2Saved}`);
@@ -150,8 +153,8 @@ export function HomeContent() {
       io.disconnect();
       const t0 = performance.now();
       const tick = (t: number) => {
-        const k = Math.min(1, (t - t0) / 1600);
-        setBadgeCount(Math.round(badgeTarget * (1 - Math.pow(1 - k, 3))));
+        const k = Math.min(1, Math.max(0, (t - t0) / 1600));
+        setBadgeCount(Math.min(badgeTarget, Math.max(0, Math.round(badgeTarget * (1 - Math.pow(1 - k, 3))))));
         if (k < 1) raf = requestAnimationFrame(tick); else setBadgeCount(null);
       };
       raf = requestAnimationFrame(tick);

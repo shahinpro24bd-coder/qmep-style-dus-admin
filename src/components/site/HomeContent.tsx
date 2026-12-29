@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as RKeyboardEvent } from "react";
 import buildingsAsset from "@/assets/buildings.webp.asset.json";
 import heritageVillageAsset from "@/assets/project-heritage-village.webp.asset.json";
 import alWarqaAsset from "@/assets/project-al-warqa-g9.webp.asset.json";
@@ -154,6 +154,17 @@ export function HomeContent() {
   }, [edit, badgeTarget]);
   const [pjRef, pjIn] = useInView<HTMLElement>(0.1);
   const cur = featuredProjects[tab]!;
+  // WAI-ARIA tab pattern: arrows/Home/End move between project tabs.
+  const onTabKey = (e: RKeyboardEvent<HTMLButtonElement>, n: number) => {
+    const last = featuredProjects.length - 1;
+    const next = e.key === "ArrowDown" || e.key === "ArrowRight" ? (n + 1) % featuredProjects.length
+      : e.key === "ArrowUp" || e.key === "ArrowLeft" ? (n - 1 + featuredProjects.length) % featuredProjects.length
+      : e.key === "Home" ? 0 : e.key === "End" ? last : null;
+    if (next === null) return;
+    e.preventDefault();
+    setTab(next);
+    document.getElementById(`pjx-tab-${next}`)?.focus();
+  };
   return (
     <>
       {/* Hero — corporate MEP hero: dark navy overlay on the services video, centred-left copy, two CTAs, trust bar */}
@@ -290,7 +301,7 @@ export function HomeContent() {
               <div className="pjx-tabs" role="tablist" aria-label="Featured projects">
                 {featuredProjects.map((p, n) => (
                   <div key={p.id} className="mx-rv" style={{ ["--d" as string]: `${250 + n * 110}ms` }}>
-                    <button type="button" role="tab" aria-selected={tab === n} onClick={() => setTab(n)} className={`pjx-tab ${tab === n ? "is-active" : ""}`}>
+                    <button type="button" role="tab" id={`pjx-tab-${n}`} aria-selected={tab === n} aria-controls="pjx-panel" tabIndex={tab === n ? 0 : -1} onClick={() => setTab(n)} onKeyDown={(e) => onTabKey(e, n)} className={`pjx-tab ${tab === n ? "is-active" : ""}`}>
                       <span className="pjx-tab-icon" aria-hidden="true"><i className={`fa ${p.icon}`}></i></span>
                       <span className="pjx-tab-text"><small>{p.code} · {p.sector}</small><strong><T k={`home.proj.tab${n}`} d={p.shortTitle} line /></strong></span>
                       <span className="pjx-tab-arrow" aria-hidden="true"><i className="fa fa-arrow-right"></i></span>
@@ -300,7 +311,7 @@ export function HomeContent() {
               </div>
             </div>
             <div className="col-lg-8 mx-rv" style={{ ["--d" as string]: "350ms" }}>
-              <div className="pjx-panel" role="tabpanel">
+              <div className="pjx-panel" role="tabpanel" id="pjx-panel" aria-labelledby={`pjx-tab-${tab}`} tabIndex={0}>
                 <div className="pjx-inner">
                   <div className="pjx-media" key={`m${tab}`}>
                     <Img k={`home.proj.${tab}.image`} d={cur.image} alt={cur.title} loading="eager" fetchPriority="auto" decoding="async" width={1000} height={625} />
@@ -308,6 +319,11 @@ export function HomeContent() {
                   </div>
                   <div className="pjx-body" key={`b${tab}`}>
                     <h3 className="pjx-title" style={{ ["--d" as string]: "150ms" }}><T k={`home.proj.${tab}.title`} d={cur.title} /></h3>
+                    <p className="pjx-meta" style={{ ["--d" as string]: "200ms" }}>
+                      <span>{cur.sector}</span><span aria-hidden="true">·</span><span>{cur.location}</span><span aria-hidden="true">·</span>
+                      <span>{cur.scope.length} <T k="home.proj.scopeItems" d="scope items delivered" line /></span>
+                      {cur.projectType && <><span aria-hidden="true">·</span><span>{cur.projectType}</span></>}
+                    </p>
                     <p className="pjx-text" style={{ ["--d" as string]: "250ms" }}><T k={`home.proj.${tab}.overview`} d={cur.overview} /></p>
                     <ul className="pjx-list" style={{ ["--d" as string]: "300ms" }}>
                       {cur.scope.slice(0, 3).map((it, j) => (
@@ -328,6 +344,7 @@ export function HomeContent() {
             {["Technical submissions & BIM coordination", "Authority inspections & clearances", "TAB, testing & commissioning", "Handover documentation"].map((x, j) => (
               <span key={x}><i className="fa fa-check" aria-hidden="true"></i><T k={`home.proj.proof${j}`} d={x} line /></span>
             ))}
+            <p className="pjx-proof-note"><T k="home.proj.proofNote" d="Selected scope across healthcare, heritage, residential and hospitality projects in Dubai and Abu Dhabi — full scope on each project page." /></p>
           </div>
         </div>
       </section>

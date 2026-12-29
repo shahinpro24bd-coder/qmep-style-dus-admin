@@ -90,3 +90,35 @@ describe("qmep.ae review fixes round 3 (Gemini 7.9)", () => {
     expect(read("src/routes/index.tsx")).not.toContain("noindex");
   });
 });
+
+describe("qmep.ae review fixes round 4 (Gemini 8.2)", () => {
+  it("mobile header has one primary Get a Quote; secondary actions in drawer", () => {
+    const css = read("src/styles.css");
+    expect(css).toContain(".qn-actions .qn-cta { display: inline-flex;");
+    const layout = read("src/components/site/Layout.tsx");
+    expect(layout).toContain("qn-drawer-quote");
+    expect(layout.indexOf("qn-drawer-quote")).toBeLessThan(layout.indexOf("qn-drawer-profile"));
+  });
+  it("proof sits next to Why claims and project scope, no invented badges", () => {
+    const sections = read("src/components/site/Sections.tsx");
+    expect(sections).toContain("QA/QC engineers and HSE officers on site");
+    expect(sections).not.toMatch(/ISO certified|DEWA approved|Civil Defence approved/i);
+    const home = read("src/components/site/HomeContent.tsx");
+    expect(home).toContain("scope items delivered");
+    expect(home).toContain("pjx-proof-note");
+  });
+  it("project/process tabs and FAQ expose keyboard and aria state", () => {
+    const home = read("src/components/site/HomeContent.tsx");
+    expect(home).toContain('aria-controls="pjx-panel"');
+    expect(home).toContain("onTabKey");
+    const sections = read("src/components/site/Sections.tsx");
+    expect(sections).toContain('aria-controls="prx-panel"');
+    expect(sections).toContain("aria-expanded={history[history.length - 1] === i}");
+    expect(read("src/styles.css")).toContain(".pjx-media { aspect-ratio: 16 / 10; }");
+  });
+  it("quote form explains private file use beside the upload", () => {
+    const sections = read("src/components/site/Sections.tsx");
+    expect(sections).toContain('aria-describedby="quote-privacy"');
+    expect(sections).toContain("stored privately");
+  });
+});

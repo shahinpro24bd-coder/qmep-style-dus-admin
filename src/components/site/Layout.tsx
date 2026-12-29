@@ -147,7 +147,7 @@ export function Navbar() {
               </Link>
             ))}
             <div className="qn-more" style={{ "--i": navLinks.length } as CSSProperties}>
-              <button type="button" className={`qn-link qn-more-btn ${moreActive ? "is-active" : ""}`} aria-haspopup="true"
+              <button type="button" className={`qn-link qn-more-btn ${moreActive ? "is-active" : ""}`} aria-haspopup="true" aria-label="More pages: AMC Packages and Industries We Serve"
                 onMouseEnter={(e) => moveTo(e.currentTarget)} onFocus={(e) => moveTo(e.currentTarget)}>
                 More<i className="fa fa-chevron-down"></i>
               </button>
@@ -193,9 +193,10 @@ export function Navbar() {
               </Link>
             ))}
             <div className="qn-drawer-foot">
-              <a href={company.phoneHref} className="qn-cta" tabIndex={open ? 0 : -1}><i className="fa fa-phone-alt"></i><span>{company.phone}</span></a>
-              <a href={company.whatsappHref} target="_blank" rel="noreferrer" className="qn-drawer-wa" tabIndex={open ? 0 : -1}><i className="fab fa-whatsapp"></i> WhatsApp</a>
-              <a href="/api/public/company-profile" className="qn-drawer-wa" download tabIndex={open ? 0 : -1}><i className="fa fa-file-download"></i> Company Profile PDF</a>
+              <Link to="/contact" className="qn-cta qn-drawer-quote" onClick={close} tabIndex={open ? 0 : -1}><span>Get a Quote</span><i className="fa fa-arrow-right" aria-hidden="true"></i></Link>
+              <a href={company.phoneHref} className="qn-drawer-wa" tabIndex={open ? 0 : -1}><i className="fa fa-phone-alt" aria-hidden="true"></i> Call</a>
+              <a href={company.whatsappHref} target="_blank" rel="noreferrer" className="qn-drawer-wa" tabIndex={open ? 0 : -1}><i className="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+              <a href="/api/public/company-profile" className="qn-drawer-wa qn-drawer-profile" download tabIndex={open ? 0 : -1}><i className="fa fa-file-download" aria-hidden="true"></i> Company Profile PDF</a>
             </div>
           </div>
         </div>

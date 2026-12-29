@@ -173,3 +173,12 @@ describe("qmep.ae review fixes round 5", () => {
     expect(layout.match(/\/api\/public\/company-profile/g)?.length).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe("qmep.ae A-Z recheck", () => {
+  it("journey page is QMEP content, not leftover DUS content", () => {
+    expect(read("src/routes/journey.tsx")).toContain("QMEP");
+    expect(read("src/routes/journey.tsx")).not.toContain("Dristy");
+    expect(read("src/components/site/pages/JourneyPage.tsx")).not.toContain("DUS");
+    expect(read("src/components/site/pages/JourneyPage.tsx")).toContain("Established in Dubai");
+  });
+});

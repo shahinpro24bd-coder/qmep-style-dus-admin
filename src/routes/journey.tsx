@@ -4,10 +4,10 @@ import { JourneyPage } from "@/components/site/pages/JourneyPage";
 export const Route = createFileRoute("/journey")({
   head: () => ({
     meta: [
-      { title: "Our Journey | Dristy Unnayan Sangstha (DUS) Dhaka" },
-      { name: "description", content: "Free Friday OPD records 2014–2018, our hospital partnership timeline and photos from AGM 2020." },
-      { property: "og:title", content: "Our Journey | DUS Dhaka" },
-      { property: "og:description", content: "OPD records, hospital partners and AGM 2020." },
+      { title: "Our Journey Since 2007 | QMEP Dubai" },
+      { name: "description", content: "QMEP journey since 2007 in Dubai: turnkey MEP and interior fit-out, six integrated services, selected sectors and DLP, O&M & AMC aftercare across the UAE." },
+      { property: "og:title", content: "Our Journey Since 2007 | QMEP" },
+      { property: "og:description", content: "Established in Dubai in 2007. Nearly 20 years of turnkey MEP delivery across the UAE." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

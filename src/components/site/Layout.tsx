@@ -37,9 +37,8 @@ export function Topbar() {
             <a className="btn btn-sm-square btn-outline-body me-1" href={company.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp">
               <i className="fab fa-whatsapp"></i>
             </a>
-            <a className="btn btn-sm-square btn-outline-body me-1" href="#" aria-label="Facebook"><i className="fab fa-facebook-f"></i></a>
-            <a className="btn btn-sm-square btn-outline-body me-1" href="#" aria-label="LinkedIn"><i className="fab fa-linkedin-in"></i></a>
-            <a className="btn btn-sm-square btn-outline-body me-0" href="#" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
+            <a className="btn btn-sm-square btn-outline-body me-1" href={company.facebookHref} target="_blank" rel="noreferrer" aria-label="Facebook"><i className="fab fa-facebook-f"></i></a>
+            <a className="btn btn-sm-square btn-outline-body me-0" href={company.youtubeHref} target="_blank" rel="noreferrer" aria-label="YouTube"><i className="fab fa-youtube"></i></a>
           </div>
         </div>
       </div>
@@ -148,7 +147,7 @@ export function Navbar() {
               </Link>
             ))}
             <div className="qn-more" style={{ "--i": navLinks.length } as CSSProperties}>
-              <button type="button" className={`qn-link qn-more-btn ${moreActive ? "is-active" : ""}`} aria-haspopup="true"
+              <button type="button" className={`qn-link qn-more-btn ${moreActive ? "is-active" : ""}`} aria-haspopup="true" aria-label="More pages: AMC Packages and Industries We Serve"
                 onMouseEnter={(e) => moveTo(e.currentTarget)} onFocus={(e) => moveTo(e.currentTarget)}>
                 More<i className="fa fa-chevron-down"></i>
               </button>
@@ -169,6 +168,9 @@ export function Navbar() {
             <a href={company.phoneHref} className="qn-call" aria-label={`Call ${company.phone}`}>
               <span className="qn-call-icon"><i className="fa fa-phone-alt"></i></span>
               <span className="qn-call-text"><small>Call Us</small><strong>{company.phone}</strong></span>
+            </a>
+            <a href="/api/public/company-profile" className="qn-profile" download>
+              <i className="fa fa-file-download"></i><span>Company Profile</span>
             </a>
             <Link to="/contact" className="qn-cta">
               <span>Get a Quote</span><i className="fa fa-arrow-right"></i>
@@ -191,8 +193,10 @@ export function Navbar() {
               </Link>
             ))}
             <div className="qn-drawer-foot">
-              <a href={company.phoneHref} className="qn-cta" tabIndex={open ? 0 : -1}><i className="fa fa-phone-alt"></i><span>{company.phone}</span></a>
-              <a href={company.whatsappHref} target="_blank" rel="noreferrer" className="qn-drawer-wa" tabIndex={open ? 0 : -1}><i className="fab fa-whatsapp"></i> WhatsApp</a>
+              <Link to="/contact" className="qn-cta qn-drawer-quote" onClick={close} tabIndex={open ? 0 : -1}><span>Get a Quote</span><i className="fa fa-arrow-right" aria-hidden="true"></i></Link>
+              <a href={company.phoneHref} className="qn-drawer-wa" tabIndex={open ? 0 : -1}><i className="fa fa-phone-alt" aria-hidden="true"></i> Call</a>
+              <a href={company.whatsappHref} target="_blank" rel="noreferrer" className="qn-drawer-wa" tabIndex={open ? 0 : -1}><i className="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+              <a href="/api/public/company-profile" className="qn-drawer-wa qn-drawer-profile" download tabIndex={open ? 0 : -1}><i className="fa fa-file-download" aria-hidden="true"></i> Company Profile PDF</a>
             </div>
           </div>
         </div>
@@ -299,9 +303,8 @@ export function Footer() {
             <div className="d-flex pt-2">
               {[
                 { href: company.whatsappHref, icon: "fa-whatsapp", label: "WhatsApp", ext: true },
-                { href: "#", icon: "fa-facebook-f", label: "Facebook" },
-                { href: "#", icon: "fa-instagram", label: "Instagram" },
-                { href: "#", icon: "fa-linkedin-in", label: "LinkedIn" },
+                { href: company.facebookHref, icon: "fa-facebook-f", label: "Facebook", ext: true },
+                { href: company.youtubeHref, icon: "fa-youtube", label: "YouTube", ext: true },
               ].map((x) => (
                 <span key={x.label} className="me-1">
                   <a className="btn btn-square btn-outline-body" href={x.href} target={x.ext ? "_blank" : undefined} rel={x.ext ? "noreferrer" : undefined} aria-label={x.label}><i className={`fab ${x.icon}`}></i></a>

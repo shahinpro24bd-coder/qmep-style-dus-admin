@@ -263,6 +263,15 @@ function AdminPage() {
                   <select className="form-select form-select-sm" style={{ width: 160 }} value={q.status} onChange={(e) => setQuoteStatus(q.id, e.target.value)}>
                     <option value="new">New</option><option value="contacted">Contacted</option><option value="quoted">Quoted</option><option value="won">Won</option><option value="lost">Lost</option><option value="done">Done</option>
                   </select>
+                  {/quote-uploads\/[A-Za-z0-9._-]+/.test(q.details) && (
+                    <button className="btn btn-sm btn-outline-success" onClick={async () => {
+                      const path = q.details.match(/quote-uploads\/[A-Za-z0-9._-]+/)?.[0];
+                      if (!path) return;
+                      const { quoteAttachmentUrl } = await import("@/lib/admin.functions");
+                      const { url } = await quoteAttachmentUrl({ data: { path } });
+                      if (url) window.open(url, "_blank", "noreferrer");
+                    }}><i className="fa fa-file-download me-1"></i>Download attachment</button>
+                  )}
                   <button className="btn btn-sm btn-outline-primary" onClick={() => saveCustomer(q)}><i className="fa fa-user-plus me-1"></i>Save as customer</button>
                   <button className="btn btn-sm btn-outline-danger" onClick={() => deleteQuote(q.id)}>Delete</button>
                 </div>

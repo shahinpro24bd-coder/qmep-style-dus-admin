@@ -21,10 +21,11 @@ export const dl = (ms: number, extra?: CSSProperties) => ({ ["--d" as string]: `
 export function Words({ k, d }: { k?: string | undefined; d: string }) {
   const { edit, get } = useEditable();
   if (edit && k) return <T k={k} d={d} />;
+  const words = (k ? get(k, d) : d).split(/\s+/).filter(Boolean);
   return (
     <>
-      {(k ? get(k, d) : d).split(/\s+/).filter(Boolean).map((w, n) => (
-        <span key={n} className="svx-word"><span style={{ ["--w" as string]: n }}>{w}</span></span>
+      {words.map((w, n) => (
+        <span key={n}><span className="svx-word"><span style={{ ["--w" as string]: n }}>{w}</span></span>{n < words.length - 1 ? " " : ""}</span>
       ))}
     </>
   );

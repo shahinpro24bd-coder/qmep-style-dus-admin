@@ -22,6 +22,8 @@ export const company = {
   mobileHref: "tel:+971585933214",
   fax: "+971 4 229 7449",
   whatsappHref: "https://wa.me/971585933214",
+  facebookHref: "https://facebook.com/people/QMEP-Electromechanical-And-Interior-Works-LLC/61597506310391/",
+  youtubeHref: "https://youtube.com/@qmepuae",
   email: "info@qmep.ae",
   address: "Office 101-519, Hor Al Anz, Deira, P.O. Box 66916, Dubai, UAE",
   hours: "Mon – Sat, 8:00 AM – 6:00 PM",
@@ -44,7 +46,7 @@ export const services: Service[] = [
     title: "HVAC & Mechanical Systems",
     icon: "fa-snowflake",
     image: hvac,
-    summary: "Design, supply and installation of heating, ventilation and air conditioning systems, including chilled water systems, ventilation and air distribution networks.",
+    summary: "Chilled-water and air-side systems balanced for comfort and indoor air quality — HVAC, ventilation, smoke extraction, stairwell pressurisation and hot-water plant, verified by TAB.",
     items: [
       "MEP Design, 3D Modelling & BIM Coordination",
       "HVAC & Chilled Water Systems",
@@ -60,7 +62,7 @@ export const services: Service[] = [
     title: "Electrical Systems",
     icon: "fa-bolt",
     image: electrical,
-    summary: "Design, supply and installation of power distribution, lighting, emergency lighting, small power, earthing, lightning protection and associated electrical infrastructure.",
+    summary: "Safe, reliable power from distribution boards to final circuits — lighting and emergency lighting with central battery backup, small power, earthing and lightning protection.",
     items: [
       "Power Distribution Systems",
       "Lighting & Emergency Lighting Systems",
@@ -76,7 +78,7 @@ export const services: Service[] = [
     title: "Plumbing & Drainage Systems",
     icon: "fa-faucet",
     image: plumbing,
-    summary: "Installation of domestic water supply, sanitary plumbing, soil and waste drainage, stormwater drainage and associated pumping systems.",
+    summary: "Water in, waste out, no surprises — domestic supply and storage, sanitary plumbing, soil/waste and stormwater drainage with pumping systems sized for the building.",
     items: [
       "Domestic Water Supply Systems",
       "Sanitary Plumbing & Installations",
@@ -92,7 +94,7 @@ export const services: Service[] = [
     title: "Fire & Life Safety Systems",
     icon: "fa-fire-extinguisher",
     image: fire,
-    summary: "Design, supply, installation, testing and commissioning of integrated fire detection, alarm, emergency lighting and firefighting systems.",
+    summary: "Life-safety systems that detect early and fight fast — addressable fire alarm, emergency lighting and exit signage, fire pumps, sprinklers, hydrants and hose reels to UAE fire codes.",
     items: [
       "Addressable & Conventional Fire Alarm Systems",
       "Smoke & Heat Detectors, Call Points & Panels",
@@ -108,7 +110,7 @@ export const services: Service[] = [
     title: "ELV, Security & Smart Building",
     icon: "fa-network-wired",
     image: elv,
-    summary: "Design, supply, installation, integration, testing and commissioning of ELV, security, communication and smart building solutions.",
+    summary: "One connected building — IP CCTV, biometric access control, BMS monitoring, intercom, gate barriers and Wi-Fi infrastructure integrated with the MEP systems we deliver.",
     items: [
       "IP-Based CCTV Surveillance Systems",
       "Electronic & Biometric Access Control",
@@ -124,7 +126,7 @@ export const services: Service[] = [
     title: "Interior Design & Fit-Out",
     icon: "fa-paint-roller",
     image: interior,
-    summary: "End-to-end interior design and fit-out solutions, combining creative design, technical expertise and quality workmanship to create functional, contemporary and aesthetically refined spaces.",
+    summary: "Restaurant, retail and commercial fit-outs where finishes and MEP are one package — space planning, partitions and ceilings, flooring, wall finishes and bespoke joinery.",
     items: [
       "Concept, Space Planning, 3D & BIM Modelling",
       "Civil & Architectural Fit-Out Works",

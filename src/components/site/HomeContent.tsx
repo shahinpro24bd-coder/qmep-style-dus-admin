@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as RKeyboardEvent } from "react";
 import buildingsAsset from "@/assets/buildings.webp.asset.json";
 import heritageVillageAsset from "@/assets/project-heritage-village.webp.asset.json";
 import alWarqaAsset from "@/assets/project-al-warqa-g9.webp.asset.json";
 import sushiWamaAsset from "@/assets/project-sushiwama.webp.asset.json";
 import { selectedProjects } from "@/lib/projects";
-import { CtaBanner, Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle, WhoWeServe, WhyUs, useInView, REVEAL_MARGIN } from "@/components/site/Sections";
+import { Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle, WhoWeServe, WhyUs, useInView, REVEAL_MARGIN } from "@/components/site/Sections";
 // PERMANENT HERO VIDEO LOCK (Shahin, 2026-12-23): the made worker/gauge
 // background video below is the exact hero video Shahin confirmed
 // ("Hya eitai, background e always play koro" + "Make Sure next time
@@ -41,15 +41,11 @@ import { T, Img, useEditable } from "@/lib/editable";
 
 // About background circuit: grid rows/columns (64px cells) that carry travelling light pulses, and junction nodes that ping.
 
-const aboutTitle = "Speed and Quality Are Our Core Strengths.";
+const aboutTitle = "Turnkey MEP Delivery, From Design to AMC.";
 
 // Featured projects from QMEP Pre-Qualification Document (with real profile photography).
-const featuredProjects = [
-  selectedProjects[0]!,
-  selectedProjects[1]!,
-  selectedProjects[2]!,
-  selectedProjects[5]!,
-];
+// All six selected projects, in portfolio order (01-06) — no numbering gap.
+const featuredProjects = selectedProjects;
 
 const audiences = [
   {
@@ -128,8 +124,10 @@ export function HomeContent() {
     window.addEventListener("resize", onScroll);
     return () => { io?.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
   }, []);
-  // "20+ years" counts up once the video's info bar is actually on screen.
-  const badgeRaw = get("home.about.badgeNum", "20");
+  // Core-services count (6) counts up once the About stats are on screen.
+  // (Was a "20+ Years of Excellence" claim; established 2007 is shown as
+  // "Since 2007 / nearly 20 years" until the 20th anniversary.)
+  const badgeRaw = get("home.about.badgeNum", "6");
   const badgeTarget = /^\d+$/.test(badgeRaw.trim()) ? parseInt(badgeRaw, 10) : null;
   const hudRef = useRef<HTMLDivElement>(null);
   const [badgeCount, setBadgeCount] = useState<number | null>(null);
@@ -156,6 +154,17 @@ export function HomeContent() {
   }, [edit, badgeTarget]);
   const [pjRef, pjIn] = useInView<HTMLElement>(0.1);
   const cur = featuredProjects[tab]!;
+  // WAI-ARIA tab pattern: arrows/Home/End move between project tabs.
+  const onTabKey = (e: RKeyboardEvent<HTMLButtonElement>, n: number) => {
+    const last = featuredProjects.length - 1;
+    const next = e.key === "ArrowDown" || e.key === "ArrowRight" ? (n + 1) % featuredProjects.length
+      : e.key === "ArrowUp" || e.key === "ArrowLeft" ? (n - 1 + featuredProjects.length) % featuredProjects.length
+      : e.key === "Home" ? 0 : e.key === "End" ? last : null;
+    if (next === null) return;
+    e.preventDefault();
+    setTab(next);
+    document.getElementById(`pjx-tab-${next}`)?.focus();
+  };
   return (
     <>
       {/* Hero — corporate MEP hero: dark navy overlay on the services video, centred-left copy, two CTAs, trust bar */}
@@ -188,8 +197,8 @@ export function HomeContent() {
 
           <ul className="hx-trust hx-in" style={{ ["--d" as string]: "680ms" }}>
             {[
-              { icon: "fa-drafting-compass", t: "Established 2007", d: "Nearly 20 years of UAE MEP experience" },
-              { icon: "fa-award", t: "Speed & Quality", d: "Timely delivery without compromising workmanship" },
+              { icon: "fa-drafting-compass", t: "Established 2007", d: "Dubai-based MEP & interior contractor" },
+              { icon: "fa-award", t: "6 Core Services", d: "HVAC, electrical, plumbing, fire, ELV & interiors" },
               { icon: "fa-cogs", t: "Turnkey Lifecycle", d: "Design & BIM through handover & maintenance" },
             ].map((x, n) => (
               <li key={x.t} className="hx-trust-item">
@@ -221,10 +230,10 @@ export function HomeContent() {
                   ));
                 })()}
               </h2>
-              <p className="abx-lead rv" style={{ ["--d" as string]: "300ms" }}><T k="home.about.lead" d="QMEP Electromechanical Works LLC is a professional electromechanical contracting company in the United Arab Emirates, with nearly 20 years of industry experience in delivering comprehensive Mechanical, Electrical and Plumbing (MEP) solutions for construction and development projects." /></p>
+              <p className="abx-lead rv" style={{ ["--d" as string]: "300ms" }}><T k="home.about.lead" d="QMEP Electromechanical and Interior Works LLC is a professional electromechanical contracting company in the United Arab Emirates, with nearly 20 years of industry experience in delivering comprehensive Mechanical, Electrical and Plumbing (MEP) solutions for construction and development projects." /></p>
               <p className="abx-text rv" style={{ ["--d" as string]: "380ms" }}><T k="home.about.text" d="Established in 2007, QMEP provides integrated, turnkey MEP services covering the entire project lifecycle – from concept design, engineering and technical coordination through procurement, installation, testing, commissioning, handover and maintenance." /></p>
               <div className="abx-stats rv" style={{ ["--d" as string]: "460ms" }} ref={hudRef}>
-                <div className="abx-stat"><span className="abx-stat-num">{badgeCount !== null ? badgeCount : <T k="home.about.badgeNum" d="20" line />}<sup>+</sup></span><span className="abx-stat-lbl"><T k="home.about.badge1" d="Years of" line /> <T k="home.about.badge2" d="Excellence" line /></span></div>
+                <div className="abx-stat"><span className="abx-stat-num">{badgeCount !== null ? badgeCount : <T k="home.about.badgeNum" d="6" line />}</span><span className="abx-stat-lbl"><T k="home.about.badge1" d="Core MEP" line /> <T k="home.about.badge2" d="Services" line /></span></div>
                 <div className="abx-stat"><span className="abx-stat-num">2007</span><span className="abx-stat-lbl">Established in the UAE</span></div>
                 <div className="abx-stat"><span className="abx-stat-num">360<sup>°</sup></span><span className="abx-stat-lbl">Turnkey MEP lifecycle</span></div>
               </div>
@@ -236,7 +245,7 @@ export function HomeContent() {
 
             <div className="abx-media">
               <div className="abx-frame rv" style={{ ["--d" as string]: "120ms" }}>
-                <SiteVideo eager className="abx-video" mp4={custom(get("home.about.video", ""), legacyAboutVideo.url) || aboutVideoAsset.url} mobile={custom(get("home.about.video", ""), legacyAboutVideo.url) ? undefined : aboutVideoMobileAsset.url} poster={custom(get("home.about.img1", ""), legacyAboutPoster.url) || aboutPosterAsset.url} />
+                <SiteVideo className="abx-video" mp4={custom(get("home.about.video", ""), legacyAboutVideo.url) || aboutVideoAsset.url} mobile={custom(get("home.about.video", ""), legacyAboutVideo.url) ? undefined : aboutVideoMobileAsset.url} poster={custom(get("home.about.img1", ""), legacyAboutPoster.url) || aboutPosterAsset.url} />
                 <span className="abx-frame-shade" aria-hidden="true" />
                 <span className="abx-live"><span className="abx-live-dot" /> <T k="home.about.live" d="On Site · UAE" line /></span>
                 {edit && (
@@ -292,7 +301,7 @@ export function HomeContent() {
               <div className="pjx-tabs" role="tablist" aria-label="Featured projects">
                 {featuredProjects.map((p, n) => (
                   <div key={p.id} className="mx-rv" style={{ ["--d" as string]: `${250 + n * 110}ms` }}>
-                    <button type="button" role="tab" aria-selected={tab === n} onClick={() => setTab(n)} className={`pjx-tab ${tab === n ? "is-active" : ""}`}>
+                    <button type="button" role="tab" id={`pjx-tab-${n}`} aria-selected={tab === n} aria-controls="pjx-panel" tabIndex={tab === n ? 0 : -1} onClick={() => setTab(n)} onKeyDown={(e) => onTabKey(e, n)} className={`pjx-tab ${tab === n ? "is-active" : ""}`}>
                       <span className="pjx-tab-icon" aria-hidden="true"><i className={`fa ${p.icon}`}></i></span>
                       <span className="pjx-tab-text"><small>{p.code} · {p.sector}</small><strong><T k={`home.proj.tab${n}`} d={p.shortTitle} line /></strong></span>
                       <span className="pjx-tab-arrow" aria-hidden="true"><i className="fa fa-arrow-right"></i></span>
@@ -302,7 +311,7 @@ export function HomeContent() {
               </div>
             </div>
             <div className="col-lg-8 mx-rv" style={{ ["--d" as string]: "350ms" }}>
-              <div className="pjx-panel" role="tabpanel">
+              <div className="pjx-panel" role="tabpanel" id="pjx-panel" aria-labelledby={`pjx-tab-${tab}`} tabIndex={0}>
                 <div className="pjx-inner">
                   <div className="pjx-media" key={`m${tab}`}>
                     <Img k={`home.proj.${tab}.image`} d={cur.image} alt={cur.title} loading="eager" fetchPriority="auto" decoding="async" width={1000} height={625} />
@@ -310,20 +319,32 @@ export function HomeContent() {
                   </div>
                   <div className="pjx-body" key={`b${tab}`}>
                     <h3 className="pjx-title" style={{ ["--d" as string]: "150ms" }}><T k={`home.proj.${tab}.title`} d={cur.title} /></h3>
+                    <p className="pjx-meta" style={{ ["--d" as string]: "200ms" }}>
+                      <span>{cur.sector}</span><span aria-hidden="true">·</span><span>{cur.location}</span><span aria-hidden="true">·</span>
+                      <span>{cur.scope.length} <T k="home.proj.scopeItems" d="scope items delivered" line /></span>
+                      {cur.projectType && <><span aria-hidden="true">·</span><span>{cur.projectType}</span></>}
+                    </p>
                     <p className="pjx-text" style={{ ["--d" as string]: "250ms" }}><T k={`home.proj.${tab}.overview`} d={cur.overview} /></p>
                     <ul className="pjx-list" style={{ ["--d" as string]: "300ms" }}>
                       {cur.scope.slice(0, 3).map((it, j) => (
                         <li key={j} style={{ ["--d" as string]: `${380 + j * 110}ms` }}><span className="pjx-tick" aria-hidden="true"><i className="fa fa-check"></i></span><span><T k={`home.proj.${tab}.scope.${j}`} d={it} /></span></li>
                       ))}
                     </ul>
-                    <Link to="/projects" className="abm-btn abm-btn-primary" style={{ ["--d" as string]: "650ms" }}>
-                      <span><T k="home.proj.btn" d="View Full Project Portfolio" line /></span>
+                    <Link to="/projects/$slug" params={{ slug: cur.id }} className="abm-btn abm-btn-primary" style={{ ["--d" as string]: "650ms" }}>
+                      <span><T k="home.proj.btn" d="View This Project" line /></span>
                       <span className="abm-btn-ico" aria-hidden="true"><i className="fa fa-arrow-right"></i></span>
                     </Link>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+          <div className="pjx-proof" aria-label="Authority compliance process">
+            <strong><T k="home.proj.proofTitle" d="Approvals & inspections we coordinate" line /></strong>
+            {["Technical submissions & BIM coordination", "Authority inspections & clearances", "TAB, testing & commissioning", "Handover documentation"].map((x, j) => (
+              <span key={x}><i className="fa fa-check" aria-hidden="true"></i><T k={`home.proj.proof${j}`} d={x} line /></span>
+            ))}
+            <p className="pjx-proof-note"><T k="home.proj.proofNote" d="Selected scope across healthcare, heritage, residential and hospitality projects in Dubai and Abu Dhabi — full scope on each project page." /></p>
           </div>
         </div>
       </section>
@@ -333,7 +354,6 @@ export function HomeContent() {
 
 
       <Process />
-      <CtaBanner k="home.cta" kicker="Our Commitment" title="Together, Committed to Quality in Everything We Do." text="We deliver integrated engineering, MEP and interior solutions through quality workmanship, technical excellence, efficient project execution and dependable after-sales support across the UAE." button="Get In Touch" />
       <QuoteSection />
       <Faq />
     </>

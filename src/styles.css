@@ -6368,6 +6368,60 @@ section.svc3, .svc3 img, .svd-media img { content-visibility: visible !important
   .qn, .m-wa { transform: translateZ(0); }
 }
 
+/* Round 3 (Gemini 7.9 review): honest authority-compliance proof strip
+   under Selected Projects; same navy/gold language, no new design. */
+.pjx-proof { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: 2rem; padding: 1rem 1.25rem; border-radius: 18px; background: color-mix(in oklab, var(--primary) 8%, transparent); border: 1px solid color-mix(in oklab, var(--primary) 22%, transparent); }
+.pjx-proof strong { font-family: "Plus Jakarta Sans", "Open Sans", sans-serif; font-weight: 800; color: var(--dark); }
+.pjx-proof span { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; color: var(--dark); }
+.pjx-proof span i { color: var(--brand-gold, #c9a227); font-size: .8em; }
+@media (max-width: 767px) {
+  .pjx-proof { flex-direction: column; align-items: flex-start; gap: .5rem; padding: .9rem 1rem; }
+  .pjx-tabs { gap: .5rem; }
+}
+
+/* ===== Round 4 (Gemini 8.2 review): one clear mobile CTA, proof beside
+   claims, keyboard/aria polish, lighter density. Design unchanged. ===== */
+/* Mobile header: Get a Quote is the one primary action; call, WhatsApp
+   and Company Profile live in the drawer as secondary actions. */
+@media (max-width: 575.98px) {
+  .qn-actions { gap: .5rem; }
+  .qn-actions .qn-cta { display: inline-flex; height: 42px; padding: 0 .85rem; font-size: .82rem; }
+  .qn-actions .qn-cta i { display: none; }
+  .qn-logo, .qn--scrolled .qn-logo { height: 40px; }
+  .qn-burger { width: 42px; height: 42px; }
+  .qn-drawer-foot { grid-template-columns: 1fr 1fr; }
+}
+.qn-drawer-quote, .qn-drawer-profile { grid-column: 1 / -1; justify-content: center; }
+.qn-drawer-quote { height: 50px; font-size: .95rem; }
+/* Proof line under each Why-QMEP claim + project scope meta */
+.wcx-proof { display: flex; align-items: center; gap: .5rem; margin: .7rem 0 0; padding-top: .7rem;
+  border-top: 1px solid color-mix(in oklab, var(--dark) 10%, transparent);
+  font-size: .86rem; font-weight: 700; color: var(--dark); }
+.wcx-proof i { color: var(--brand-gold, #c9a227); font-size: .78em; }
+.pjx-meta { display: flex; flex-wrap: wrap; gap: .35rem .55rem; margin: 0 0 1rem;
+  font-size: .88rem; font-weight: 700; color: var(--primary); }
+.pjx-proof-note { flex-basis: 100%; margin: .25rem 0 0; font-weight: 500; color: #4a5568; }
+/* Fixed image ratio: switching projects never shifts layout */
+.pjx-media { aspect-ratio: 16 / 10; }
+@media (max-width: 767.98px) { .pjx-media { min-height: 0; } }
+/* Visible keyboard focus on every interactive switcher */
+.prx-step:focus-visible, .fqc-suggest:focus-visible, .qn-cta:focus-visible,
+.qn-burger:focus-visible, .qn-drawer-wa:focus-visible, .prx-panel:focus-visible,
+.pjx-panel:focus-visible { outline: 3px solid var(--brand-gold, #c9a227); outline-offset: 3px; }
+/* Quote form privacy line */
+.qt-privacy { font-size: .86rem; line-height: 1.6; color: #5a6475; }
+.qt-privacy i { color: var(--primary); margin-right: .35rem; }
+/* Lighter density on phones: a little more air, tighter first screen */
+@media (max-width: 767.98px) {
+  .mx { padding: 3.9rem 0 !important; }
+  .hx-body { padding: 1.1rem 1.15rem 1.4rem !important; }
+  .hx-sub { margin: .85rem 0 1.15rem; }
+  .hx-trust { margin-top: .8rem !important; }
+  .pjx-body { padding: 1.45rem 1.25rem 1.45rem; }
+  .prx-panel { padding: 2rem 1.4rem 1.7rem; }
+  .fqc-chat-body { padding: 22px 16px; }
+}
+
 /* ===== Netflix-style instant scroll (Shahin approved 2026-12-24) =====
    Netflix comparison: sections pre-painted, no reveal waiting state.
    QMEP desktop scroll left full viewports blank (About/Services/Why/
@@ -6421,3 +6475,19 @@ section, img, .band, footer { content-visibility: visible !important; contain-in
    idle pre-decoded like services; no tab-switch zoom/fade blanking. */
 .pjx-media img, .pj-media img { opacity: 1 !important; animation: none !important; }
 .pjx-media, .pj-media { content-visibility: visible !important; contain-intrinsic-size: none !important; }
+
+/* Review fix pack 2026-12-29 (design unchanged):
+   - Desktop: chat toggle sits clear above the WhatsApp/back-to-top stack
+     (WhatsApp bottom:90px when scrolled, chat was bottom:96px = overlap).
+     Mobile already stacks clear (m-wa bottom:14px, chat bottom:96px). */
+@media (min-width: 768px) {
+  .qm-chat-toggle { bottom: 156px !important; right: 18px !important; }
+  .qm-chat-box { bottom: 222px !important; }
+}
+/* Inner-page titles use the hero heading font (Plus Jakarta Sans). */
+.phx-title { font-family: "Plus Jakarta Sans", "Open Sans", sans-serif; font-weight: 800; letter-spacing: -.02em; }
+
+/* Company Profile download in header (review fix): ghost button beside CTA. */
+.qn-profile { display: none; align-items: center; gap: .45rem; font-family: "Plus Jakarta Sans", "Open Sans", sans-serif; font-weight: 700; font-size: .85rem; color: var(--dark); text-decoration: none; white-space: nowrap; }
+.qn-profile:hover { color: var(--primary); }
+@media (min-width: 1200px) { .qn-profile { display: inline-flex; } }

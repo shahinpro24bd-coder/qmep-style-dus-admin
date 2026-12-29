@@ -831,4 +831,11 @@ export const bn: Record<string, string> = {
   "Ruposi Desh": "রূপসী দেশ",
   "Explore": "আরও জানুন",
   "More About Our Work": "আমাদের কাজ সম্পর্কে আরও",
+  "QA/QC engineers and HSE officers on site": "সাইটে QA/QC প্রকৌশলী ও HSE কর্মকর্তা",
+  "BIM coordination through TAB and handover": "BIM সমন্বয় থেকে TAB ও হস্তান্তর পর্যন্ত",
+  "Established in Dubai in 2007": "২০০৭ সালে দুবাইতে প্রতিষ্ঠিত",
+  "DLP, O&M and AMC support after handover": "হস্তান্তরের পর DLP, O&M ও AMC সহায়তা",
+  "scope items delivered": "টি কাজের আইটেম সম্পন্ন",
+  "Selected scope across healthcare, heritage, residential and hospitality projects in Dubai and Abu Dhabi — full scope on each project page.": "দুবাই ও আবুধাবিতে স্বাস্থ্যসেবা, ঐতিহ্য, আবাসিক ও হসপিটালিটি প্রকল্পের নির্বাচিত কাজ — প্রতিটি প্রকল্পের পেজে পুরো বিবরণ।",
+  "Your details and any drawings or BOQ you attach are used only to prepare your quotation. Files are stored privately and are never shared publicly.": "আপনার তথ্য এবং সংযুক্ত ড্রয়িং বা BOQ শুধু কোটেশন তৈরিতে ব্যবহার হবে। ফাইল ব্যক্তিগতভাবে সংরক্ষিত থাকে, কখনো প্রকাশ্যে শেয়ার করা হয় না।",
 };

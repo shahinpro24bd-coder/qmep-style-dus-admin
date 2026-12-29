@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type FormEvent, type PointerEvent as RPointerEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent } from "react";
 import servicesVideoAsset from "@/assets/services-bg-hd.mp4.asset.json";
 import servicesPosterAsset from "@/assets/services-bg-hd-poster.webp.asset.json";
 import whyVideoAsset from "@/assets/why-engineer-hd.mp4.asset.json";
@@ -47,7 +47,7 @@ export function ServicesGrid() {
           <span className="svc3-kicker"><span className="svc3-kicker-dot" /><T k="svcgrid.kicker" d="Our Services" line /></span>
           <h2 className="svc3-title">
             {edit ? <T k="svcgrid.title" d="Comprehensive Engineering Solutions" /> : words.map((w, n) => (
-              <span key={n} className={`svc3-word${n === words.length - 1 ? " svc3-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>
+              <span key={n} className={`svc3-word${n === words.length - 1 ? " svc3-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
             ))}
           </h2>
           <p className="svc3-lead"><T k="svcgrid.lead" d="QMEP Electromechanical and Interior Works LLC provides integrated engineering, MEP and interior fit-out solutions — from concept design and BIM coordination to procurement, installation, testing, commissioning and maintenance." /></p>
@@ -91,9 +91,6 @@ export function ServicesGrid() {
 
       <div className="svc3-marquee" aria-hidden="true">
         <div className="svc3-track">
-          {[...names, ...names].map((n, j) => <span key={j}>{n}<i className="fa fa-asterisk"></i></span>)}
-        </div>
-        <div className="svc3-track svc3-track-rev">
           {[...names, ...names].map((n, j) => <span key={j}>{n}<i className="fa fa-asterisk"></i></span>)}
         </div>
       </div>
@@ -144,6 +141,14 @@ export function WhyUs() {
   const titleD = "MEP Contractor of Choice";
   const words = get("why.title", titleD).split(/\s+/).filter(Boolean);
   const feats = whyUs.slice(0, 4);
+  // Proof beside each claim, from facts already stated on the site
+  // (FAQ policies, process steps, founding year, DLP/O&M/AMC scope).
+  const proofs = [
+    "QA/QC engineers and HSE officers on site",
+    "BIM coordination through TAB and handover",
+    "Established in Dubai in 2007",
+    "DLP, O&M and AMC support after handover",
+  ];
   const CYCLE = 4000;
 
   // Highlight one feature card at a time; hovering a card takes over and pauses the cycle.
@@ -189,10 +194,10 @@ export function WhyUs() {
             <span className="svx-kicker wcx-rv" style={{ ["--d" as string]: "0ms" }}><span className="svx-kicker-dot" /><T k="why.kicker" d="Why Choose QMEP?" line /></span>
             <h2 className="display-5 wcx-title">
               {edit ? <T k="why.title" d={titleD} /> : words.map((w, n) => (
-                <span key={n} className={`svx-word ${n >= words.length - 2 ? "wcx-hl" : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>
+                <span key={n} className={`svx-word ${n >= words.length - 2 ? "wcx-hl" : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
               ))}
             </h2>
-            <p className="wcx-lead wcx-rv" style={{ ["--d" as string]: "450ms" }}><T k="why.lead" d="At QMEP, Speed and Quality are our core strengths — backed by nearly 20 years of UAE experience, technical excellence and uncompromising quality assurance." /></p>
+            <p className="wcx-lead wcx-rv" style={{ ["--d" as string]: "450ms" }}><T k="why.lead" d="From healthcare and hospitality to residential and commercial projects, QMEP delivers turnkey MEP and interior fit-out across Dubai and the wider UAE — design and BIM through TAB, handover and AMC." /></p>
             <div className="row g-3" onPointerLeave={() => setPaused(false)}>
               {feats.map((w, i) => (
                 <div key={w.title} className="col-sm-6 wcx-rv" style={{ ["--d" as string]: `${550 + i * 120}ms` }}>
@@ -208,6 +213,7 @@ export function WhyUs() {
                     </div>
                     <h3 className="wcx-ctitle"><T k={`why.${i}.title`} d={w.title} /></h3>
                     <p className="wcx-text"><T k={`why.${i}.text`} d={w.text} /></p>
+                    <p className="wcx-proof"><i className="fa fa-check" aria-hidden="true"></i><T k={`why.proof${i}`} d={proofs[i]!} line /></p>
                     <span className="wcx-big" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                     {active === i && <span key={active} className="wcx-prog" style={{ ["--cy" as string]: `${CYCLE}ms` }} aria-hidden="true" />}
                   </div>
@@ -276,7 +282,7 @@ export function SplitTitle({ k, d, className = "", as: Tag = "h2" }: { k?: strin
   return (
     <Tag className={`mx-title ${className}`}>
       {edit ? <T k={k} d={d} /> : words.map((w, n) => (
-        <span key={n} className="svx-word"><span style={{ ["--w" as string]: n }}>{w}</span></span>
+        <span key={n} className="svx-word"><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
       ))}
     </Tag>
   );
@@ -298,7 +304,7 @@ function WhoHead({ prefix }: { prefix: string }) {
       <span className={`${prefix}-kicker`}><span className={`${prefix}-kicker-dot`} /><T k="aud.kicker" d="Who We Work With" line /></span>
       <h2 className={`${prefix}-title`}>
         {edit ? <T k="aud.title" d="Developers, Main Contractors, Consultants & Project Owners" /> : words.map((w, n) => (
-          <span key={n} className={`${prefix}-word${n >= words.length - 2 ? ` ${prefix}-word-gold` : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>
+          <span key={n} className={`${prefix}-word${n >= words.length - 2 ? ` ${prefix}-word-gold` : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
         ))}
       </h2>
       <p className={`${prefix}-lead`}><T k="aud.lead" d="Our multidisciplinary capabilities deliver efficient, reliable and compliant building services across residential, commercial, hospitality, healthcare, heritage and industrial developments." /></p>
@@ -509,6 +515,15 @@ export function Process() {
     const t = setInterval(() => { if (!document.hidden) setActive((v) => (v + 1) % processSteps.length); }, 3800);
     return () => clearInterval(t);
   }, [edit, paused, inView, onScreen]);
+  const onStepKey = (e: RKeyboardEvent<HTMLButtonElement>, i: number) => {
+    const last = processSteps.length - 1;
+    const next = e.key === "ArrowDown" || e.key === "ArrowRight" ? (i + 1) % processSteps.length
+      : e.key === "ArrowUp" || e.key === "ArrowLeft" ? (i - 1 + processSteps.length) % processSteps.length
+      : e.key === "Home" ? 0 : e.key === "End" ? last : null;
+    if (next === null) return;
+    e.preventDefault(); setActive(next); setPaused(true);
+    document.getElementById(`prx-tab-${next}`)?.focus();
+  };
   const title = get("prc.title", "Full Project Lifecycle Delivery");
   const words = title.split(/\s+/).filter(Boolean);
   const step = processSteps[active];
@@ -525,7 +540,7 @@ export function Process() {
           <span className="prx-kicker"><span className="prx-kicker-dot" /><T k="prc.kicker" d="Our Work Process" line /></span>
           <h2 className="prx-title">
             {edit ? <T k="prc.title" d="Full Project Lifecycle Delivery" /> : words.map((w, n) => (
-              <span key={n} className={`prx-word${n >= words.length - 2 ? " prx-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>
+              <span key={n} className={`prx-word${n >= words.length - 2 ? " prx-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
             ))}
           </h2>
           <p className="prx-lead"><T k="prc.lead" d="From concept design, 3D/BIM coordination and authority approvals through procurement, installation, testing, commissioning, handover and ongoing maintenance." /></p>
@@ -541,7 +556,11 @@ export function Process() {
                 key={p.title}
                 type="button"
                 role="tab"
+                id={`prx-tab-${i}`}
                 aria-selected={active === i}
+                aria-controls="prx-panel"
+                tabIndex={active === i ? 0 : -1}
+                onKeyDown={(e) => onStepKey(e, i)}
                 className={`prx-step${active === i ? " is-on" : ""}${i < active ? " is-done" : ""}`}
                 style={{ ["--i" as string]: i }}
                 onClick={() => { setActive(i); setPaused(true); }}
@@ -560,7 +579,7 @@ export function Process() {
             ))}
           </div>
 
-          <div className="prx-panel" key={active}>
+          <div className="prx-panel" key={active} role="tabpanel" id="prx-panel" aria-labelledby={`prx-tab-${active}`} tabIndex={0}>
             <span className="prx-panel-ghost" aria-hidden="true">{String(active + 1).padStart(2, "0")}</span>
             <span className="prx-panel-ring" aria-hidden="true" />
             <span className="prx-panel-icon"><i className={`fa ${processIcons[active] ?? "fa-check"}`}></i></span>
@@ -616,7 +635,7 @@ export function Faq() {
           <span className="fqc-kicker"><span className="fqc-kicker-dot" /><T k="faq.kicker" d="FAQ" line /></span>
           <h2 className="fqc-title">
             {edit ? <T k="faq.title" d="Frequently Asked Questions" /> : words.map((w, n) => (
-              <span key={n} className={`fqc-word${n >= words.length - 1 ? " fqc-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>
+              <span key={n} className={`fqc-word${n >= words.length - 1 ? " fqc-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
             ))}
           </h2>
           <p className="fqc-lead"><T k="faq.lead" d="Quick answers about our services, experience and how to request a quotation." /></p>
@@ -632,7 +651,7 @@ export function Faq() {
             <span className="fqc-chat-count">{String(faqs.length).padStart(2, "0")} Questions</span>
           </div>
 
-          <div className="fqc-chat-body fqc-chat-scroll" ref={bodyRef}>
+          <div className="fqc-chat-body fqc-chat-scroll" ref={bodyRef} id="faq-answer-panel" aria-live="polite" aria-label="FAQ answers">
             {history.map((qi, n) => (
               <div key={`${qi}-${n}`} className="fqc-exchange">
                 <div className="fqc-msg fqc-msg-q">
@@ -652,6 +671,8 @@ export function Faq() {
             <div className="fqc-suggestions-list">
               {faqs.map((f, i) => (
                 <button key={i} type="button"
+                  aria-expanded={history[history.length - 1] === i}
+                  aria-controls="faq-answer-panel"
                   className={`fqc-suggest${history[history.length - 1] === i ? " is-last" : ""}`}
                   onClick={() => ask(i)}>
                   <span className="fqc-suggest-num">{String(i + 1).padStart(2, "0")}</span>
@@ -684,10 +705,24 @@ export function QuoteForm() {
     const f = new FormData(e.currentTarget);
     const v = (k: string) => String(f.get(k) ?? "").trim();
     setBusy(true); setErr("");
+    let details = v("details");
+    const attachment = f.get("attachment");
+    if (attachment instanceof File && attachment.size > 0) {
+      try {
+        const { uploadQuoteAttachment } = await import("@/lib/admin.functions");
+        const fd = new FormData(); fd.set("file", attachment);
+        const { path } = await uploadQuoteAttachment({ data: fd });
+        details += `\n\nAttachment (drawings/BOQ): ${path}`;
+      } catch (e) {
+        setBusy(false);
+        setErr(e instanceof Error ? e.message : "Attachment upload failed. Please remove the file or send it on WhatsApp.");
+        return;
+      }
+    }
     const { supabase } = await import("@/integrations/supabase/client");
     const { error } = await supabase.from("quote_requests").insert({
       name: v("name"), company: v("company") || null, phone: v("phone"), email: v("email") || null,
-      location: v("location"), service: v("service"), property_type: v("property_type") || null, details: v("details"),
+      location: v("location"), service: v("service"), property_type: v("property_type") || null, details,
     });
     setBusy(false);
     if (error) setErr("Sorry, we couldn't send your request. Please try again or call us.");
@@ -725,7 +760,12 @@ export function QuoteForm() {
         </select>
       </div>
       <div className="col-12"><textarea name="details" required maxLength={3000} className="form-control" rows={5} placeholder="Project Details"></textarea></div>
-      {err && <div className="col-12 text-danger">{err}</div>}
+      <div className="col-12">
+        <label className="form-label small mb-1" htmlFor="quote-attachment">Drawings / BOQ (optional, PDF, Excel, CSV or DWG, max 10MB)</label>
+        <input id="quote-attachment" name="attachment" type="file" className="form-control" accept=".pdf,.xls,.xlsx,.csv,.dwg" aria-describedby="quote-privacy" />
+      </div>
+      <div className="col-12"><p id="quote-privacy" className="qt-privacy mb-0"><i className="fa fa-lock" aria-hidden="true"></i> <T k="form.privacy" d="Your details and any drawings or BOQ you attach are used only to prepare your quotation. Files are stored privately and are never shared publicly." /></p></div>
+      {err && <div className="col-12 text-danger" role="alert">{err}</div>}
       <div className="col-12"><button className="btn btn-primary w-100 py-3" type="submit" disabled={busy}>{busy ? "Sending…" : <T k="form.button" d="Request a Quotation" line />}</button></div>
     </form>
   );

@@ -44,7 +44,7 @@ const policies = [
     icon: "quality" as const,
     motto: "Together, we are committed to Quality in everything we do.",
     summary: "Delivering high quality MEP solutions that meet and exceed client expectations, preventing defects and driving continual improvement.",
-    intro: "At QMEP Electromechanical Works LLC, we are committed to delivering high quality MEP solutions that meet and exceed our clients' expectations, in accordance with applicable standards, codes and regulations. Quality is at the heart of our business and is an integral part of our culture, strategy and every activity we undertake.",
+    intro: "At QMEP Electromechanical and Interior Works LLC, we are committed to delivering high quality MEP solutions that meet and exceed our clients' expectations, in accordance with applicable standards, codes and regulations. Quality is at the heart of our business and is an integral part of our culture, strategy and every activity we undertake.",
     points: [
       "Provide quality services in Mechanical, Electrical, Plumbing and Fire Fighting works through skilled and competent people, advanced technology and effective processes.",
       "Meet client requirements and applicable statutory and regulatory obligations, including UAE standards, project specifications and contractual commitments.",
@@ -60,7 +60,7 @@ const policies = [
     icon: "safety" as const,
     motto: "Together, we are committed to a Safe, Healthy and Sustainable Environment.",
     summary: "Proactive risk management, UAE HSE compliance, proper training and supervision to achieve zero harm across every project site.",
-    intro: "At QMEP Electromechanical Works LLC, we are committed to providing a safe, healthy and sustainable working environment for our employees, contractors, visitors and the community, while minimizing our environmental impact through responsible and efficient use of resources.",
+    intro: "At QMEP Electromechanical and Interior Works LLC, we are committed to providing a safe, healthy and sustainable working environment for our employees, contractors, visitors and the community, while minimizing our environmental impact through responsible and efficient use of resources.",
     points: [
       "Prevent injury, ill health and environmental harm by identifying and managing risks proactively in all our activities.",
       "Comply with applicable legal and other requirements related to Health, Safety and Environment (HSE), including UAE regulations and project specifications.",
@@ -77,7 +77,7 @@ const policies = [
     icon: "sustainability" as const,
     motto: "Together, we are committed to a Sustainable Future.",
     summary: "Minimizing environmental footprint through energy-efficient technologies, responsible waste management, resource conservation and ethical governance.",
-    intro: "At QMEP Electromechanical Works LLC, we are committed to conducting our business in a responsible and sustainable manner, balancing economic growth with environmental care, social responsibility and good governance, for the benefit of current and future generations.",
+    intro: "At QMEP Electromechanical and Interior Works LLC, we are committed to conducting our business in a responsible and sustainable manner, balancing economic growth with environmental care, social responsibility and good governance, for the benefit of current and future generations.",
     points: [
       "Minimize our environmental footprint by reducing energy consumption, managing waste responsibly, conserving natural resources and preventing pollution.",
       "Promote sustainable practices across our operations and projects, including the use of energy-efficient technologies, recycling and responsible sourcing.",
@@ -125,7 +125,7 @@ export function AboutPage() {
             <div className="col-lg-6">
               <div className="why-kicker rx-left" style={dl(100)}><span><T k="about.kicker" d="About QMEP" line /></span></div>
               <h2 className="display-5 mb-3"><Words k="about.title" d="Speed and Quality Are Our Core Strengths." /></h2>
-              <p className="ab-lead mb-4 rx-up" style={dl(450)}><T k="about.lead" d="QMEP Electromechanical Works LLC is a professional electromechanical contracting company in the United Arab Emirates, with nearly 20 years of industry experience in delivering comprehensive Mechanical, Electrical and Plumbing (MEP) solutions for construction and development projects." /></p>
+              <p className="ab-lead mb-4 rx-up" style={dl(450)}><T k="about.lead" d="QMEP Electromechanical and Interior Works LLC is a professional electromechanical contracting company in the United Arab Emirates, with nearly 20 years of industry experience in delivering comprehensive Mechanical, Electrical and Plumbing (MEP) solutions for construction and development projects." /></p>
               <p className="ab-text mb-3 rx-up" style={dl(550)}><T k="about.p1" d="Established in 2007, QMEP has developed its capabilities in providing integrated, turnkey MEP services, covering the entire project lifecycle – from concept design, engineering and technical coordination through procurement, installation, testing, commissioning, handover and maintenance." /></p>
               <p className="ab-text mb-3 rx-up" style={dl(650)}><T k="about.p2" d="Our strength lies in our experienced engineering team, skilled workforce and dedicated professionals who combine technical expertise with practical construction knowledge to deliver engineered, cost-effective and quality-driven solutions. We focus on understanding our clients' requirements and translating them into efficient, reliable and sustainable building services." /></p>
               <p className="ab-text mb-3 rx-up" style={dl(720)}><strong><T k="about.p3b" d="At QMEP, Speed and Quality are our core strengths." line /></strong> <T k="about.p3" d="We recognize the importance of timely project delivery without compromising workmanship, technical compliance or performance. Through efficient planning, responsive project management and a proactive approach to execution, we strive to deliver quality solutions within agreed project timelines and budgets." /></p>
@@ -312,7 +312,7 @@ export function AboutPage() {
                 <img src={qmepLogo.url} alt="QMEP" loading="lazy" decoding="async" />
                 <span>{SLOGAN}</span>
               </div>
-              <p className="abx-doc-company">QMEP Electromechanical Works LLC</p>
+              <p className="abx-doc-company">QMEP Electromechanical and Interior Works LLC</p>
               <h4 className="abx-doc-title">{policyDoc.title}</h4>
               <p>{policyDoc.intro}</p>
               <p className="abx-doc-sub">To achieve this, we are committed to:</p>

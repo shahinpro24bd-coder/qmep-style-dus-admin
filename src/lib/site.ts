@@ -22,6 +22,8 @@ export const company = {
   mobileHref: "tel:+971585933214",
   fax: "+971 4 229 7449",
   whatsappHref: "https://wa.me/971585933214",
+  facebookHref: "https://facebook.com/people/QMEP-Electromechanical-And-Interior-Works-LLC/61597506310391/",
+  youtubeHref: "https://youtube.com/@qmepuae",
   email: "info@qmep.ae",
   address: "Office 101-519, Hor Al Anz, Deira, P.O. Box 66916, Dubai, UAE",
   hours: "Mon – Sat, 8:00 AM – 6:00 PM",

@@ -6421,3 +6421,14 @@ section, img, .band, footer { content-visibility: visible !important; contain-in
    idle pre-decoded like services; no tab-switch zoom/fade blanking. */
 .pjx-media img, .pj-media img { opacity: 1 !important; animation: none !important; }
 .pjx-media, .pj-media { content-visibility: visible !important; contain-intrinsic-size: none !important; }
+
+/* Review fix pack 2026-12-29 (design unchanged):
+   - Desktop: chat toggle sits clear above the WhatsApp/back-to-top stack
+     (WhatsApp bottom:90px when scrolled, chat was bottom:96px = overlap).
+     Mobile already stacks clear (m-wa bottom:14px, chat bottom:96px). */
+@media (min-width: 768px) {
+  .qm-chat-toggle { bottom: 156px !important; right: 18px !important; }
+  .qm-chat-box { bottom: 222px !important; }
+}
+/* Inner-page titles use the hero heading font (Plus Jakarta Sans). */
+.phx-title { font-family: "Plus Jakarta Sans", "Open Sans", sans-serif; font-weight: 800; letter-spacing: -.02em; }

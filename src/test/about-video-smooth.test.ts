@@ -41,6 +41,10 @@ describe("About whole real video enhanced playback (2026-12-24)", () => {
     expect(siteVideo).toContain("clipRegistry");
     expect(siteVideo).not.toContain('if (!eager) { v.preload = "none"; v.pause(); return; }');
     const home = read("src/components/site/HomeContent.tsx");
-    expect(home).toContain('<SiteVideo eager className="abx-video"');
+    // Review fix 2026-12-29: About clip is no longer eager (it buffered
+    // ~2MB right after the hero); it now buffers when near the viewport
+    // via watchVisibility and still plays while visible, one by one.
+    expect(home).toContain('<SiteVideo className="abx-video"');
+    expect(home).not.toContain('<SiteVideo eager className="abx-video"');
   });
 });

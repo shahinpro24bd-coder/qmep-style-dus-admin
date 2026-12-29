@@ -41,7 +41,7 @@ import { T, Img, useEditable } from "@/lib/editable";
 
 // About background circuit: grid rows/columns (64px cells) that carry travelling light pulses, and junction nodes that ping.
 
-const aboutTitle = "Speed and Quality Are Our Core Strengths.";
+const aboutTitle = "Turnkey MEP Delivery, From Design to AMC.";
 
 // Featured projects from QMEP Pre-Qualification Document (with real profile photography).
 const featuredProjects = [
@@ -128,8 +128,10 @@ export function HomeContent() {
     window.addEventListener("resize", onScroll);
     return () => { io?.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
   }, []);
-  // "20+ years" counts up once the video's info bar is actually on screen.
-  const badgeRaw = get("home.about.badgeNum", "20");
+  // Core-services count (6) counts up once the About stats are on screen.
+  // (Was a "20+ Years of Excellence" claim; established 2007 is shown as
+  // "Since 2007 / nearly 20 years" until the 20th anniversary.)
+  const badgeRaw = get("home.about.badgeNum", "6");
   const badgeTarget = /^\d+$/.test(badgeRaw.trim()) ? parseInt(badgeRaw, 10) : null;
   const hudRef = useRef<HTMLDivElement>(null);
   const [badgeCount, setBadgeCount] = useState<number | null>(null);
@@ -188,8 +190,8 @@ export function HomeContent() {
 
           <ul className="hx-trust hx-in" style={{ ["--d" as string]: "680ms" }}>
             {[
-              { icon: "fa-drafting-compass", t: "Established 2007", d: "Nearly 20 years of UAE MEP experience" },
-              { icon: "fa-award", t: "Speed & Quality", d: "Timely delivery without compromising workmanship" },
+              { icon: "fa-drafting-compass", t: "Established 2007", d: "Dubai-based MEP & interior contractor" },
+              { icon: "fa-award", t: "6 Core Services", d: "HVAC, electrical, plumbing, fire, ELV & interiors" },
               { icon: "fa-cogs", t: "Turnkey Lifecycle", d: "Design & BIM through handover & maintenance" },
             ].map((x, n) => (
               <li key={x.t} className="hx-trust-item">
@@ -221,10 +223,10 @@ export function HomeContent() {
                   ));
                 })()}
               </h2>
-              <p className="abx-lead rv" style={{ ["--d" as string]: "300ms" }}><T k="home.about.lead" d="QMEP Electromechanical Works LLC is a professional electromechanical contracting company in the United Arab Emirates, with nearly 20 years of industry experience in delivering comprehensive Mechanical, Electrical and Plumbing (MEP) solutions for construction and development projects." /></p>
+              <p className="abx-lead rv" style={{ ["--d" as string]: "300ms" }}><T k="home.about.lead" d="QMEP Electromechanical and Interior Works LLC is a professional electromechanical contracting company in the United Arab Emirates, with nearly 20 years of industry experience in delivering comprehensive Mechanical, Electrical and Plumbing (MEP) solutions for construction and development projects." /></p>
               <p className="abx-text rv" style={{ ["--d" as string]: "380ms" }}><T k="home.about.text" d="Established in 2007, QMEP provides integrated, turnkey MEP services covering the entire project lifecycle – from concept design, engineering and technical coordination through procurement, installation, testing, commissioning, handover and maintenance." /></p>
               <div className="abx-stats rv" style={{ ["--d" as string]: "460ms" }} ref={hudRef}>
-                <div className="abx-stat"><span className="abx-stat-num">{badgeCount !== null ? badgeCount : <T k="home.about.badgeNum" d="20" line />}<sup>+</sup></span><span className="abx-stat-lbl"><T k="home.about.badge1" d="Years of" line /> <T k="home.about.badge2" d="Excellence" line /></span></div>
+                <div className="abx-stat"><span className="abx-stat-num">{badgeCount !== null ? badgeCount : <T k="home.about.badgeNum" d="6" line />}</span><span className="abx-stat-lbl"><T k="home.about.badge1" d="Core MEP" line /> <T k="home.about.badge2" d="Services" line /></span></div>
                 <div className="abx-stat"><span className="abx-stat-num">2007</span><span className="abx-stat-lbl">Established in the UAE</span></div>
                 <div className="abx-stat"><span className="abx-stat-num">360<sup>°</sup></span><span className="abx-stat-lbl">Turnkey MEP lifecycle</span></div>
               </div>
@@ -236,7 +238,7 @@ export function HomeContent() {
 
             <div className="abx-media">
               <div className="abx-frame rv" style={{ ["--d" as string]: "120ms" }}>
-                <SiteVideo eager className="abx-video" mp4={custom(get("home.about.video", ""), legacyAboutVideo.url) || aboutVideoAsset.url} mobile={custom(get("home.about.video", ""), legacyAboutVideo.url) ? undefined : aboutVideoMobileAsset.url} poster={custom(get("home.about.img1", ""), legacyAboutPoster.url) || aboutPosterAsset.url} />
+                <SiteVideo className="abx-video" mp4={custom(get("home.about.video", ""), legacyAboutVideo.url) || aboutVideoAsset.url} mobile={custom(get("home.about.video", ""), legacyAboutVideo.url) ? undefined : aboutVideoMobileAsset.url} poster={custom(get("home.about.img1", ""), legacyAboutPoster.url) || aboutPosterAsset.url} />
                 <span className="abx-frame-shade" aria-hidden="true" />
                 <span className="abx-live"><span className="abx-live-dot" /> <T k="home.about.live" d="On Site · UAE" line /></span>
                 {edit && (

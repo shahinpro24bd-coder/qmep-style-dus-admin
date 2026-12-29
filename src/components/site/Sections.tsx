@@ -47,7 +47,7 @@ export function ServicesGrid() {
           <span className="svc3-kicker"><span className="svc3-kicker-dot" /><T k="svcgrid.kicker" d="Our Services" line /></span>
           <h2 className="svc3-title">
             {edit ? <T k="svcgrid.title" d="Comprehensive Engineering Solutions" /> : words.map((w, n) => (
-              <span key={n} className={`svc3-word${n === words.length - 1 ? " svc3-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>
+              <span key={n} className={`svc3-word${n === words.length - 1 ? " svc3-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
             ))}
           </h2>
           <p className="svc3-lead"><T k="svcgrid.lead" d="QMEP Electromechanical and Interior Works LLC provides integrated engineering, MEP and interior fit-out solutions — from concept design and BIM coordination to procurement, installation, testing, commissioning and maintenance." /></p>
@@ -189,10 +189,10 @@ export function WhyUs() {
             <span className="svx-kicker wcx-rv" style={{ ["--d" as string]: "0ms" }}><span className="svx-kicker-dot" /><T k="why.kicker" d="Why Choose QMEP?" line /></span>
             <h2 className="display-5 wcx-title">
               {edit ? <T k="why.title" d={titleD} /> : words.map((w, n) => (
-                <span key={n} className={`svx-word ${n >= words.length - 2 ? "wcx-hl" : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>
+                <span key={n} className={`svx-word ${n >= words.length - 2 ? "wcx-hl" : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
               ))}
             </h2>
-            <p className="wcx-lead wcx-rv" style={{ ["--d" as string]: "450ms" }}><T k="why.lead" d="At QMEP, Speed and Quality are our core strengths — backed by nearly 20 years of UAE experience, technical excellence and uncompromising quality assurance." /></p>
+            <p className="wcx-lead wcx-rv" style={{ ["--d" as string]: "450ms" }}><T k="why.lead" d="From healthcare and hospitality to residential and commercial projects, QMEP delivers turnkey MEP and interior fit-out across Dubai and the wider UAE — design and BIM through TAB, handover and AMC." /></p>
             <div className="row g-3" onPointerLeave={() => setPaused(false)}>
               {feats.map((w, i) => (
                 <div key={w.title} className="col-sm-6 wcx-rv" style={{ ["--d" as string]: `${550 + i * 120}ms` }}>
@@ -276,7 +276,7 @@ export function SplitTitle({ k, d, className = "", as: Tag = "h2" }: { k?: strin
   return (
     <Tag className={`mx-title ${className}`}>
       {edit ? <T k={k} d={d} /> : words.map((w, n) => (
-        <span key={n} className="svx-word"><span style={{ ["--w" as string]: n }}>{w}</span></span>
+        <span key={n} className="svx-word"><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
       ))}
     </Tag>
   );
@@ -298,7 +298,7 @@ function WhoHead({ prefix }: { prefix: string }) {
       <span className={`${prefix}-kicker`}><span className={`${prefix}-kicker-dot`} /><T k="aud.kicker" d="Who We Work With" line /></span>
       <h2 className={`${prefix}-title`}>
         {edit ? <T k="aud.title" d="Developers, Main Contractors, Consultants & Project Owners" /> : words.map((w, n) => (
-          <span key={n} className={`${prefix}-word${n >= words.length - 2 ? ` ${prefix}-word-gold` : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>
+          <span key={n} className={`${prefix}-word${n >= words.length - 2 ? ` ${prefix}-word-gold` : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
         ))}
       </h2>
       <p className={`${prefix}-lead`}><T k="aud.lead" d="Our multidisciplinary capabilities deliver efficient, reliable and compliant building services across residential, commercial, hospitality, healthcare, heritage and industrial developments." /></p>
@@ -525,7 +525,7 @@ export function Process() {
           <span className="prx-kicker"><span className="prx-kicker-dot" /><T k="prc.kicker" d="Our Work Process" line /></span>
           <h2 className="prx-title">
             {edit ? <T k="prc.title" d="Full Project Lifecycle Delivery" /> : words.map((w, n) => (
-              <span key={n} className={`prx-word${n >= words.length - 2 ? " prx-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>
+              <span key={n} className={`prx-word${n >= words.length - 2 ? " prx-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
             ))}
           </h2>
           <p className="prx-lead"><T k="prc.lead" d="From concept design, 3D/BIM coordination and authority approvals through procurement, installation, testing, commissioning, handover and ongoing maintenance." /></p>
@@ -616,7 +616,7 @@ export function Faq() {
           <span className="fqc-kicker"><span className="fqc-kicker-dot" /><T k="faq.kicker" d="FAQ" line /></span>
           <h2 className="fqc-title">
             {edit ? <T k="faq.title" d="Frequently Asked Questions" /> : words.map((w, n) => (
-              <span key={n} className={`fqc-word${n >= words.length - 1 ? " fqc-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>
+              <span key={n} className={`fqc-word${n >= words.length - 1 ? " fqc-word-gold" : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
             ))}
           </h2>
           <p className="fqc-lead"><T k="faq.lead" d="Quick answers about our services, experience and how to request a quotation." /></p>

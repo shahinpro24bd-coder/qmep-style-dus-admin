@@ -44,7 +44,7 @@ export const selectedProjects: PortfolioProject[] = [
     location: "Dubai, UAE",
     icon: "fa-hospital",
     image: dubaiHospitalAsset.url,
-    contractor: "QMEP Electromechanical Works LLC",
+    contractor: "QMEP Electromechanical and Interior Works LLC",
     overview:
       "Construction of a dedicated Oncology Center at Dubai Hospital, requiring coordinated electromechanical installations to meet the functional, technical and operational standards of a specialized healthcare facility.",
     scope: [
@@ -69,7 +69,7 @@ export const selectedProjects: PortfolioProject[] = [
     location: "Al Shindagha, Dubai, UAE",
     icon: "fa-landmark",
     image: heritageVillageAsset.url,
-    contractor: "QMEP Electromechanical Works LLC",
+    contractor: "QMEP Electromechanical and Interior Works LLC",
     overview:
       "Construction and renovation works at Dubai Heritage Village in historic Al Shindagha, integrating modern building services while respecting the Emirate's cultural and architectural heritage.",
     scope: [
@@ -94,7 +94,7 @@ export const selectedProjects: PortfolioProject[] = [
     location: "Al Lehbab, Dubai, UAE",
     icon: "fa-home",
     image: alLehbabVillasAsset.url,
-    contractor: "QMEP Electromechanical Works LLC",
+    contractor: "QMEP Electromechanical and Interior Works LLC",
     overview:
       "Complete electromechanical and specialist building services for 15 modern residential villas in Al Lehbab, Dubai, delivered for occupant comfort, safety and operational reliability.",
     scope: [
@@ -117,7 +117,7 @@ export const selectedProjects: PortfolioProject[] = [
     location: "Al Warqa, Dubai, UAE",
     icon: "fa-building",
     image: alWarqaG9Asset.url,
-    contractor: "QMEP Electromechanical Works LLC",
+    contractor: "QMEP Electromechanical and Interior Works LLC",
     overview:
       "Execution and coordination of complete mechanical, electrical and plumbing installations for a G+9 residential building comprising ground floor and nine upper floors in Al Warqa, Dubai.",
     scope: [

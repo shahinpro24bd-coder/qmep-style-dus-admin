@@ -37,9 +37,8 @@ export function Topbar() {
             <a className="btn btn-sm-square btn-outline-body me-1" href={company.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp">
               <i className="fab fa-whatsapp"></i>
             </a>
-            <a className="btn btn-sm-square btn-outline-body me-1" href="#" aria-label="Facebook"><i className="fab fa-facebook-f"></i></a>
-            <a className="btn btn-sm-square btn-outline-body me-1" href="#" aria-label="LinkedIn"><i className="fab fa-linkedin-in"></i></a>
-            <a className="btn btn-sm-square btn-outline-body me-0" href="#" aria-label="Instagram"><i className="fab fa-instagram"></i></a>
+            <a className="btn btn-sm-square btn-outline-body me-1" href={company.facebookHref} target="_blank" rel="noreferrer" aria-label="Facebook"><i className="fab fa-facebook-f"></i></a>
+            <a className="btn btn-sm-square btn-outline-body me-0" href={company.youtubeHref} target="_blank" rel="noreferrer" aria-label="YouTube"><i className="fab fa-youtube"></i></a>
           </div>
         </div>
       </div>
@@ -299,9 +298,8 @@ export function Footer() {
             <div className="d-flex pt-2">
               {[
                 { href: company.whatsappHref, icon: "fa-whatsapp", label: "WhatsApp", ext: true },
-                { href: "#", icon: "fa-facebook-f", label: "Facebook" },
-                { href: "#", icon: "fa-instagram", label: "Instagram" },
-                { href: "#", icon: "fa-linkedin-in", label: "LinkedIn" },
+                { href: company.facebookHref, icon: "fa-facebook-f", label: "Facebook", ext: true },
+                { href: company.youtubeHref, icon: "fa-youtube", label: "YouTube", ext: true },
               ].map((x) => (
                 <span key={x.label} className="me-1">
                   <a className="btn btn-square btn-outline-body" href={x.href} target={x.ext ? "_blank" : undefined} rel={x.ext ? "noreferrer" : undefined} aria-label={x.label}><i className={`fab ${x.icon}`}></i></a>

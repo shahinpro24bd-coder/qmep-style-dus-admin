@@ -117,6 +117,9 @@ export const uploadQuoteAttachment = createServerFn({ method: "POST" })
     const head = String.fromCharCode(...bytes.slice(0, 4));
     if (data.ext === "pdf" && head !== "%PDF") throw new Error("That file is not a valid PDF");
     if (data.ext === "xlsx" && !head.startsWith("PK")) throw new Error("That file is not a valid Excel file");
+    if (data.ext === "xls" && !(bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0)) throw new Error("That file is not a valid Excel file");
+    if (data.ext === "dwg" && !head.startsWith("AC10")) throw new Error("That file is not a valid DWG drawing");
+    if (data.ext === "csv" && bytes.slice(0, 4096).includes(0)) throw new Error("That file is not a valid CSV file");
     const safe = data.file.name.replace(/[^A-Za-z0-9._-]/g, "-").slice(-80);
     const path = `quote-uploads/${crypto.randomUUID()}-${safe}`;
     const db = await admin();

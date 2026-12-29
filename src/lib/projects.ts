@@ -181,9 +181,4 @@ export const selectedProjects: PortfolioProject[] = [
 // already loaded + idle pre-decoded before scrolling to Projects, so no
 // navy placeholder / late pop on fast scroll. Featured = home tab order.
 export const projectImageUrls: string[] = selectedProjects.map((p) => p.image);
-export const featuredProjectImageUrls: string[] = [
-  selectedProjects[0]!.image,
-  selectedProjects[1]!.image,
-  selectedProjects[2]!.image,
-  selectedProjects[5]!.image,
-];
+export const featuredProjectImageUrls: string[] = selectedProjects.map((p) => p.image);

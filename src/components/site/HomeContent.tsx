@@ -5,7 +5,7 @@ import heritageVillageAsset from "@/assets/project-heritage-village.webp.asset.j
 import alWarqaAsset from "@/assets/project-al-warqa-g9.webp.asset.json";
 import sushiWamaAsset from "@/assets/project-sushiwama.webp.asset.json";
 import { selectedProjects } from "@/lib/projects";
-import { CtaBanner, Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle, WhoWeServe, WhyUs, useInView, REVEAL_MARGIN } from "@/components/site/Sections";
+import { Faq, Kicker, Process, QuoteSection, ServicesGrid, SplitTitle, WhoWeServe, WhyUs, useInView, REVEAL_MARGIN } from "@/components/site/Sections";
 // PERMANENT HERO VIDEO LOCK (Shahin, 2026-12-23): the made worker/gauge
 // background video below is the exact hero video Shahin confirmed
 // ("Hya eitai, background e always play koro" + "Make Sure next time
@@ -44,12 +44,8 @@ import { T, Img, useEditable } from "@/lib/editable";
 const aboutTitle = "Turnkey MEP Delivery, From Design to AMC.";
 
 // Featured projects from QMEP Pre-Qualification Document (with real profile photography).
-const featuredProjects = [
-  selectedProjects[0]!,
-  selectedProjects[1]!,
-  selectedProjects[2]!,
-  selectedProjects[5]!,
-];
+// All six selected projects, in portfolio order (01-06) — no numbering gap.
+const featuredProjects = selectedProjects;
 
 const audiences = [
   {
@@ -318,14 +314,20 @@ export function HomeContent() {
                         <li key={j} style={{ ["--d" as string]: `${380 + j * 110}ms` }}><span className="pjx-tick" aria-hidden="true"><i className="fa fa-check"></i></span><span><T k={`home.proj.${tab}.scope.${j}`} d={it} /></span></li>
                       ))}
                     </ul>
-                    <Link to="/projects" className="abm-btn abm-btn-primary" style={{ ["--d" as string]: "650ms" }}>
-                      <span><T k="home.proj.btn" d="View Full Project Portfolio" line /></span>
+                    <Link to="/projects/$slug" params={{ slug: cur.id }} className="abm-btn abm-btn-primary" style={{ ["--d" as string]: "650ms" }}>
+                      <span><T k="home.proj.btn" d="View This Project" line /></span>
                       <span className="abm-btn-ico" aria-hidden="true"><i className="fa fa-arrow-right"></i></span>
                     </Link>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+          <div className="pjx-proof" aria-label="Authority compliance process">
+            <strong><T k="home.proj.proofTitle" d="Approvals & inspections we coordinate" line /></strong>
+            {["Technical submissions & BIM coordination", "Authority inspections & clearances", "TAB, testing & commissioning", "Handover documentation"].map((x, j) => (
+              <span key={x}><i className="fa fa-check" aria-hidden="true"></i><T k={`home.proj.proof${j}`} d={x} line /></span>
+            ))}
           </div>
         </div>
       </section>
@@ -335,7 +337,6 @@ export function HomeContent() {
 
 
       <Process />
-      <CtaBanner k="home.cta" kicker="Our Commitment" title="Together, Committed to Quality in Everything We Do." text="We deliver integrated engineering, MEP and interior solutions through quality workmanship, technical excellence, efficient project execution and dependable after-sales support across the UAE." button="Get In Touch" />
       <QuoteSection />
       <Faq />
     </>

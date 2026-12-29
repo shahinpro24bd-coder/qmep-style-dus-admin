@@ -57,3 +57,36 @@ describe("qmep.ae review fixes round 2", () => {
     expect(fn).toContain("quote-uploads/");
   });
 });
+
+describe("qmep.ae review fixes round 3 (Gemini 7.9)", () => {
+  it("home projects show all six in order, no 03 to 06 numbering gap", () => {
+    const home = read("src/components/site/HomeContent.tsx");
+    expect(home).toContain("const featuredProjects = selectedProjects;");
+    expect(home).not.toContain("selectedProjects[5]!");
+    expect(home).toContain('to="/projects/$slug"');
+    const codes = [...read("src/lib/projects.ts").matchAll(/code: "(\d+)"/g)].map((m) => m[1]);
+    expect(codes).toEqual(["01", "02", "03", "04", "05", "06"]);
+  });
+  it("authority proof strip is honest process wording, no invented approvals", () => {
+    const home = read("src/components/site/HomeContent.tsx");
+    expect(home).toContain("Approvals & inspections we coordinate");
+    expect(home).not.toMatch(/DEWA approved|Civil Defence approved|ISO certified/i);
+  });
+  it("service summaries are specific, not one repeated lifecycle phrase", () => {
+    const site = read("src/lib/site.ts");
+    expect(site.match(/Design, supply/g) ?? []).toHaveLength(0);
+    expect(site).toContain("verified by TAB");
+    expect(site).toContain("central battery backup");
+  });
+  it("no duplicate CTA banner on home above quote section and footer", () => {
+    expect(read("src/components/site/HomeContent.tsx")).not.toContain("CtaBanner");
+  });
+  it("BOQ upload magic-checks every accepted type server-side", () => {
+    const fn = read("src/lib/admin.functions.ts");
+    for (const s of ["%PDF", "0xd0", "AC10", "10 * 1024 * 1024"]) expect(fn).toContain(s);
+  });
+  it("canonicals point to production qmep.ae and public pages are not noindex", () => {
+    expect(read("src/routes/index.tsx")).toContain('rel: "canonical", href: "https://www.qmep.ae/"');
+    expect(read("src/routes/index.tsx")).not.toContain("noindex");
+  });
+});

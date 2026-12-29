@@ -93,9 +93,6 @@ export function ServicesGrid() {
         <div className="svc3-track">
           {[...names, ...names].map((n, j) => <span key={j}>{n}<i className="fa fa-asterisk"></i></span>)}
         </div>
-        <div className="svc3-track svc3-track-rev">
-          {[...names, ...names].map((n, j) => <span key={j}>{n}<i className="fa fa-asterisk"></i></span>)}
-        </div>
       </div>
     </section>
   );

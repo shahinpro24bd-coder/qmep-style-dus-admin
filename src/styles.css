@@ -6368,6 +6368,17 @@ section.svc3, .svc3 img, .svd-media img { content-visibility: visible !important
   .qn, .m-wa { transform: translateZ(0); }
 }
 
+/* Round 3 (Gemini 7.9 review): honest authority-compliance proof strip
+   under Selected Projects; same navy/gold language, no new design. */
+.pjx-proof { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: 2rem; padding: 1rem 1.25rem; border-radius: 18px; background: color-mix(in oklab, var(--primary) 8%, transparent); border: 1px solid color-mix(in oklab, var(--primary) 22%, transparent); }
+.pjx-proof strong { font-family: "Plus Jakarta Sans", "Open Sans", sans-serif; font-weight: 800; color: var(--dark); }
+.pjx-proof span { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; color: var(--dark); }
+.pjx-proof span i { color: var(--brand-gold, #c9a227); font-size: .8em; }
+@media (max-width: 767px) {
+  .pjx-proof { flex-direction: column; align-items: flex-start; gap: .5rem; padding: .9rem 1rem; }
+  .pjx-tabs { gap: .5rem; }
+}
+
 /* ===== Netflix-style instant scroll (Shahin approved 2026-12-24) =====
    Netflix comparison: sections pre-painted, no reveal waiting state.
    QMEP desktop scroll left full viewports blank (About/Services/Why/
@@ -6437,3 +6448,4 @@ section, img, .band, footer { content-visibility: visible !important; contain-in
 .qn-profile { display: none; align-items: center; gap: .45rem; font-family: "Plus Jakarta Sans", "Open Sans", sans-serif; font-weight: 700; font-size: .85rem; color: var(--dark); text-decoration: none; white-space: nowrap; }
 .qn-profile:hover { color: var(--primary); }
 @media (min-width: 1200px) { .qn-profile { display: inline-flex; } }
+

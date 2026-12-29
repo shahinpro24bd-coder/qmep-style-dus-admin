@@ -96,3 +96,42 @@ export const adminUpload = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     return { path: data.name };
   });
+
+/** Public quote attachment (drawings / BOQ). Stored in the private
+ * site-media bucket under quote-uploads/ with a random name; the public
+ * media route only serves uploads/ images, so attachments are never public.
+ * Admin downloads via a short-lived signed URL (quoteAttachmentUrl). */
+const QUOTE_FILE_EXTS = ["pdf", "xls", "xlsx", "csv", "dwg"] as const;
+export const uploadQuoteAttachment = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => {
+    if (!(d instanceof FormData)) throw new Error("Invalid upload");
+    const file = d.get("file");
+    if (!(file instanceof File) || file.size === 0) throw new Error("No file selected");
+    if (file.size > 10 * 1024 * 1024) throw new Error("File must be 10MB or smaller");
+    const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+    if (!(QUOTE_FILE_EXTS as readonly string[]).includes(ext)) throw new Error("Only PDF, Excel, CSV or DWG files are accepted");
+    return { file, ext };
+  })
+  .handler(async ({ data }) => {
+    const bytes = new Uint8Array(await data.file.arrayBuffer());
+    const head = String.fromCharCode(...bytes.slice(0, 4));
+    if (data.ext === "pdf" && head !== "%PDF") throw new Error("That file is not a valid PDF");
+    if (data.ext === "xlsx" && !head.startsWith("PK")) throw new Error("That file is not a valid Excel file");
+    const safe = data.file.name.replace(/[^A-Za-z0-9._-]/g, "-").slice(-80);
+    const path = `quote-uploads/${crypto.randomUUID()}-${safe}`;
+    const db = await admin();
+    const { error } = await db.storage.from("site-media").upload(path, bytes, { contentType: data.file.type || "application/octet-stream" });
+    if (error) throw new Error("Upload failed. Please send the file on WhatsApp instead.");
+    return { path };
+  });
+
+export const quoteAttachmentUrl = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => z.object({ path: z.string().regex(/^quote-uploads\/[A-Za-z0-9._-]+$/) }).parse(d))
+  .handler(async ({ data }) => {
+    const { requireAdmin } = await import("./admin-auth.server");
+    await requireAdmin();
+    const db = await admin();
+    const { data: signed, error } = await db.storage.from("site-media").createSignedUrl(data.path, 300);
+    if (error || !signed?.signedUrl) return { url: null };
+    return { url: signed.signedUrl as string };
+  });

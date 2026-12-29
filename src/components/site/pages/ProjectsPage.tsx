@@ -58,9 +58,9 @@ export function ProjectsPage() {
                     {p.scope.slice(0, 4).map((it, j) => <span key={it}><T k={`projects.${p.id}.scope.${j}`} d={it} line /></span>)}
                     {p.scope.length > 4 && <span>+{p.scope.length - 4} more</span>}
                   </div>
-                  <button type="button" className="pj-link pj-link-btn" onClick={() => setActive(p)}>
+                  <Link to="/projects/$slug" params={{ slug: p.id }} className="pj-link">
                     <T k="projects.link" d="View Full Project Scope" line /> <i className="fa fa-long-arrow-alt-right"></i>
-                  </button>
+                  </Link>
                 </div>
               </article>
             ))}
@@ -91,7 +91,8 @@ export function ProjectsPage() {
                 {active.scope.map((item) => <li key={item}><i className="fa fa-check text-primary me-2"></i>{item}</li>)}
               </ul>
               <div className="d-flex flex-wrap gap-2 mt-4">
-                <Link to="/contact" className="btn btn-primary px-4 py-2" onClick={() => setActive(null)}>Request Similar Project Quote</Link>
+                <Link to="/projects/$slug" params={{ slug: active.id }} className="btn btn-primary px-4 py-2" onClick={() => setActive(null)}>Open Project Page</Link>
+                <Link to="/contact" className="btn btn-outline-primary px-4 py-2" onClick={() => setActive(null)}>Request Similar Project Quote</Link>
                 <button type="button" className="btn btn-outline-secondary px-4 py-2" onClick={() => setActive(null)}>Close</button>
               </div>
             </div>

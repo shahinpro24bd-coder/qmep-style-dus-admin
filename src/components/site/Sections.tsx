@@ -684,10 +684,24 @@ export function QuoteForm() {
     const f = new FormData(e.currentTarget);
     const v = (k: string) => String(f.get(k) ?? "").trim();
     setBusy(true); setErr("");
+    let details = v("details");
+    const attachment = f.get("attachment");
+    if (attachment instanceof File && attachment.size > 0) {
+      try {
+        const { uploadQuoteAttachment } = await import("@/lib/admin.functions");
+        const fd = new FormData(); fd.set("file", attachment);
+        const { path } = await uploadQuoteAttachment({ data: fd });
+        details += `\n\nAttachment (drawings/BOQ): ${path}`;
+      } catch (e) {
+        setBusy(false);
+        setErr(e instanceof Error ? e.message : "Attachment upload failed. Please remove the file or send it on WhatsApp.");
+        return;
+      }
+    }
     const { supabase } = await import("@/integrations/supabase/client");
     const { error } = await supabase.from("quote_requests").insert({
       name: v("name"), company: v("company") || null, phone: v("phone"), email: v("email") || null,
-      location: v("location"), service: v("service"), property_type: v("property_type") || null, details: v("details"),
+      location: v("location"), service: v("service"), property_type: v("property_type") || null, details,
     });
     setBusy(false);
     if (error) setErr("Sorry, we couldn't send your request. Please try again or call us.");
@@ -725,6 +739,10 @@ export function QuoteForm() {
         </select>
       </div>
       <div className="col-12"><textarea name="details" required maxLength={3000} className="form-control" rows={5} placeholder="Project Details"></textarea></div>
+      <div className="col-12">
+        <label className="form-label small mb-1" htmlFor="quote-attachment">Drawings / BOQ (optional, PDF, Excel, CSV or DWG, max 10MB)</label>
+        <input id="quote-attachment" name="attachment" type="file" className="form-control" accept=".pdf,.xls,.xlsx,.csv,.dwg" />
+      </div>
       {err && <div className="col-12 text-danger">{err}</div>}
       <div className="col-12"><button className="btn btn-primary w-100 py-3" type="submit" disabled={busy}>{busy ? "Sending…" : <T k="form.button" d="Request a Quotation" line />}</button></div>
     </form>

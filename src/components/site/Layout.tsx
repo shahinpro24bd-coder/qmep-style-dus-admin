@@ -169,6 +169,9 @@ export function Navbar() {
               <span className="qn-call-icon"><i className="fa fa-phone-alt"></i></span>
               <span className="qn-call-text"><small>Call Us</small><strong>{company.phone}</strong></span>
             </a>
+            <a href="/api/public/company-profile" className="qn-profile" download>
+              <i className="fa fa-file-download"></i><span>Company Profile</span>
+            </a>
             <Link to="/contact" className="qn-cta">
               <span>Get a Quote</span><i className="fa fa-arrow-right"></i>
             </Link>
@@ -192,6 +195,7 @@ export function Navbar() {
             <div className="qn-drawer-foot">
               <a href={company.phoneHref} className="qn-cta" tabIndex={open ? 0 : -1}><i className="fa fa-phone-alt"></i><span>{company.phone}</span></a>
               <a href={company.whatsappHref} target="_blank" rel="noreferrer" className="qn-drawer-wa" tabIndex={open ? 0 : -1}><i className="fab fa-whatsapp"></i> WhatsApp</a>
+              <a href="/api/public/company-profile" className="qn-drawer-wa" download tabIndex={open ? 0 : -1}><i className="fa fa-file-download"></i> Company Profile PDF</a>
             </div>
           </div>
         </div>

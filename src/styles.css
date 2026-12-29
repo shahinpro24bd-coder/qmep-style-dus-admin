@@ -6432,3 +6432,8 @@ section, img, .band, footer { content-visibility: visible !important; contain-in
 }
 /* Inner-page titles use the hero heading font (Plus Jakarta Sans). */
 .phx-title { font-family: "Plus Jakarta Sans", "Open Sans", sans-serif; font-weight: 800; letter-spacing: -.02em; }
+
+/* Company Profile download in header (review fix): ghost button beside CTA. */
+.qn-profile { display: none; align-items: center; gap: .45rem; font-family: "Plus Jakarta Sans", "Open Sans", sans-serif; font-weight: 700; font-size: .85rem; color: var(--dark); text-decoration: none; white-space: nowrap; }
+.qn-profile:hover { color: var(--primary); }
+@media (min-width: 1200px) { .qn-profile { display: inline-flex; } }

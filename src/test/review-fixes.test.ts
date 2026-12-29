@@ -36,3 +36,24 @@ describe("qmep.ae review fixes", () => {
     expect(css).toContain(".qm-chat-toggle { bottom: 156px !important;");
   });
 });
+
+describe("qmep.ae review fixes round 2", () => {
+  it("every selected project has its own page route", () => {
+    expect(read("src/routes/projects_.$slug.tsx")).toContain("selectedProjects.find");
+    expect(read("src/components/site/pages/ProjectsPage.tsx")).toContain('to="/projects/$slug"');
+    expect(read("src/lib/projects.ts").match(/id: "/g)?.length).toBe(6);
+  });
+  it("company profile PDF download in header, generated from site content", () => {
+    expect(read("src/components/site/Layout.tsx")).toContain("/api/public/company-profile");
+    const pdf = read("src/lib/company-profile-pdf.ts");
+    expect(pdf).toContain("selectedProjects");
+    expect(pdf).not.toMatch(/ISO 9001|DEWA approved|Civil Defence approved/i);
+  });
+  it("quote form accepts drawings/BOQ with type and size limits", () => {
+    expect(read("src/components/site/Sections.tsx")).toContain('accept=".pdf,.xls,.xlsx,.csv,.dwg"');
+    const fn = read("src/lib/admin.functions.ts");
+    expect(fn).toContain("uploadQuoteAttachment");
+    expect(fn).toContain("10 * 1024 * 1024");
+    expect(fn).toContain("quote-uploads/");
+  });
+});

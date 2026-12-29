@@ -18,7 +18,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
         <div className="container">
           <div className="row g-5">
             <div className="col-lg-7">
-              <span className="svx-kicker"><span className="svx-kicker-dot" />{p.sector} · {p.location}</span>
+              <span className="svx-kicker"><span className="svx-kicker-dot" />Case Study · {p.sector} · {p.location}</span>
               <h2 className="display-5 mb-3">{p.title}</h2>
               <p className="lead"><T k={`projects.${p.id}.overview`} d={p.overview} /></p>
               <h3 className="mt-4">Scope of Works</h3>
@@ -33,12 +33,13 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
               </div>
             </div>
             <div className="col-lg-5">
-              <img src={p.image} alt={p.title} className="img-fluid rounded shadow-sm mb-3" width={1000} height={625} />
-              {p.galleryImage && <img src={p.galleryImage} alt={`${p.title} — site execution`} className="img-fluid rounded shadow-sm mb-3" loading="lazy" />}
+              <img src={p.image} alt={p.title} className="img-fluid rounded shadow-sm mb-3" width={1000} height={625} decoding="async" />
+              {p.galleryImage && <img src={p.galleryImage} alt={`${p.title} — site execution`} className="img-fluid rounded shadow-sm mb-3" width={1000} height={625} loading="lazy" decoding="async" />}
               <dl className="pjm-facts">
                 <div><dt>Sector</dt><dd>{p.sector}</dd></div>
                 <div><dt>Location</dt><dd>{p.location}</dd></div>
                 {p.projectType && <div><dt>Project Type</dt><dd>{p.projectType}</dd></div>}
+                <div><dt>Scope Items Delivered</dt><dd>{p.scope.length} scope items</dd></div>
                 <div><dt>MEP / Fit-Out Contractor</dt><dd>{p.contractor}</dd></div>
               </dl>
             </div>

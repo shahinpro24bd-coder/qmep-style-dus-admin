@@ -138,3 +138,38 @@ describe("qmep.ae emblem years badge", () => {
     expect(home).not.toContain('d="20"');
   });
 });
+
+describe("qmep.ae review fixes round 5", () => {
+  it("counter can never render negative or odd huge values", () => {
+    const home = read("src/components/site/HomeContent.tsx");
+    expect(home).toContain("badgeParsed >= 1 && badgeParsed <= 99");
+    expect(home).toContain("Math.min(1, Math.max(0, (t - t0) / 1600))");
+    expect(home).toContain("Math.min(badgeTarget, Math.max(0,");
+  });
+  it("social icons are only Facebook, YouTube and WhatsApp", () => {
+    const layout = read("src/components/site/Layout.tsx");
+    expect(layout).not.toMatch(/fa-linkedin|fa-instagram|fa-twitter|fa-x-twitter/i);
+    expect(layout).toContain("fa-facebook-f");
+    expect(layout).toContain("fa-youtube");
+    expect(layout).toContain("fa-whatsapp");
+  });
+  it("WhatsApp links carry a prefilled inquiry message", () => {
+    const site = read("src/lib/site.ts");
+    expect(site).toContain("wa.me/971585933214?text=Hi%20QMEP");
+    expect(site).toContain("whatsappAmcHref");
+    expect(site).toContain("whatsappCareersHref");
+  });
+  it("quote, AMC and careers leads are saved separately", () => {
+    const sections = read("src/components/site/Sections.tsx");
+    expect(sections).toContain('"[AMC Inquiry]"');
+    expect(sections).toContain("AMC Inquiry — ${v(\"service\")}");
+    expect(read("src/components/site/pages/AmcPage.tsx")).toContain('<QuoteForm variant="amc" />');
+    const careers = read("src/components/site/pages/CareersPage.tsx");
+    expect(careers).toContain('property_type: "Career Application"');
+    expect(careers).toContain("company.whatsappCareersHref");
+  });
+  it("company profile PDF is one click in header, drawer and footer", () => {
+    const layout = read("src/components/site/Layout.tsx");
+    expect(layout.match(/\/api\/public\/company-profile/g)?.length).toBeGreaterThanOrEqual(3);
+  });
+});

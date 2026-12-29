@@ -31,7 +31,7 @@ const openings = [
 const hrLines = [
   { k: "careers.l1", icon: "fa-envelope-open", label: "Send Your CV", value: company.email, href: `mailto:${company.email}?subject=Career%20Application%20-%20QMEP` },
   { k: "careers.l2", icon: "fa-phone-alt", label: "Dubai Office", value: company.phone, href: company.phoneHref },
-  { k: "careers.l3", icon: "fa-whatsapp", brand: true, label: "Mobile / WhatsApp", value: company.mobile, href: company.whatsappHref },
+  { k: "careers.l3", icon: "fa-whatsapp", brand: true, label: "Mobile / WhatsApp", value: company.mobile, href: company.whatsappCareersHref },
   { k: "careers.l4", icon: "fa-map-marker-alt", label: "Work Location", value: company.address },
 ];
 

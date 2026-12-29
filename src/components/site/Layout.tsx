@@ -311,6 +311,7 @@ export function Footer() {
                 </span>
               ))}
             </div>
+            <a href="/api/public/company-profile" download className="btn ft-ghost py-2 px-3 ft-btn mt-3"><i className="fa fa-file-download me-2"></i>Company Profile (PDF)</a>
           </div>
           <div className="col-lg-3 col-md-6 ft-in" style={dl(100)}>
             <h3 className="text-light mb-4 ft-h" style={dl(100)}><T k="footer.svcTitle" d="Our Services" line /></h3>

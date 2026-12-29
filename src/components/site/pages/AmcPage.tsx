@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import amcImgAsset from "@/assets/service-amc.webp.asset.json";
 import { PageHeader, SectionTitle } from "@/components/site/Layout";
-import { CtaBanner } from "@/components/site/Sections";
+import { CtaBanner, QuoteForm } from "@/components/site/Sections";
+import { company } from "@/lib/site";
 import { Reveal, dl } from "@/components/site/Reveal";
 import { T } from "@/lib/editable";
 
@@ -34,12 +34,19 @@ export function AmcPage() {
                     {p.items.map((it, j) => (
                       <p key={it} className="text-start rx-left" style={dl(800 + i * 150 + j * 70)}><i className="fa fa-check text-primary me-3"></i><T k={`amc.plan.${i}.item.${j}`} d={it} /></p>
                     ))}
-                    <Link to="/contact" className="btn btn-primary py-3 px-5 mt-3 rx-btn"><T k={`amc.plan.${i}.btn`} d="Get an AMC Quote" line /></Link>
+                    <a href="#amc-inquiry" className="btn btn-primary py-3 px-5 mt-3 rx-btn"><T k={`amc.plan.${i}.btn`} d="Get an AMC Quote" line /></a>
                   </div>
                 </div>
               </div>
             ))}
           </div>
+        </div>
+      </Reveal>
+      <Reveal as="div" className="band py-5" >
+        <div className="container" id="amc-inquiry">
+          <SectionTitle k="amc.form" kicker="AMC Inquiry" title="Request Your AMC Proposal" />
+          <p className="text-center mx-auto mb-4" style={{ maxWidth: 800 }}>This form goes to our maintenance team as an AMC inquiry — separate from project quotations and career applications. Prefer WhatsApp? <a href={company.whatsappAmcHref} target="_blank" rel="noreferrer">Chat with our AMC team</a>.</p>
+          <div className="mx-auto" style={{ maxWidth: 860 }}><QuoteForm variant="amc" /></div>
         </div>
       </Reveal>
       <CtaBanner k="amc.cta" kicker="Dependable After-Sales Support" title="Request a Tailored AMC or O&M Proposal" text="Contact QMEP Electromechanical and Interior Works LLC for a maintenance programme tailored to your building systems, equipment and operational requirements." button="Get an AMC Quote" />

@@ -2008,6 +2008,10 @@ small, .small { color: #5A6472; }
 .abx-emblem { position: absolute; left: 0; bottom: 0; width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center;
   background: var(--about-paper); box-shadow: var(--about-shadow); }
 .abx-emblem img { width: 74%; height: auto; position: relative; z-index: 1; }
+.abx-emblem-text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .1rem; text-align: center; color: var(--abx-ink); font-family: var(--abx-sans); }
+.abx-emblem-text small { font-size: .68rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--about-gold-ink); }
+.abx-emblem-text strong { font-family: "Teko", sans-serif; font-weight: 600; font-size: 3.4rem; line-height: .9; letter-spacing: .01em; }
+@media (max-width: 767px) { .abx-emblem-text strong { font-size: 2.3rem; } .abx-emblem-text small { font-size: .55rem; } }
 .abx-emblem-ring { position: absolute; inset: -10px; border-radius: 50%; border: 1px dashed color-mix(in oklab, var(--brand-gold-light) 70%, transparent); animation: abxSpin 24s linear infinite; }
 .abx-chip { position: absolute; right: 1rem; bottom: 5rem; display: inline-flex; align-items: center; gap: .75rem; padding: .8rem 1.1rem .8rem .8rem; border-radius: 6px;
   background: var(--abx-ink); border: 1px solid color-mix(in oklab, var(--about-paper) 22%, transparent); box-shadow: var(--about-shadow); }

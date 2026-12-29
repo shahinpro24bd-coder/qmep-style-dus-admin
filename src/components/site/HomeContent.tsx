@@ -30,7 +30,6 @@ import aboutPosterAsset from "@/assets/about-electromechanical-whole-enhanced-po
 import legacyAboutVideo from "@/assets/legacy/about-electromechanical.mp4.asset.json";
 import legacyAboutPoster from "@/assets/legacy/about-electromechanical-poster.webp.asset.json";
 import { SiteVideo } from "@/components/site/SiteVideo";
-import emblemAsset from "@/assets/qmep-20-years-emblem.png.asset.json";
 import { Qi, type QiName } from "@/components/site/Icons";
 
 /** A saved admin value that is just an old built-in file counts as "not customised". */
@@ -125,9 +124,17 @@ export function HomeContent() {
     return () => { io?.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
   }, []);
   // Core-services count (6) counts up once the About stats are on screen.
-  // (Was a "20+ Years of Excellence" claim; established 2007 is shown as
+  // (Established 2007 is shown as
   // "Since 2007 / nearly 20 years" until the 20th anniversary.)
-  const badgeRaw = get("home.about.badgeNum", "6");
+  // Stale CMS guard: an old saved "20" / "Years of Excellence" badge must
+  // never resurface — established 2007 is "nearly 20 years", not 20+.
+  const badgeSaved = get("home.about.badgeNum", "6");
+  const badgeRaw = /^20\+?$/.test(badgeSaved.trim()) ? "6" : badgeSaved;
+  const badgeLbl1Saved = get("home.about.badge1", "Core MEP");
+  const badgeLbl2Saved = get("home.about.badge2", "Services");
+  const badgeStaleYears = /year|excellence/i.test(`${badgeLbl1Saved} ${badgeLbl2Saved}`);
+  const badgeLbl1 = badgeStaleYears ? "Core MEP" : badgeLbl1Saved;
+  const badgeLbl2 = badgeStaleYears ? "Services" : badgeLbl2Saved;
   const badgeTarget = /^\d+$/.test(badgeRaw.trim()) ? parseInt(badgeRaw, 10) : null;
   const hudRef = useRef<HTMLDivElement>(null);
   const [badgeCount, setBadgeCount] = useState<number | null>(null);
@@ -233,7 +240,7 @@ export function HomeContent() {
               <p className="abx-lead rv" style={{ ["--d" as string]: "300ms" }}><T k="home.about.lead" d="QMEP Electromechanical and Interior Works LLC is a professional electromechanical contracting company in the United Arab Emirates, with nearly 20 years of industry experience in delivering comprehensive Mechanical, Electrical and Plumbing (MEP) solutions for construction and development projects." /></p>
               <p className="abx-text rv" style={{ ["--d" as string]: "380ms" }}><T k="home.about.text" d="Established in 2007, QMEP provides integrated, turnkey MEP services covering the entire project lifecycle – from concept design, engineering and technical coordination through procurement, installation, testing, commissioning, handover and maintenance." /></p>
               <div className="abx-stats rv" style={{ ["--d" as string]: "460ms" }} ref={hudRef}>
-                <div className="abx-stat"><span className="abx-stat-num">{badgeCount !== null ? badgeCount : <T k="home.about.badgeNum" d="6" line />}</span><span className="abx-stat-lbl"><T k="home.about.badge1" d="Core MEP" line /> <T k="home.about.badge2" d="Services" line /></span></div>
+                <div className="abx-stat"><span className="abx-stat-num">{badgeCount !== null ? badgeCount : edit ? <T k="home.about.badgeNum" d="6" line /> : badgeRaw}</span><span className="abx-stat-lbl">{edit ? <><T k="home.about.badge1" d="Core MEP" line /> <T k="home.about.badge2" d="Services" line /></> : <>{badgeLbl1} {badgeLbl2}</>}</span></div>
                 <div className="abx-stat"><span className="abx-stat-num">2007</span><span className="abx-stat-lbl">Established in the UAE</span></div>
                 <div className="abx-stat"><span className="abx-stat-num">360<sup>°</sup></span><span className="abx-stat-lbl">Turnkey MEP lifecycle</span></div>
               </div>
@@ -252,9 +259,13 @@ export function HomeContent() {
                   <button type="button" className="cms-hero-pick" onClick={() => pick("home.about.img1")}><i className="fa fa-image me-2"></i>Change video poster</button>
                 )}
               </div>
-              <div className="abx-emblem rv" style={{ ["--d" as string]: "420ms" }} aria-hidden="true">
-                <span className="abx-emblem-ring" />
-                <img src={emblemAsset.url} alt="" width={120} height={120} loading="lazy" />
+              <div className="abx-emblem rv" style={{ ["--d" as string]: "420ms" }}>
+                <span className="abx-emblem-ring" aria-hidden="true" />
+                <span className="abx-emblem-text">
+                  <small>Since</small>
+                  <strong>2007</strong>
+                  <small>Dubai · UAE</small>
+                </span>
               </div>
               <div className="abx-chip rv" style={{ ["--d" as string]: "520ms" }}>
                 <span className="abx-chip-ico" aria-hidden="true"><i className="fa fa-bolt"></i></span>

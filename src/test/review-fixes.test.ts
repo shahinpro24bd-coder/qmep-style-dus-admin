@@ -122,3 +122,19 @@ describe("qmep.ae review fixes round 4 (Gemini 8.2)", () => {
     expect(sections).toContain("stored privately");
   });
 });
+
+describe("qmep.ae emblem years badge", () => {
+  it("20-years emblem image is gone; Since 2007 text badge instead", () => {
+    const home = read("src/components/site/HomeContent.tsx");
+    expect(home).not.toContain("qmep-20-years-emblem");
+    expect(home).not.toContain("emblemAsset");
+    expect(home).toContain("abx-emblem-text");
+    expect(home).toContain("<strong>2007</strong>");
+  });
+  it("stale CMS 20 / Years of Excellence badge cannot resurface", () => {
+    const home = read("src/components/site/HomeContent.tsx");
+    expect(home).toContain("badgeStaleYears");
+    expect(home).toContain('get("home.about.badgeNum", "6")');
+    expect(home).not.toContain('d="20"');
+  });
+});

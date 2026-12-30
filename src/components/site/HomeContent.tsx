@@ -146,7 +146,8 @@ export function HomeContent() {
     if (edit || badgeTarget === null || !el || typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const r = el.getBoundingClientRect();
     if (r.top < window.innerHeight && r.bottom > 0) return; // already visible: just show the number
-    setBadgeCount(0);
+    // Final value stays rendered until the count actually starts, so a
+    // missed/slow IntersectionObserver can never leave a stuck "0".
     let raf = 0;
     const io = new IntersectionObserver((es) => {
       if (!es.some((e) => e.isIntersecting)) return;
@@ -158,7 +159,7 @@ export function HomeContent() {
         if (k < 1) raf = requestAnimationFrame(tick); else setBadgeCount(null);
       };
       raf = requestAnimationFrame(tick);
-    }, { threshold: 0.6 });
+    }, { threshold: 0.25, rootMargin: "0px 0px 20% 0px" });
     io.observe(el);
     return () => { io.disconnect(); if (raf) cancelAnimationFrame(raf); };
   }, [edit, badgeTarget]);

@@ -250,7 +250,7 @@ export function WhyUs() {
                   </div>
                 </div>
                 <div className="wcx-sub-wrap wcx-rv" style={{ ["--d" as string]: "400ms" }}>
-                  <Img k="why.img2" d={whySub} className="wcx-sub" alt="QMEP engineers inspecting chilled water pipework on site" />
+                  <Img k="why.img2" d={whySub} loading="eager" className="wcx-sub" alt="QMEP engineers inspecting chilled water pipework on site" />
                 </div>
                 <a className="wcx-call wcx-rv" style={{ ["--d" as string]: "550ms" }} href={company.phoneHref}>
                   <span className="wcx-call-icon"><span className="wcx-call-pulse" aria-hidden="true" /><i className="fa fa-phone-alt"></i></span>
@@ -386,7 +386,7 @@ function WhoHex({ audiences }: { audiences: Audience[] }) {
               aria-pressed={active === i}
             >
               <span className="wwhx-photo">
-                <Img k={`aud.${i}.img`} d={item.img} className="wwhx-img" alt={item.title} />
+                <Img k={`aud.${i}.img`} d={item.img} loading="eager" className="wwhx-img" alt={item.title} />
                 <span className="wwhx-shine" aria-hidden="true" />
               </span>
               <span className="wwhx-label">

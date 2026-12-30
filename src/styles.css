@@ -6575,3 +6575,93 @@ p.section-title { margin-bottom: .5rem; }
 .qn-more.is-open .qn-panel { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
 .qn-more.is-open .qn-panel-item { opacity: 1; transform: none; }
 .qn-more.is-open .fa-chevron-down { transform: rotate(180deg); }
+
+/* Round 10 looks-wise: screenshot audit fixes (design/colour unchanged) */
+/* gold icon on gold background was invisible (global .fa gold rule) */
+.hx-btn-primary .fa,.hx-btn-primary .fab,.svc3-help-icon .fa,.wwhx-hex.is-active .fa,.prx-step.is-on .fa,.svc3-arrow .fa,.abx-chip-ico .fa{color:#071a38 !important}
+.qm-float-item .qm-float-wa{color:#128c4a !important}
+/* floating launcher covered footer copyright + drawer */
+footer{padding-bottom:96px}
+.qm-float{z-index:990}
+/* chat box crop on short screens / keyboard */
+.qm-chat-box{max-height:calc(100dvh - 110px) !important}
+.qm-chat-body{height:min(320px,45dvh) !important}
+/* project zoom invisible on touch/keyboard */
+@media(hover:none){.pj-zoom{transform:scale(1) rotate(-45deg)}}
+.pj-zoom:focus-visible{transform:scale(1) rotate(-45deg)}
+/* industries text keyboard-unreachable */
+.ind-card:focus-within .ind-text{max-height:160px;opacity:1;margin-top:.75rem}
+/* about marquee loop jump */
+.abx-marquee-track{gap:0}
+.abx-marquee-track span{padding-right:3.5rem}
+@media(prefers-reduced-motion:reduce){.abx-marquee-track{animation:none}}
+/* FAQ avatar logo was cropped in circle */
+.fqc-avatar img,.fqc-msg-avatar img{object-fit:contain !important;padding:5px;background:#fff}
+/* footer link hover jump + contact hanging indent */
+.ft-links a:hover{padding-left:0 !important;transform:translateX(4px)}
+.ft-contact li{display:flex;gap:.75rem;align-items:flex-start}
+/* AMC/Journey card buttons align bottom */
+.amcx-card{display:flex;flex-direction:column;height:100%}
+.amcx-card .btn{margin-top:auto}
+/* launcher menu touch target */
+.qm-float-item{padding:.8rem 1.1rem;min-height:44px}
+/* hero chips uneven wrap on mobile */
+@media(max-width:480px){.hx-sub{gap:.45rem}.hx-sub-item{padding:.45rem .8rem;font-size:.82rem}}
+
+/* Round 10 P1/P2 deep visual fixes */
+/* P1 project showcase: aspect-ratio on a full-height grid item inflated its
+   width over the text column. Media stays inside its column at all widths. */
+.pjx-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pjx-media{aspect-ratio:auto;min-width:0}
+.pjx-body{min-width:0}
+@media(max-width:767.98px){.pjx-inner{grid-template-columns:minmax(0,1fr)}.pjx-media{aspect-ratio:16/10;width:auto}}
+/* P1 why card proof footer was dark-on-dark on the active navy card */
+.wcx-card.is-active .wcx-proof{color:rgba(255,255,255,.94);border-top-color:rgba(255,255,255,.22)}
+.wcx-card.is-active .wcx-proof i{color:var(--brand-gold-light,#f2cf6b)}
+/* P1 why sub-photo empty white frame while lazy-loading */
+.wcx-sub{background:#0b1b33}
+.wcx-sub-wrap{background:#0b1b33;border-radius:14px}
+/* P1 hexagon: active image area gold-empty, label clipped/faded */
+.wwhx-photo{background:#0b1b33}
+.wwhx-label{left:6%;right:6%;max-width:88%;box-sizing:border-box;text-align:center;line-height:1.15}
+.wwhx-label span{white-space:normal;overflow-wrap:break-word}
+.wwhx-hex.is-active .wwhx-label i{color:#071a38 !important}
+@media(max-width:575.98px){.wwhx-label{font-size:.92rem;padding:8px 6px;gap:6px}}
+/* P2 heading word spacing: word spans added padding on top of real spaces */
+.svx-word,.svc3-word,.prx-word,.wwhx-word,.wwg-word,.wwst-word,.fqc-word,.rx .svx-word,.wcx-title .svx-word,.mx-title .svx-word,.mx-center .mx-title .svx-word{padding-left:0 !important;padding-right:.04em !important;margin-left:0 !important;margin-right:0 !important}
+/* P2 subpage hero crop: keep heads in frame */
+.phx-bg{background-position:center 22%}
+/* P2 service cards: clean edge (no wavy clip), footers aligned, heads kept */
+.svc3-card{clip-path:none !important}
+.svc3-foot{margin-top:auto !important}
+.svc3-img{object-position:center 22%}
+.svc3-ctitle{display:block}
+.svc3-text{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+/* P2 project cards mobile: title/meta never clipped sideways */
+.pj-card{min-width:0}
+.pj-body{min-width:0}
+.pj-media img{object-position:center 30%}
+@media(max-width:575.98px){.pj-media{height:230px}.pj-body{padding:1.15rem}}
+/* P2 banner alignment + faded icons on gold/green buttons */
+.cta-btn-wa .cta-btn-ico,.cta-btn-wa .fab{color:#fff !important}
+.ft-cta .btn-primary .fa{color:#071a38 !important}
+.ft-cta .ft-ghost .fab{color:#25d366 !important}
+/* P2 industries text always readable, not hover-only */
+.ind-text{max-height:160px;opacity:1;margin-top:.75rem}
+/* P2 marquee loop: equal halves, no jump */
+.svc3-track{gap:0}
+.svc3-track span{padding-right:2.2rem}
+@media(prefers-reduced-motion:reduce){.svc3-track,.svx-track{animation:none}}
+/* P2 contact map: never a blank white void if the embed is slow/blocked */
+.ctx-map{background:linear-gradient(135deg,#0b2f5e,#071a38);min-height:320px}
+.ctx-map iframe{position:relative;z-index:1}
+@media(max-width:575.98px){.ctx-map iframe{height:320px !important}}
+/* P2 hero chips mobile: even 2-column wrap, last chip full width centred */
+@media(max-width:575.98px){
+.hx-sub{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.hx-sub-item{justify-content:center;text-align:center}
+.hx-sub-item::after{display:none !important}
+.hx-sub-last{grid-column:1/-1}
+}
+/* FAQ suggestion chips clipped at edge: allow wrap on small screens */
+@media(max-width:767.98px){.fqc-suggestions-list{flex-wrap:wrap}.fqc-suggest{max-width:100%;white-space:normal;text-align:left}}

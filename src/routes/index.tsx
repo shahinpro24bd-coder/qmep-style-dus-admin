@@ -2,14 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HomeContent } from "@/components/site/HomeContent";
 // Poster of Shahin's locked hero worker video (see HomeContent lock note).
 import heroPosterAsset from "@/assets/hero-qmep-worker-poster.webp.asset.json";
-import { serviceImageUrls } from "@/lib/site";
 import { featuredProjectImageUrls } from "@/lib/projects";
+import { faqs } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { name: "robots", content: "index, follow" },
       { title: "MEP Contractor in Dubai Since 2007 | QMEP" },
-      { name: "description", content: "Established in 2007 in Dubai, QMEP Electromechanical and Interior Works LLC delivers turnkey MEP, Fire & Life Safety, ELV/BMS, Interior Fit-Out and AMC solutions across the UAE." },
+      { name: "description", content: "QMEP, Dubai MEP contractor since 2007: turnkey mechanical, electrical, plumbing, fire safety, ELV/BMS, interior fit-out and AMC across the UAE." },
       { property: "og:title", content: "MEP Contractor in Dubai Since 2007 | QMEP" },
       { property: "og:description", content: "Nearly 20 years of MEP & interior fit-out excellence in the UAE: concept & BIM through installation, TAB, handover, DLP, O&M and AMC." },
       { property: "og:type", content: "website" },
@@ -20,11 +21,24 @@ export const Route = createFileRoute("/")({
     links: [
       { rel: "canonical", href: "https://www.qmep.ae/" },
       { rel: "preload", as: "image", href: heroPosterAsset.url, fetchPriority: "high" },
-      // Service cards: fetch early at low priority (hero/CSS/JS first) so
-      // the pictures are already loaded before scrolling to Services.
-      ...serviceImageUrls.map((href) => ({ rel: "preload", as: "image", href, fetchPriority: "low" as const })),
-      // Featured project tabs: same already-loaded rule as services.
-      ...featuredProjectImageUrls.map((href) => ({ rel: "preload", as: "image", href, fetchPriority: "low" as const })),
+      // Service + first project pictures render as eager <img>, so React
+      // already emits their preloads; manual copies duplicated them.
+      // Remaining project tabs are not in the DOM yet: preload low.
+      ...featuredProjectImageUrls.slice(1).map((href) => ({ rel: "preload", as: "image", href, fetchPriority: "low" as const })),
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
     ],
   }),
   component: HomeContent,

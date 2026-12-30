@@ -4,6 +4,7 @@ import { JourneyPage } from "@/components/site/pages/JourneyPage";
 export const Route = createFileRoute("/journey")({
   head: () => ({
     meta: [
+      { name: "robots", content: "index, follow" },
       { title: "Our Journey Since 2007 | QMEP Dubai" },
       { name: "description", content: "QMEP journey since 2007 in Dubai: turnkey MEP and interior fit-out, six integrated services, selected sectors and DLP, O&M & AMC aftercare across the UAE." },
       { property: "og:title", content: "Our Journey Since 2007 | QMEP" },

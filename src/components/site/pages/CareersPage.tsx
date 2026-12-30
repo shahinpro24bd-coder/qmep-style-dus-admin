@@ -208,7 +208,7 @@ export function CareersPage() {
                       <input name="experience" type="number" min={0} max={50} step={1} inputMode="numeric" className="form-control" placeholder="Years of Experience" style={h} aria-label="Years of Experience" />
                     </div>
                     <div className="col-12">
-                      <textarea name="details" required maxLength={3000} className="form-control" rows={5} aria-label="Experience summary and CV or LinkedIn link" placeholder="Brief summary of your MEP experience, key projects, and CV link"></textarea>
+                      <textarea name="details" required maxLength={3000} className="form-control" rows={5} aria-label="Experience summary and CV link" placeholder="Brief summary of your MEP experience, key projects, and CV link"></textarea>
                     </div>
                     {err && <div className="col-12 text-danger">{err}</div>}
                     <div className="col-12">

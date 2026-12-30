@@ -8,12 +8,12 @@ const read = (p: string) => readFileSync(join(root, p), "utf8");
 // Shahin 2026-12-24: service images loaded late; they must already be
 // loaded before the visitor scrolls to the services section.
 describe("service images preloaded (no late load)", () => {
-  it("home + services heads preload every service picture", () => {
+  it("no duplicate manual preloads (eager imgs auto-preload)", () => {
+    // Round 9: manual head preloads duplicated React's auto-preload from
+    // eager <img> tags (21 preloads, 7 duplicates on home). Eager imgs
+    // still guarantee already-loaded service pictures.
     for (const f of ["src/routes/index.tsx", "src/routes/services.tsx"]) {
-      const s = read(f);
-      expect(s).toContain("serviceImageUrls");
-      expect(s).toContain('rel: "preload", as: "image"');
-      expect(s).not.toContain('fetchPriority: "low"');
+      expect(read(f)).not.toContain("serviceImageUrls");
     }
     // Hero poster stays the only high-priority preload on home.
     expect(read("src/routes/index.tsx")).toContain('fetchPriority: "high"');

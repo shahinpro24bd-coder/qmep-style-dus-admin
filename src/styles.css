@@ -6567,3 +6567,11 @@ p.section-title { margin-bottom: .5rem; }
 /* Round 8: gold-on-gold icon fix + small-phone safety */
 .abx-chip-ico .fa{color:var(--abx-ink) !important}
 @media(max-width:380px){.hx-title{font-size:1.9rem !important}.hx-actions{grid-template-columns:1fr}.hx-btn{white-space:normal}.sd-img{height:300px}.abx-pillar{height:auto;min-height:380px}}
+
+/* Round 9 bug hunt: visible keyboard focus + bigger social touch targets */
+.wwo-node:focus-visible, .wwd-panel:focus-visible, .wwhx-hex:focus-visible { outline: 3px solid var(--brand-gold, #e8a91c); outline-offset: 3px; }
+.qm-chat-foot input:focus-visible { outline: 3px solid rgba(201,147,26,.55); outline-offset: 1px; border-color: #c9931a; }
+.btn-sm-square { min-width: 40px; min-height: 40px; }
+.qn-more.is-open .qn-panel { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+.qn-more.is-open .qn-panel-item { opacity: 1; transform: none; }
+.qn-more.is-open .fa-chevron-down { transform: rotate(180deg); }

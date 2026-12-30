@@ -64,6 +64,7 @@ const moreLinks = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -117,7 +118,7 @@ export function Navbar() {
     };
   }, [pathname]);
 
-  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => { setOpen(false); setMoreOpen(false); }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -147,12 +148,13 @@ export function Navbar() {
                 {l.label}
               </Link>
             ))}
-            <div className="qn-more" style={{ "--i": navLinks.length } as CSSProperties}>
-              <button type="button" className={`qn-link qn-more-btn ${moreActive ? "is-active" : ""}`} aria-haspopup="true" aria-label="More pages: AMC Packages, Industries We Serve and Our Journey"
-                onMouseEnter={(e) => moveTo(e.currentTarget)} onFocus={(e) => moveTo(e.currentTarget)}>
+            <div className={`qn-more ${moreOpen ? "is-open" : ""}`} style={{ "--i": navLinks.length } as CSSProperties} onMouseEnter={() => setMoreOpen(true)} onMouseLeave={() => setMoreOpen(false)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setMoreOpen(false); }}>
+              <button type="button" className={`qn-link qn-more-btn ${moreActive ? "is-active" : ""}`} aria-haspopup="true" aria-expanded={moreOpen} aria-controls="qn-more-panel" aria-label="More pages: AMC Packages, Industries We Serve and Our Journey"
+                onClick={() => setMoreOpen((v) => !v)}
+                onMouseEnter={(e) => moveTo(e.currentTarget)} onFocus={(e) => { moveTo(e.currentTarget); setMoreOpen(true); }}>
                 More<i className="fa fa-chevron-down"></i>
               </button>
-              <div className="qn-panel">
+              <div className="qn-panel" id="qn-more-panel">
                 {moreLinks.map((m, i) => (
                   <Link key={m.to} to={m.to} className="qn-panel-item" activeProps={{ className: "qn-panel-item is-active" }}
                     style={{ "--i": i } as CSSProperties}>

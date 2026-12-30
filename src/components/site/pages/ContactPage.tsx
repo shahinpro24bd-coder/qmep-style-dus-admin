@@ -43,7 +43,7 @@ export function ContactPage() {
       </Reveal>
       <Reveal as="div" className="container-fluid pt-5 px-0">
         <div className="ctx-map rx-clip" style={dl(0)}>
-          <iframe title="QMEP Office Location — Hor Al Anz, Deira, Dubai" className="w-100" style={{ height: 450, border: 0, display: "block" }}
+          <iframe title="QMEP Office Location — Hor Al Anz, Deira, Dubai" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="w-100" style={{ height: 450, border: 0, display: "block" }}
             src="https://www.google.com/maps?q=Hor+Al+Anz,Deira,Dubai,United+Arab+Emirates&output=embed"></iframe>
         </div>
       </Reveal>

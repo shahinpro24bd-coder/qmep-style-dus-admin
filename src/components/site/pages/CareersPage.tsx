@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
-import hero2Asset from "@/assets/hero-2.webp.asset.json";
+import about2Asset from "@/assets/about-2.webp.asset.json";
 import { company } from "@/lib/site";
 import { PageHeader, SectionTitle } from "@/components/site/Layout";
 import { ContactLine } from "@/components/site/Sections";
@@ -97,7 +97,7 @@ export function CareersPage() {
 
   return (
     <>
-      <PageHeader k="careers" title="Careers" crumb="Careers" image={hero2Asset.url} />
+      <PageHeader k="careers" title="Careers" crumb="Careers" image={about2Asset.url} />
 
       <Reveal as="div" className="band py-5 crx">
         <span className="ab-gridbg" aria-hidden="true" />

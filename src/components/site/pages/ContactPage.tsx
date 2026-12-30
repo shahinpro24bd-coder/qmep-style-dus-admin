@@ -1,4 +1,4 @@
-import hero1Asset from "@/assets/hero-1.webp.asset.json";
+import hero3Asset from "@/assets/hero-3.webp.asset.json";
 import { company } from "@/lib/site";
 import { PageHeader } from "@/components/site/Layout";
 import { ContactLine, QuoteForm } from "@/components/site/Sections";
@@ -17,7 +17,7 @@ const lines = [
 export function ContactPage() {
   return (
     <>
-      <PageHeader k="contact" title="Contact" crumb="Contact" image={hero1Asset.url} />
+      <PageHeader k="contact" title="Contact" crumb="Contact" image={hero3Asset.url} />
       <Reveal as="div" className="band py-5 ctx">
         <span className="ab-gridbg" aria-hidden="true" />
         <div className="container position-relative">

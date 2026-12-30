@@ -44,7 +44,7 @@ export function JourneyPage() {
           </div>
         </div>
       </Reveal>
-      <CtaBanner k="journey.cta" title="Looking for a Reliable MEP Contractor?" text="Partner with QMEP Electromechanical and Interior Works LLC for engineered, cost-effective and quality-driven MEP and interior fit-out solutions delivered on time across the UAE." button="Discuss Your Project" />
+      <CtaBanner k="journey.cta" title="Your Project Could Be Next" text="Partner with QMEP Electromechanical and Interior Works LLC for engineered, cost-effective and quality-driven MEP and interior fit-out solutions delivered on time across the UAE." button="Discuss Your Project" />
     </>
   );
 }

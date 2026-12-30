@@ -1,11 +1,14 @@
-import ChatBot from "@/components/site/ChatBot";
 import { T, useEditable } from "@/lib/editable";
 import qmepLogo from "@/assets/qmep-logo.png.asset.json";
 import footerVideoAsset from "@/assets/services-bg-hd.mp4.asset.json";
 import footerPosterAsset from "@/assets/services-bg-hd-poster.webp.asset.json";
 import { SiteVideo } from "@/components/site/SiteVideo";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+
+// Chat code (incl. the local answer dictionary) loads only when the visitor
+// first opens chat, so it never competes with first paint / scrolling.
+const ChatBot = lazy(() => import("@/components/site/ChatBot"));
 import { company, services } from "@/lib/site";
 import { Reveal, Words, dl } from "@/components/site/Reveal";
 
@@ -363,6 +366,7 @@ export function Footer() {
 function FloatingLauncher() {
   const [menu, setMenu] = useState(false);
   const [chat, setChat] = useState(false);
+  const [chatOpened, setChatOpened] = useState(false);
   const [showTop, setShowTop] = useState(false);
   useEffect(() => {
     let raf = 0;
@@ -383,7 +387,7 @@ function FloatingLauncher() {
         {menu && (
           <div className="qm-float-menu" role="menu" aria-label="Contact options">
             <button type="button" className="qm-float-item" role="menuitem"
-              onClick={() => { setMenu(false); setChat(true); }}>
+              onClick={() => { setMenu(false); setChatOpened(true); setChat(true); }}>
               <i className="fa fa-comments" aria-hidden="true"></i> Chat with QMEP
             </button>
             <a className="qm-float-item" role="menuitem" href={company.whatsappHref}
@@ -404,7 +408,11 @@ function FloatingLauncher() {
           <i className={`fa ${menu ? "fa-times" : "fa-comments"}`} aria-hidden="true"></i>
         </button>
       </div>
-      <ChatBot open={chat} onClose={() => setChat(false)} />
+      {chatOpened && (
+        <Suspense fallback={null}>
+          <ChatBot open={chat} onClose={() => setChat(false)} />
+        </Suspense>
+      )}
     </>
   );
 }

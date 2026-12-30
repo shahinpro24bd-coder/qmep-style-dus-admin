@@ -31,6 +31,8 @@ export function preloadSiteImages(extra: string[] = []) {
 // visitor scrolls to Services — no sync-decode jank, no flash.
 export function predecodeImages(urls: string[]) {
   if (typeof window === "undefined") return;
+  const conn = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (conn?.saveData || conn?.effectiveType === "2g" || conn?.effectiveType === "slow-2g") return;
   const list = Array.from(new Set(urls)).slice(0, 12);
   let i = 0;
   const step = () => {

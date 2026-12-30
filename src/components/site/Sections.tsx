@@ -282,7 +282,7 @@ export function SplitTitle({ k, d, className = "", as: Tag = "h2" }: { k?: strin
   return (
     <Tag className={`mx-title ${className}`}>
       {edit ? <T k={k} d={d} /> : words.map((w, n) => (
-        <span key={n} className="svx-word"><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
+        <span key={n}><span className="svx-word"><span style={{ ["--w" as string]: n }}>{w}</span></span>{n < words.length - 1 ? " " : ""}</span>
       ))}
     </Tag>
   );
@@ -304,7 +304,7 @@ function WhoHead({ prefix }: { prefix: string }) {
       <span className={`${prefix}-kicker`}><span className={`${prefix}-kicker-dot`} /><T k="aud.kicker" d="Who We Work With" line /></span>
       <h2 className={`${prefix}-title`}>
         {edit ? <T k="aud.title" d="Developers, Main Contractors, Consultants & Project Owners" /> : words.map((w, n) => (
-          <span key={n} className={`${prefix}-word${n >= words.length - 2 ? ` ${prefix}-word-gold` : ""}`}><span style={{ ["--w" as string]: n }}>{w}{n < words.length - 1 ? " " : ""}</span></span>
+          <span key={n}><span className={`${prefix}-word${n >= words.length - 2 ? ` ${prefix}-word-gold` : ""}`}><span style={{ ["--w" as string]: n }}>{w}</span></span>{n < words.length - 1 ? " " : ""}</span>
         ))}
       </h2>
       <p className={`${prefix}-lead`}><T k="aud.lead" d="Our multidisciplinary capabilities deliver efficient, reliable and compliant building services across residential, commercial, hospitality, healthcare, heritage and industrial developments." /></p>

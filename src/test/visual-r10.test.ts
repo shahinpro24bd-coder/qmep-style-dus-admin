@@ -30,3 +30,10 @@ describe("round 10 P1/P2", () => {
     expect(css).toContain(".svc3-foot{margin-top:auto !important}");
   });
 });
+
+describe("deep recheck r12", () => {
+  it("FAQ avatar crops logo panel, no contain", () => {
+    expect(css).toContain(".fqc-avatar img,.fqc-msg-avatar img{object-fit:cover !important;object-position:left center");
+    expect(css).not.toContain("object-fit:contain !important;padding:5px");
+  });
+});

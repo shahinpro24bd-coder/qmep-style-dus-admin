@@ -6595,8 +6595,9 @@ footer{padding-bottom:96px}
 .abx-marquee-track{gap:0}
 .abx-marquee-track span{padding-right:3.5rem}
 @media(prefers-reduced-motion:reduce){.abx-marquee-track{animation:none}}
-/* FAQ avatar logo was cropped in circle */
-.fqc-avatar img,.fqc-msg-avatar img{object-fit:contain !important;padding:5px;background:#fff}
+/* FAQ avatar: crop to brand mark only — contain showed the whole logo
+   incl. the removed "20 Years of Excellence" right panel (deep recheck) */
+.fqc-avatar img,.fqc-msg-avatar img{object-fit:cover !important;object-position:left center;padding:0;background:#fff}
 /* footer link hover jump + contact hanging indent */
 .ft-links a:hover{padding-left:0 !important;transform:translateX(4px)}
 .ft-contact li{display:flex;gap:.75rem;align-items:flex-start}

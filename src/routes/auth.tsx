@@ -25,6 +25,7 @@ function AuthPage() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (busy) return;
     setBusy(true); setErr("");
     try {
       const { error } = await supabase.auth.signInWithPassword({ email: usernameToEmail(username), password });
@@ -42,11 +43,11 @@ function AuthPage() {
       <form onSubmit={submit} className="bg-white shadow p-5" style={{ width: "100%", maxWidth: 420, borderTop: "4px solid var(--primary)" }}>
         <h1 className="display-6 mb-1">QMEP Admin</h1>
         <p className="text-muted mb-4">Sign in to edit your website.</p>
-        <label className="form-label">Username</label>
-        <input className="form-control mb-3" style={{ height: 50 }} value={username} onChange={(e) => setUsername(e.target.value)} required autoComplete="username" />
-        <label className="form-label">Password</label>
-        <input type="password" className="form-control mb-3" style={{ height: 50 }} value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
-        {err && <p className="text-danger">{err}</p>}
+        <label className="form-label" htmlFor="qm-admin-username">Username</label>
+        <input id="qm-admin-username" className="form-control mb-3" style={{ height: 50 }} value={username} onChange={(e) => setUsername(e.target.value)} required autoComplete="username" />
+        <label className="form-label" htmlFor="qm-admin-password">Password</label>
+        <input id="qm-admin-password" type="password" className="form-control mb-3" style={{ height: 50 }} value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
+        {err && <p className="text-danger" role="alert">{err}</p>}
         <button className="btn btn-primary w-100 py-3" disabled={busy}>{busy ? "Signing in…" : "Sign In"}</button>
         <a href="/" className="d-block text-center mt-3">← Back to website</a>
       </form>

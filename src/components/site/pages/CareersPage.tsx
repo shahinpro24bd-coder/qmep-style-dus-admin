@@ -51,6 +51,7 @@ export function CareersPage() {
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (busy) return;
     const f = new FormData(e.currentTarget);
     const v = (k: string) => String(f.get(k) ?? "").trim();
     const name = v("name");
@@ -60,6 +61,7 @@ export function CareersPage() {
     const role = v("role");
     const expRaw = v("experience");
     const details = v("details");
+    if (v("website")) { setSent(true); return; } // honeypot
 
     if (!name || !phone || !location || !role || !details) {
       setErr("Please fill in all required fields.");
@@ -193,9 +195,10 @@ export function CareersPage() {
                       <h3 className="mb-1"><T k="careers.form.title" d="Tell Us About Your Experience" /></h3>
                       <p className="mb-0"><T k="careers.form.note" d="Fill in your details below and include a link to your CV or portfolio if available." /></p>
                     </div>
+                    <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
                     <div className="col-12 col-sm-6"><input name="name" required maxLength={120} className="form-control" placeholder="Full Name" style={h} aria-label="Full Name" autoComplete="name" /></div>
                     <div className="col-12 col-sm-6"><input name="email" required maxLength={200} type="email" inputMode="email" className="form-control" placeholder="Email Address" style={h} aria-label="Email Address" autoComplete="email" /></div>
-                    <div className="col-12 col-sm-6"><input name="phone" required minLength={7} maxLength={40} type="tel" inputMode="tel" className="form-control" placeholder="Phone Number" style={h} aria-label="Phone Number" autoComplete="tel" /></div>
+                    <div className="col-12 col-sm-6"><input name="phone" required minLength={7} maxLength={40} pattern="[+0-9][0-9\s\-()]{6,}" title="Enter a valid phone number" type="tel" inputMode="tel" className="form-control" placeholder="Phone Number" style={h} aria-label="Phone Number" autoComplete="tel" /></div>
                     <div className="col-12 col-sm-6"><input name="location" required maxLength={120} className="form-control" placeholder="Current Location" style={h} aria-label="Current Location" autoComplete="address-level2" /></div>
                     <div className="col-12 col-sm-7">
                       <select name="role" required className="form-select" style={h} aria-label="Position applying for" value={selectedRole} onChange={(e) => setSelectedRole(e.target.value)}>
@@ -210,7 +213,7 @@ export function CareersPage() {
                     <div className="col-12">
                       <textarea name="details" required maxLength={3000} className="form-control" rows={5} aria-label="Experience summary and CV link" placeholder="Brief summary of your MEP experience, key projects, and CV link"></textarea>
                     </div>
-                    {err && <div className="col-12 text-danger">{err}</div>}
+                    {err && <div className="col-12 text-danger" role="alert">{err}</div>}
                     <div className="col-12">
                       <button className="btn btn-primary w-100 py-3" type="submit" disabled={busy}>
                         {busy ? "Submitting…" : <T k="careers.form.button" d="Submit Application" line />}

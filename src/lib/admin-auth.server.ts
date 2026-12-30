@@ -1,13 +1,12 @@
 import { useSession } from "@tanstack/react-start/server";
 
-export const DEFAULT_ADMIN = { username: "admin", password: "admin123" };
 
 export function sessionConfig() {
   return {
     password: process.env["ADMIN_SESSION_SECRET"]!,
     name: "dus-admin",
     maxAge: 60 * 60 * 24 * 7,
-    cookie: { sameSite: "none" as const, secure: true, httpOnly: true, path: "/" },
+    cookie: { sameSite: "lax" as const, secure: true, httpOnly: true, path: "/" },
   };
 }
 

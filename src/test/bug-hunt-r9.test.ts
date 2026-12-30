@@ -49,3 +49,29 @@ describe("bug hunt round 9", () => {
     expect(read("src/components/site/pages/CareersPage.tsx")).not.toContain("LinkedIn");
   });
 });
+
+describe("bug hunt round 9 security", () => {
+  it("legacy default-password admin login removed", () => {
+    const fns = read("src/lib/admin.functions.ts");
+    expect(fns).not.toContain("adminLogin");
+    expect(fns).not.toContain("DEFAULT_ADMIN");
+    expect(fns).not.toContain("admin_credentials");
+    expect(read("src/lib/admin-auth.server.ts")).not.toContain("DEFAULT_ADMIN");
+    // Admin operations require Supabase admin role instead.
+    expect(fns).toContain("requireSupabaseAuth");
+    expect(fns).toContain("has_role");
+  });
+
+  it("chat local answers use word boundaries (operate != rate)", () => {
+    const chat = read("src/lib/chat-local.ts");
+    expect(chat).toContain("\\b(rate|dam)\\b");
+    expect(chat).not.toContain('"rate", "how much"');
+  });
+
+  it("careers honeypot + double-submit guards", () => {
+    const careers = read("src/components/site/pages/CareersPage.tsx");
+    expect(careers).toContain('name="website"');
+    expect(careers).toContain("if (busy) return;");
+    expect(read("src/components/site/Sections.tsx")).toContain("if (busy) return;");
+  });
+});

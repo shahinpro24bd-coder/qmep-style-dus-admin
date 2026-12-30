@@ -170,12 +170,12 @@ export function localChatAnswer(text: string): string | null {
   const complex = has(s, ["why", "compare", "difference", "recommend", "best option", "should i", "problem", "not working", "broken", "leaking", "noise", "overheating", "কেন", "সমস্যা", "keno", "problem ase"]);
   if (complex) return null;
 
-  if (has(s, ["price", "cost", "quotation", "quote", "rate", "how much", "سعر", "تكلفة", "عرض سعر", "قیمت", "کوٹیشن", "দাম", "কোটেশন", "dam", "koto taka", "koto lagbe"])) return pick("price");
-  if (has(s, ["whatsapp", "phone", "call", "contact", "email", "واتساب", "هاتف", "تواصل", "بريد", "رابطہ", "فون", "ای میل", "যোগাযোগ", "ফোন", "ইমেইল", "jogajog", "number ta", "number ki"])) return pick("contact");
+  if (/\b(rate|dam)\b/.test(s) || has(s, ["price", "cost", "quotation", "quote", "how much", "سعر", "تكلفة", "عرض سعر", "قیمت", "کوٹیشن", "দাম", "কোটেশন", "koto taka", "koto lagbe"])) return pick("price");
+  if (/\bcall\b/.test(s) || has(s, ["whatsapp", "phone", "contact", "email", "واتساب", "هاتف", "تواصل", "بريد", "رابطہ", "فون", "ای میل", "যোগাযোগ", "ফোন", "ইমেইল", "jogajog", "number ta", "number ki"])) return pick("contact");
   if (has(s, ["opening hour", "office hour", "working hour", "when open", "ساعات العمل", "مواعيد", "دفتر کے اوقات", "অফিসের সময়", "koytay khole", "koyta theke"])) return pick("hours");
   if (has(s, ["address", "office location", "where is your office", "where are you located", "عنوان", "موقع المكتب", "دفتر کہاں", "অফিস কোথায়", "office kothay", "office ta kothay"])) return pick("address");
   if (has(s, ["established", "founded", "how many years", "years of experience", "تأسست", "سنوات الخبرة", "کب قائم", "কত বছরের অভিজ্ঞতা", "kobe established", "koto bochor"])) return pick("established");
-  if (has(s, ["career", "job", "vacancy", "cv", "hiring", "وظيفة", "وظائف", "نوکری", "চাকরি", "job ase"])) return pick("careers");
+  if (/\b(job|cv)\b/.test(s) || has(s, ["career", "vacancy", "hiring", "وظيفة", "وظائف", "نوکری", "চাকরি", "job ase"])) return pick("careers");
   if (has(s, ["amc", "annual maintenance", "maintenance contract", "عقد صيانة", "صيانة سنوية", "مینٹیننس کنٹریکٹ", "মেইনটেন্যান্স কন্ট্রাক্ট", "maintenance lagbe"])) return pick("amc");
   if (has(s, ["hvac", "air conditioning", "chilled water", "ventilation", "تكييف", "تهوية", "ایئر کنڈیشننگ", "এয়ার কন্ডিশনিং"])) return pick("hvac");
   if (has(s, ["electrical", "power distribution", "earthing", "lightning protection", "كهرباء", "تأريض", "الیکٹریکل", "ইলেকট্রিক্যাল"])) return pick("electrical");

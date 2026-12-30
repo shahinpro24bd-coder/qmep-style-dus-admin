@@ -4,6 +4,7 @@ import { AboutPage } from "@/components/site/pages/AboutPage";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
+      { name: "robots", content: "index, follow" },
       { title: "About QMEP | MEP Contractor in Dubai Since 2007" },
       { name: "description", content: "Established in 2007 in Dubai, QMEP brings nearly 20 years of UAE MEP and interior fit-out experience backed by formal Quality, HSE and Sustainability Policies." },
       { property: "og:title", content: "About QMEP Electromechanical and Interior Works LLC" },

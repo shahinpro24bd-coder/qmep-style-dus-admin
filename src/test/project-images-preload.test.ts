@@ -11,11 +11,12 @@ const read = (p: string) => readFileSync(join(root, p), "utf8");
 describe("project images already loaded (no navy placeholder)", () => {
   it("home preloads featured project pictures, /projects preloads all", () => {
     const home = read("src/routes/index.tsx");
-    expect(home).toContain("featuredProjectImageUrls");
+    expect(home).toContain("featuredProjectImageUrls.slice(1)");
     expect(home).toContain('rel: "preload", as: "image"');
+    // /projects cards are eager imgs (auto-preload); manual copies
+    // duplicated them (round 9).
     const projects = read("src/routes/projects.tsx");
-    expect(projects).toContain("projectImageUrls");
-    expect(projects).toContain('rel: "preload", as: "image"');
+    expect(projects).not.toContain("projectImageUrls");
     expect(read("src/lib/projects.ts")).toContain("featuredProjectImageUrls");
   });
 

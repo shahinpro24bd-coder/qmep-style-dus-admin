@@ -14,6 +14,7 @@ export const Route = createFileRoute("/services_/$slug")({
     const desc = s?.summary ?? "MEP and interior works by QMEP Electromechanical and Interior Works LLC.";
     return {
       meta: [
+      { name: "robots", content: "index, follow" },
         { title },
         { name: "description", content: desc },
         { property: "og:title", content: title },

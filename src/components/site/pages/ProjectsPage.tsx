@@ -23,7 +23,7 @@ export function ProjectsPage() {
         <div className="container position-relative">
           <SectionTitle k="projects.intro" kicker="Selected Project Experience" title="Delivering Quality Across Complex Projects" />
           <p className="text-center mx-auto mb-5 rx-up" style={dl(400, { maxWidth: 800 })}>
-            <T k="projects.intro.text" d="QMEP Electromechanical and Interior Works LLC showcases project experience across healthcare, cultural heritage, residential developments, commercial spaces and hospitality fit-outs — executed in accordance with approved drawings, UAE regulations and recognized industry standards." />
+            <T k="projects.intro.text" d="QMEP Electromechanical and Interior Works LLC showcases project experience across healthcare, cultural heritage, residential developments, commercial spaces and hospitality fit-outs — executed in accordance with approved drawings, UAE regulations and recognised industry standards." />
           </p>
           <div className="pj-filters rx-up" style={dl(500)} role="tablist">
             {projectFilters.map((f) => (

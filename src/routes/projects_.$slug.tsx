@@ -15,6 +15,7 @@ export const Route = createFileRoute("/projects_/$slug")({
     const url = `https://www.qmep.ae/projects/${loaderData?.slug ?? ""}`;
     return {
       meta: [
+      { name: "robots", content: "index, follow" },
         { title },
         { name: "description", content: desc },
         { property: "og:title", content: title },

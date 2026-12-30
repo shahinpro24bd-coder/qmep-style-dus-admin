@@ -67,10 +67,9 @@ export const resetSiteContent = createServerFn({ method: "POST" })
 
 /** Whether the visitor is signed in as the website administrator. */
 export const getAdminStatus = createServerFn({ method: "GET" }).handler(async () => {
-  const { useSession } = await import("@tanstack/react-start/server");
-  const { sessionConfig } = await import("./admin-auth.server");
-  const s = await useSession<{ username?: string }>(sessionConfig());
-  return { isAdmin: !!s.data.username, canClaim: false };
+  // Legacy cookie session removed (round 9); admin state comes from
+  // Supabase auth in the UI.
+  return { isAdmin: false, canClaim: false };
 });
 
 /** No longer used: the administrator signs in with a username and password. */

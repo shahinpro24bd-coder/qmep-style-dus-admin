@@ -4,6 +4,7 @@ import { IndustriesPage } from "@/components/site/pages/IndustriesPage";
 export const Route = createFileRoute("/industries")({
   head: () => ({
     meta: [
+      { name: "robots", content: "index, follow" },
       { title: "Industries We Serve | MEP Contractor Dubai | QMEP" },
       { name: "description", content: "Turnkey MEP and interior fit-out solutions across healthcare, residential, hospitality, cultural heritage, commercial, retail and industrial developments in the UAE." },
       { property: "og:title", content: "Industries We Serve | QMEP" },

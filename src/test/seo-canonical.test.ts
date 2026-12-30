@@ -9,7 +9,9 @@ describe("SEO canonical per page (no visible change)", () => {
     expect(read(`../routes/${f}.tsx`)).toContain(`rel: "canonical", href: "${url}"`);
   });
   it("UAE keyword in schema + home description", () => {
-    expect(read("../routes/__root.tsx")).toContain("Best MEP company in UAE");
-    expect(read("../routes/index.tsx")).toContain("best MEP companies in the UAE");
+    expect(read("../routes/__root.tsx")).toContain("MEP Contractor in Dubai Since 2007");
+    expect(read("../routes/__root.tsx")).not.toContain("Best MEP");
+    expect(read("../routes/index.tsx")).toContain("MEP Contractor in Dubai Since 2007");
+    expect(read("../routes/index.tsx")).not.toContain("Best MEP");
   });
 });

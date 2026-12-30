@@ -31,9 +31,12 @@ describe("qmep.ae review fixes", () => {
     expect(read("src/components/site/Reveal.tsx")).toContain('n < words.length - 1 ? " " : ""');
     expect(read("src/components/site/Sections.tsx").match(/words\.length - 1 \? " " : ""/g)?.length).toBeGreaterThanOrEqual(6);
   });
-  it("desktop chat toggle clears the WhatsApp stack", () => {
+  it("chat and WhatsApp combine into one floating launcher", () => {
+    const layout = read("src/components/site/Layout.tsx");
     const css = read("src/styles.css");
-    expect(css).toContain(".qm-chat-toggle { bottom: 156px !important;");
+    expect(layout).toContain("FloatingLauncher");
+    expect(layout).not.toContain('className="m-wa"');
+    expect(css).toContain(".qm-float-btn");
   });
 });
 
@@ -180,5 +183,39 @@ describe("qmep.ae A-Z recheck", () => {
     expect(read("src/routes/journey.tsx")).not.toContain("Dristy");
     expect(read("src/components/site/pages/JourneyPage.tsx")).not.toContain("DUS");
     expect(read("src/components/site/pages/JourneyPage.tsx")).toContain("Established in Dubai");
+  });
+});
+
+describe("qmep.ae review fixes round 6", () => {
+  it("one heading font, no serif hero accent, one headline capitalization", () => {
+    const css = read("src/styles.css");
+    const round6 = css.slice(css.indexOf("Review fix pack round 6"));
+    expect(round6).toContain('"Plus Jakarta Sans"');
+    expect(round6).toContain(".hx-accent { text-transform: none;");
+    expect(round6).not.toContain("Georgia");
+    expect(read("src/routes/__root.tsx")).toContain("Plus+Jakarta+Sans:wght@400;500;600;700;800");
+  });
+  it("Main Contractors card label matches the card, stale CMS guarded", () => {
+    expect(read("src/components/site/HomeContent.tsx")).toContain('sub: "Coordinated Site Execution"');
+    expect(read("src/components/site/HomeContent.tsx")).not.toContain("Healthcare & Institutional");
+    expect(read("src/components/site/Sections.tsx")).toContain('"aud.1.sub2"');
+  });
+  it("logo 20-years panel cropped; only Since 2007 version shows", () => {
+    const css = read("src/styles.css");
+    expect(css).toContain("aspect-ratio: 595 / 220");
+    expect(css).toContain("object-position: left center");
+  });
+  it("no unsupported Best claim in titles or schema", () => {
+    for (const f of ["src/routes/__root.tsx", "src/routes/index.tsx"]) {
+      expect(read(f)).not.toContain("Best MEP");
+      expect(read(f)).toContain("MEP Contractor in Dubai Since 2007");
+    }
+  });
+  it("social icons stay Facebook + YouTube + WhatsApp only", () => {
+    const layout = read("src/components/site/Layout.tsx");
+    expect(layout).not.toMatch(/fa-linkedin|fa-instagram|fa-twitter|fa-x-twitter/);
+    expect(layout).toContain("fa-facebook-f");
+    expect(layout).toContain("fa-youtube");
+    expect(layout).toContain("fa-whatsapp");
   });
 });

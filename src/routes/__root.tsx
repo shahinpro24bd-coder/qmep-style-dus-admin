@@ -83,15 +83,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Best MEP Company in Dubai | QMEP Electromechanical & Interior Works LLC" },
-      { name: "description", content: "QMEP is a leading MEP company in Dubai since 2007, delivering turnkey Mechanical, Electrical, Plumbing, Fire Protection, ELV/BMS and Interior Fit-Out solutions across the UAE." },
+      { title: "MEP Contractor in Dubai Since 2007 | QMEP Electromechanical & Interior Works LLC" },
+      { name: "description", content: "QMEP is an MEP contracting company in Dubai since 2007, delivering turnkey Mechanical, Electrical, Plumbing, Fire Protection, ELV/BMS and Interior Fit-Out solutions across the UAE." },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "Best MEP Company in Dubai | QMEP" },
+      { property: "og:title", content: "MEP Contractor in Dubai Since 2007 | QMEP" },
       { property: "og:description", content: "Turnkey MEP, Fire Protection, ELV and Interior Fit-Out contractor in Dubai, UAE since 2007." },
       { property: "og:image", content: "https://www.qmep.ae/media/hero-qmep-worker-poster.webp" },
       { property: "og:site_name", content: "QMEP" },
       { property: "og:locale", content: "en_AE" },
-      { name: "keywords", content: "best MEP company in UAE, best MEP company in Dubai, MEP contractor UAE, MEP contractor Dubai, MEP company UAE, mechanical electrical plumbing Dubai, fire protection Dubai, interior fit out Dubai" },
+      { name: "keywords", content: "MEP contractor UAE, MEP contractor Dubai, MEP company UAE, mechanical electrical plumbing Dubai, fire protection Dubai, interior fit out Dubai" },
       { name: "robots", content: "index, follow" },
       { name: "geo.region", content: "AE-DU" },
       { name: "geo.placename", content: "Dubai" },
@@ -103,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" },
       { rel: "stylesheet", href: "/vendor/google-fonts.css" },
       { rel: "preload", href: "/vendor/fonts/28b4864697d34d13.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       { rel: "preload", href: "/vendor/fonts/85b74afe32cc8c7c.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
@@ -132,7 +132,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context":"https://schema.org","@type":"LocalBusiness","name":"QMEP Electromechanical and Interior Works LLC","url":"https://www.qmep.ae/","telephone":"+971 58 593 3214","email":"info@qmep.ae","foundingDate":"2007","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"areaServed":["Dubai","Abu Dhabi","Sharjah","Ajman","Ras Al Khaimah","Fujairah","Umm Al Quwain","United Arab Emirates"],"description":"Best MEP company in UAE and Dubai - turnkey Mechanical, Electrical, Plumbing, Fire Protection, ELV/BMS and Interior Fit-Out contractor since 2007.","makesOffer":["MEP Contracting","HVAC","Electrical","Plumbing","Fire Protection","ELV BMS","Interior Fit-Out","AMC Maintenance"]})}} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context":"https://schema.org","@type":"LocalBusiness","name":"QMEP Electromechanical and Interior Works LLC","url":"https://www.qmep.ae/","telephone":"+971 58 593 3214","email":"info@qmep.ae","foundingDate":"2007","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"areaServed":["Dubai","Abu Dhabi","Sharjah","Ajman","Ras Al Khaimah","Fujairah","Umm Al Quwain","United Arab Emirates"],"description":"MEP contractor in Dubai, UAE since 2007 - turnkey Mechanical, Electrical, Plumbing, Fire Protection, ELV/BMS and Interior Fit-Out contractor since 2007.","makesOffer":["MEP Contracting","HVAC","Electrical","Plumbing","Fire Protection","ELV BMS","Interior Fit-Out","AMC Maintenance"]})}} />
       </head>
       <body>
         {children}

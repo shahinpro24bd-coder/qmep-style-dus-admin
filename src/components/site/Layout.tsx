@@ -353,15 +353,20 @@ export function Footer() {
   );
 }
 
-function BackToTop() {
-  const [show, setShow] = useState(false);
+/** One combined floating launcher (review fix): a single button opens
+ *  Chat / WhatsApp / Back-to-top options, so floating buttons no longer
+ *  stack over the homepage highlight cards. */
+function FloatingLauncher() {
+  const [menu, setMenu] = useState(false);
+  const [chat, setChat] = useState(false);
+  const [showTop, setShowTop] = useState(false);
   useEffect(() => {
     let raf = 0;
     let was = false;
     const update = () => {
       raf = 0;
       const now = window.scrollY > 300;
-      if (now !== was) { was = now; setShow(now); }
+      if (now !== was) { was = now; setShowTop(now); }
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
@@ -370,16 +375,32 @@ function BackToTop() {
   }, []);
   return (
     <>
-      <a href={company.whatsappHref} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"
-        className="btn btn-lg btn-primary btn-lg-square back-to-top" style={{ display: "flex", bottom: show ? 90 : 30 }}>
-        <i className="fab fa-whatsapp fs-4"></i>
-      </a>
-      {show && (
-        <button className="btn btn-lg btn-dark btn-lg-square back-to-top" style={{ display: "flex" }} aria-label="Back to top"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-          <i className="bi bi-arrow-up"></i>
+      <div className="qm-float">
+        {menu && (
+          <div className="qm-float-menu" role="menu" aria-label="Contact options">
+            <button type="button" className="qm-float-item" role="menuitem"
+              onClick={() => { setMenu(false); setChat(true); }}>
+              <i className="fa fa-comments" aria-hidden="true"></i> Chat with QMEP
+            </button>
+            <a className="qm-float-item" role="menuitem" href={company.whatsappHref}
+              target="_blank" rel="noreferrer" onClick={() => setMenu(false)}>
+              <i className="fab fa-whatsapp qm-float-wa" aria-hidden="true"></i> WhatsApp
+            </a>
+            {showTop && (
+              <button type="button" className="qm-float-item" role="menuitem"
+                onClick={() => { setMenu(false); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                <i className="fa fa-arrow-up" aria-hidden="true"></i> Back to top
+              </button>
+            )}
+          </div>
+        )}
+        <button type="button" className="qm-float-btn" aria-expanded={menu}
+          aria-label={menu ? "Close contact options" : "Open chat and WhatsApp options"}
+          onClick={() => setMenu(!menu)}>
+          <i className={`fa ${menu ? "fa-times" : "fa-comments"}`} aria-hidden="true"></i>
         </button>
-      )}
+      </div>
+      <ChatBot open={chat} onClose={() => setChat(false)} />
     </>
   );
 }
@@ -413,8 +434,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <Navbar />
       {children}
       <Footer />
-      <BackToTop /><ChatBot />
-      <a href={company.whatsappHref} target="_blank" rel="noreferrer" className="m-wa" aria-label="Chat with QMEP on WhatsApp"><i className="fab fa-whatsapp" aria-hidden="true"></i></a>
+      <FloatingLauncher />
     </>
   );
 }

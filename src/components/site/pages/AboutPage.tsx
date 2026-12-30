@@ -85,7 +85,7 @@ const policies = [
       "Comply with applicable legal and other requirements related to sustainability, environmental protection and corporate social responsibility.",
       "Engage our stakeholders — clients, suppliers and community — to promote sustainable solutions and create long-term value together.",
       "Continuously improve our Sustainability Management System by setting measurable objectives, monitoring performance and reducing our environmental impact.",
-      "Foster a culture of sustainability through awareness, training and active participation at all levels of our organization.",
+      "Foster a culture of sustainability through awareness, training and active participation at all levels of our organisation.",
     ],
     closing: "We believe that sustainability is a shared responsibility. By integrating sustainable practices into our business strategy and daily operations, we will contribute to a greener environment, support healthier communities and build a more sustainable future.",
   },
@@ -163,7 +163,7 @@ export function AboutPage() {
               <span className="abx-mv-qi rx-pop" style={dl(900)}><Qi name="vision" /></span>
               <span className="ind-kicker"><T k="about.vision.kicker" d="Where we're going" line /></span>
               <h2><T k="about.vision.title" d="Our Vision" line /></h2>
-              <p><T k="about.vision.text" d="To be the MEP Contractor of Choice, recognized across the UAE and the Gulf region for engineering excellence, quality workmanship, reliable project delivery and lasting client relationships." /></p>
+              <p><T k="about.vision.text" d="To be the MEP Contractor of Choice, recognised across the UAE and the Gulf region for engineering excellence, quality workmanship, reliable project delivery and lasting client relationships." /></p>
             </div>
           </div>
         </div>

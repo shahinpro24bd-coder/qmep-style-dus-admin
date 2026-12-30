@@ -9,7 +9,7 @@ const hasEnglishWord = (s: string) => /[A-Za-z]{2,}/.test(s.replace(/[\w.]+@[\w.
 describe("English / Bangla toggle", () => {
   it("leaves English text untouched", () => {
     expect(translate("en", "About Us")).toBe("About Us");
-    expect(translate("en", company.phone)).toBe("01611-150748");
+    expect(translate("en", company.phone)).toBe(company.phone);
   });
   it("shows numbers in Bangla digits", () => {
     expect(translate("bn", "01611-150748")).toBe("০১৬১১-১৫০৭৪৮");

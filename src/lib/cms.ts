@@ -44,27 +44,45 @@ export function savedServices(v: unknown): CmsService[] | null {
 /** Saved FAQs, or null when nothing was saved or the saved list is the old built-in copy. */
 export function savedFaqs(v: unknown): CmsFaq[] | null {
   if (!Array.isArray(v) || !v.length) return null;
-  const list = v as CmsFaq[];
+  const list = (v as CmsFaq[]).filter((f) => typeof f?.q === "string" && f.q.trim() && typeof f?.a === "string" && f.a.trim());
+  if (!list.length) return null;
   return list.every((f) => staleFaqQs.has(f.q)) ? null : list;
 }
 
 /** Saved page texts without entries that still hold the old built-in wording. */
 export function savedTexts(v: unknown): Record<string, string> {
-  const out: Record<string, string> = { ...((v ?? {}) as Record<string, string>) };
+  const out: Record<string, string> = {};
+  for (const [k, val] of Object.entries((v ?? {}) as Record<string, unknown>))
+    if (typeof val === "string" && val.trim()) out[k] = val;
   for (const [k, old] of Object.entries(staleTexts)) if (out[k] === old) delete out[k];
   return out;
 }
 
 // Merges saved content into the shared site data in place, so every page picks it up.
 export function applyContent(c: SiteContent | null | undefined) {
-  Object.assign(company, defaults.company, c?.company ?? {});
+  // Empty/whitespace saved values must never blank live contact details.
+  const savedCompany: Record<string, unknown> = {};
+  for (const [k, val] of Object.entries(c?.company ?? {}))
+    if (typeof val === "string" ? val.trim() : val != null) savedCompany[k] = val;
+  Object.assign(company, defaults.company, savedCompany);
   const activeServices = savedServices(c?.services);
   for (const s of services) {
     const base = defaults.services.find((d) => d.slug === s.slug)!;
     const saved = activeServices?.find((d) => d.slug === s.slug);
     const img = saved?.image;
     const usableImg = img && !img.startsWith("/assets/") && !img.includes("id-preview--") && !(base.image.startsWith("/media/") && img.startsWith("/__l5e/"));
-    Object.assign(s, base, saved ? { ...saved, image: usableImg ? img : base.image, items: saved.items?.length ? saved.items : base.items } : {});
+    const clean = saved
+      ? {
+          title: typeof saved.title === "string" && saved.title.trim() ? saved.title : base.title,
+          summary: typeof saved.summary === "string" && saved.summary.trim() ? saved.summary : base.summary,
+          cta: typeof saved.cta === "string" && saved.cta.trim() ? saved.cta : base.cta,
+          image: usableImg ? img : base.image,
+          items: Array.isArray(saved.items) && saved.items.some((i) => typeof i === "string" && i.trim())
+            ? saved.items.filter((i) => typeof i === "string" && i.trim())
+            : base.items,
+        }
+      : {};
+    Object.assign(s, base, clean);
   }
   faqs.splice(0, faqs.length, ...(savedFaqs(c?.faqs) ?? defaults.faqs));
   setPageTexts(savedTexts(c?.texts));

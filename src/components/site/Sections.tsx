@@ -708,8 +708,9 @@ export function QuoteForm({ variant = "quote" }: { variant?: "quote" | "amc" }) 
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const v = (k: string) => String(f.get(k) ?? "").trim();
+    if (v("website")) { setSent(true); return; } // honeypot: bots fill this hidden field
     setBusy(true); setErr("");
-    let details = `${isAmc ? "[AMC Inquiry]" : "[Quote Request]"} ${v("details")}`;
+    let details = `${isAmc ? "[AMC Enquiry]" : "[Quote Request]"} ${v("details")}`;
     const attachment = f.get("attachment");
     if (attachment instanceof File && attachment.size > 0) {
       try {
@@ -726,7 +727,7 @@ export function QuoteForm({ variant = "quote" }: { variant?: "quote" | "amc" }) 
     const { supabase } = await import("@/integrations/supabase/client");
     const { error } = await supabase.from("quote_requests").insert({
       name: v("name"), company: v("company") || null, phone: v("phone"), email: v("email") || null,
-      location: v("location"), service: isAmc ? `AMC Inquiry — ${v("service")}` : v("service"), property_type: v("property_type") || (isAmc ? "AMC / Maintenance" : null), details,
+      location: v("location"), service: isAmc ? `AMC Enquiry — ${v("service")}` : v("service"), property_type: v("property_type") || (isAmc ? "AMC / Maintenance" : null), details,
     });
     setBusy(false);
     if (error) setErr("Sorry, we couldn't send your request. Please try again or call us.");
@@ -743,7 +744,8 @@ export function QuoteForm({ variant = "quote" }: { variant?: "quote" | "amc" }) 
   const h = { height: 55 };
   return (
     <form onSubmit={submit} className="qt-form row g-3 mx-0">
-      <div className="col-12 qt-form-head"><span className="qt-form-tag">{isAmc ? "AMC Inquiry" : <T k="form.tag" d="Request a Quotation" line />}</span><h3 className="mb-1">{isAmc ? "Tell Us About Your Building" : <T k="form.title" d="Tell Us About Your Project" />}</h3><p className="mb-0">{isAmc ? "Share your maintenance requirements and our team will get back to you with a tailored AMC proposal." : <T k="form.note" d="Share your project requirements and our team will get back to you." />}</p></div>
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
+      <div className="col-12 qt-form-head"><span className="qt-form-tag">{isAmc ? "AMC Enquiry" : <T k="form.tag" d="Request a Quotation" line />}</span><h3 className="mb-1">{isAmc ? "Tell Us About Your Building" : <T k="form.title" d="Tell Us About Your Project" />}</h3><p className="mb-0">{isAmc ? "Share your maintenance requirements and our team will get back to you with a tailored AMC proposal." : <T k="form.note" d="Share your project requirements and our team will get back to you." />}</p></div>
       <div className="col-12 col-sm-6"><input name="name" required maxLength={120} className="form-control" placeholder="Full Name" style={h} aria-label="Full Name" autoComplete="name" /></div>
       <div className="col-12 col-sm-6"><input name="company" maxLength={120} className="form-control" placeholder="Company Name (Optional)" style={h} aria-label="Company Name (Optional)" autoComplete="organization" /></div>
       <div className="col-12 col-sm-6"><input name="phone" required minLength={7} maxLength={40} type="tel" inputMode="tel" className="form-control" placeholder="Phone Number" style={h} aria-label="Phone Number" autoComplete="tel" /></div>
@@ -752,7 +754,7 @@ export function QuoteForm({ variant = "quote" }: { variant?: "quote" | "amc" }) 
       <div className="col-12 col-sm-6">
         <select name="service" required className="form-select" style={h} defaultValue="" aria-label={isAmc ? "Maintenance Plan Required" : "Service Required"}>
           <option value="" disabled>{isAmc ? "Maintenance Plan Required" : "Service Required"}</option>
-          {isAmc ? (<><option>Annual Maintenance Contract (AMC)</option><option>Operation &amp; Maintenance (O&amp;M)</option><option>Defects Liability Period (DLP)</option><option>Other Maintenance</option></>) : (<>{services.map((s) => <option key={s.slug}>{s.title}</option>)}<option>Other</option></>)}
+          {isAmc ? (<><option>Annual Maintenance Contracts (AMC)</option><option>Operation &amp; Maintenance (O&amp;M)</option><option>Defects Liability Period (DLP)</option><option>Other Maintenance</option></>) : (<>{services.map((s) => <option key={s.slug}>{s.title}</option>)}<option>Other</option></>)}
         </select>
       </div>
       <div className="col-12">

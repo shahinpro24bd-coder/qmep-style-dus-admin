@@ -44,7 +44,7 @@ export function AmcPage() {
       </Reveal>
       <Reveal as="div" className="band py-5" >
         <div className="container" id="amc-inquiry">
-          <SectionTitle k="amc.form" kicker="AMC Inquiry" title="Request Your AMC Proposal" />
+          <SectionTitle k="amc.form" kicker="AMC Enquiry" title="Request Your AMC Proposal" />
           <p className="text-center mx-auto mb-4" style={{ maxWidth: 800 }}>This form goes to our maintenance team as an AMC inquiry — separate from project quotations and career applications. Prefer WhatsApp? <a href={company.whatsappAmcHref} target="_blank" rel="noreferrer">Chat with our AMC team</a>.</p>
           <div className="mx-auto" style={{ maxWidth: 860 }}><QuoteForm variant="amc" /></div>
         </div>

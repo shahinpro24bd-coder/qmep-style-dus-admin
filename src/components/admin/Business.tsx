@@ -103,7 +103,7 @@ export function Customers() {
   const t = useTable("customers");
   return <CrudTable title="Customers" table="customers" {...t}
     fields={[{ key: "name", label: "Name", required: true }, { key: "company", label: "Company" }, { key: "phone", label: "Phone" }, { key: "email", label: "Email" }, { key: "address", label: "Address", wide: true }, { key: "notes", label: "Notes", type: "textarea" }]}
-    columns={[{ label: "Name", render: (r) => <strong>{r.name}</strong> }, { label: "Company", render: (r) => r.company }, { label: "Phone", render: (r) => r.phone && <a href={`tel:${r.phone}`}>{r.phone}</a> }, { label: "Email", render: (r) => r.email }, { label: "Address", render: (r) => r.address }]} />;
+    columns={[{ label: "Name", render: (r) => <strong>{r.name}</strong> }, { label: "Company", render: (r) => r.company }, { label: "Phone", render: (r) => r.phone && <a href={`tel:${String(r.phone).replace(/[^+0-9]/g, "")}`}>{r.phone}</a> }, { label: "Email", render: (r) => r.email }, { label: "Address", render: (r) => r.address }]} />;
 }
 
 export function Contracts() {

@@ -14,7 +14,6 @@ const interior = interiorSiteAsset.url;
 // Company details shown on the site. Licence and registration numbers are confidential: never add them here.
 export const company = {
   name: "QMEP Electromechanical and Interior Works LLC",
-  legalName: "QMEP Electromechanical Works LLC",
   short: "QMEP",
   phone: "+971 4 229 7339",
   phoneHref: "tel:+97142297339",
@@ -151,13 +150,13 @@ export const lifecycle = [
   { icon: "fa-tasks", title: "Snagging & Defect Rectification", text: "Systematic identification, rectification and closure of outstanding works and defects to achieve completion and handover." },
   { icon: "fa-clipboard-check", title: "Authority Inspections & Handover", text: "Coordination of authority inspections, technical documentation, required clearances and final project handover." },
   { icon: "fa-shield-alt", title: "Defects Liability Period (DLP)", text: "Technical assistance, defect rectification and maintenance support throughout the contractual defects liability period." },
-  { icon: "fa-tools", title: "Operation & Maintenance (O&M)", text: "Preventive and corrective maintenance, equipment servicing, system optimization and technical support." },
+  { icon: "fa-tools", title: "Operation & Maintenance (O&M)", text: "Preventive and corrective maintenance, equipment servicing, system optimisation and technical support." },
   { icon: "fa-calendar-check", title: "Annual Maintenance Contracts (AMC)", text: "Tailored maintenance programmes for the reliability, safety, efficiency and longevity of building services installations." },
 ];
 
 export const whyUs = [
   { icon: "fa-award", title: "Quality Excellence", text: "Maintaining high standards of workmanship, technical compliance and quality assurance at every stage." },
-  { icon: "fa-stopwatch", title: "Speed & Efficiency", text: "Optimizing resources, streamlining processes and adopting proactive execution for timely completion." },
+  { icon: "fa-stopwatch", title: "Speed & Efficiency", text: "Optimising resources, streamlining processes and adopting proactive execution for timely completion." },
   { icon: "fa-history", title: "Nearly 20 Years in UAE", text: "Established in 2007 in Dubai, delivering turnkey MEP and interior solutions." },
   { icon: "fa-handshake", title: "Client Satisfaction", text: "Tailored engineering solutions, accountability, lasting relationships and dependable after-sales support." },
   { icon: "fa-drafting-compass", title: "Technical Excellence", text: "Experienced engineers, 3D/BIM coordination, skilled workforce and modern construction practices." },

@@ -14,7 +14,7 @@ type Ctx = {
   pick: (k: string) => void;
 };
 
-const viewCtx: Ctx = { edit: false, get: (k, d) => pageTexts[k] ?? d, set() {}, pick() {} };
+const viewCtx: Ctx = { edit: false, get: (k, d) => pageTexts[k]?.trim() ? pageTexts[k] : d, set() {}, pick() {} };
 export const EditContext = createContext<Ctx>(viewCtx);
 export const useEditable = () => useContext(EditContext);
 

@@ -19,7 +19,9 @@ export const Route = createFileRoute("/api/public/img/$")({
         if (!data) return new Response("Not found", { status: 404 });
         return new Response(data, {
           headers: {
-            "content-type": data.type || "image/webp",
+            "content-type": data.type?.startsWith("image/") && data.type !== "image/svg+xml" ? data.type : "image/webp",
+            "x-content-type-options": "nosniff",
+            "content-security-policy": "sandbox",
             "cache-control": "public, max-age=31536000, immutable",
           },
         });

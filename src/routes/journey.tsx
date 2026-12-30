@@ -9,8 +9,10 @@ export const Route = createFileRoute("/journey")({
       { property: "og:title", content: "Our Journey Since 2007 | QMEP" },
       { property: "og:description", content: "Established in Dubai in 2007. Nearly 20 years of turnkey MEP delivery across the UAE." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.qmep.ae/journey" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://www.qmep.ae/journey" }],
   }),
   component: JourneyPage,
 });

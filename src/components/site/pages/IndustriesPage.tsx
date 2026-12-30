@@ -11,7 +11,7 @@ import { Reveal, dl } from "@/components/site/Reveal";
 import { T, Img } from "@/lib/editable";
 
 const list = [
-  { img: healthcareAsset.url, tag: "Oncology Center · Medical Infrastructure", icon: "fa-hospital", title: "Healthcare Facilities", text: "Specialized HVAC, electrical, CBS, plumbing, drainage, firefighting and fire alarm installations engineered for clinical environments." },
+  { img: healthcareAsset.url, tag: "Oncology Center · Medical Infrastructure", icon: "fa-hospital", title: "Healthcare Facilities", text: "Specialised HVAC, electrical, CBS, plumbing, drainage, firefighting and fire alarm installations engineered for clinical environments." },
   { img: alLehbabAsset.url, tag: "Villas · G+9 Buildings · Housing", icon: "fa-home", title: "Residential Developments", text: "Complete MEP, ELV and building services for villa communities and multi-storey residential buildings such as Al Lehbab and Al Warqa." },
   { img: yabaEntranceAsset.url, tag: "Restaurants · Hotels · Design & Build", icon: "fa-utensils", title: "Hospitality & F&B Fit-Out", text: "Turnkey BIM-based design, bespoke joinery, architectural finishes and integrated MEP works for restaurants and hospitality destinations." },
   { img: heritageAsset.url, tag: "Al Shindagha · Refurbishment", icon: "fa-landmark", title: "Cultural Heritage & Renovation", text: "Sensitive electromechanical construction and renovation integrating modern MEP and life safety systems within historic architecture." },

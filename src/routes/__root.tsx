@@ -8,13 +8,14 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { Suspense, lazy, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteLayout } from "@/components/site/Layout";
 import { useRouterState } from "@tanstack/react-router";
-import { Toaster } from "@/components/ui/sonner";
+// Toasts are admin-only; keep sonner out of the public bundle.
+const Toaster = lazy(() => import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })));
 import { applyContent } from "@/lib/cms";
 import { getSiteContent } from "@/lib/cms.functions";
 import type { SiteContent } from "@/lib/cms";
@@ -157,7 +158,10 @@ function RootComponent() {
   useEffect(() => {
     const extra = JSON.stringify(content ?? {}).match(/\/api\/public\/img\/[\w.-]+/g) ?? [];
     preloadSiteImages(Array.from(new Set(extra)));
-    predecodeImages([...serviceImageUrls, ...featuredProjectImageUrls]);
+    const path = window.location.pathname;
+    if (path === "/" || path.startsWith("/services") || path.startsWith("/projects")) {
+      predecodeImages([...serviceImageUrls, ...featuredProjectImageUrls]);
+    }
   }, [content]);
   const router = useRouter();
   useEffect(() => {
@@ -192,7 +196,11 @@ function RootComponent() {
           <Outlet />
         </SiteLayout>
       )}
-      <Toaster richColors position="top-center" />
+      {bare && (
+        <Suspense fallback={null}>
+          <Toaster richColors position="top-center" />
+        </Suspense>
+      )}
     </QueryClientProvider>
   );
 }

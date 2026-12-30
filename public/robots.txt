@@ -1,16 +1,31 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /admin
+Disallow: /auth
+Disallow: /api/auth
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin
+Disallow: /auth
+Disallow: /api/auth
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /admin
+Disallow: /auth
+Disallow: /api/auth
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /admin
+Disallow: /auth
+Disallow: /api/auth
 
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /auth
+Disallow: /api/auth
 
 Sitemap: https://www.qmep.ae/sitemap.xml

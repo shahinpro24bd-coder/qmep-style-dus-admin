@@ -18,7 +18,7 @@ export const company = {
   short: "QMEP",
   phone: "+971 4 229 7339",
   phoneHref: "tel:+97142297339",
-  mobile: "+971 58 5933214",
+  mobile: "+971 58 593 3214",
   mobileHref: "tel:+971585933214",
   fax: "+971 4 229 7449",
   whatsappHref: "https://wa.me/971585933214?text=Hi%20QMEP%2C%20I%27d%20like%20to%20inquire%20about%20a%20project%20quotation.",
@@ -180,7 +180,7 @@ export const faqs = [
   { q: "Does QMEP cover the full project lifecycle?", a: "Yes. We cover concept design, 3D/BIM coordination and authority approvals through procurement, installation, testing, adjusting and commissioning (TAB), snagging, authority inspections, handover, DLP, O&M and AMC." },
   { q: "How do you manage Quality, HSE and Sustainability?", a: "QMEP operates under formal Quality, HSE and Sustainability Policies led by management, with dedicated QA/QC Engineers and HSE Officers ensuring UAE regulatory compliance, defect prevention, zero-harm workplaces and sustainable construction practices." },
   { q: "Which areas of the UAE do you operate in?", a: "Headquartered in Deira, Dubai (Office 101-519, Hor Al Anz), we execute MEP and interior fit-out projects across Dubai, Abu Dhabi and the wider UAE." },
-  { q: "How can I request a quotation or pre-qualification proposal?", a: "Submit your project requirements via our website quotation form, call our Dubai office on +971 4 229 7339, or reach us on WhatsApp at +971 58 5933214." },
+  { q: "How can I request a quotation or pre-qualification proposal?", a: "Submit your project requirements via our website quotation form, call our Dubai office on +971 4 229 7339, or reach us on WhatsApp at +971 58 593 3214." },
 ];
 
 // Service card pictures, preloaded in the page head (low priority, after

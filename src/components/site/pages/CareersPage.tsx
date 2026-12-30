@@ -99,7 +99,7 @@ export function CareersPage() {
 
       <Reveal as="div" className="band py-5 crx">
         <span className="ab-gridbg" aria-hidden="true" />
-        <div className="container position-relative crx-split"><div className="crx-photo"><img src="/media/hero-2.webp" alt="QMEP team" loading="lazy" /><div><strong>Real MEP Projects. Across the UAE.</strong><span>HVAC • Electrical • Plumbing • Fire Fighting</span></div></div><div className="crx-main">
+        <div className="container position-relative crx-split"><div className="crx-photo"><img src="/media/hero-2.webp" alt="QMEP team" loading="lazy" decoding="async" width={1536} height={1024} /><div><strong>Real MEP Projects. Across the UAE.</strong><span>HVAC • Electrical • Plumbing • Fire Fighting</span></div></div><div className="crx-main">
           <SectionTitle k="careers.intro" kicker="Join Our Team" title="Build Your Career With QMEP" />
           <p className="text-center mx-auto mb-5 rx-up crx-lead" style={dl(300, { maxWidth: 820 })}>
             <T k="careers.intro.text" d="Our strength is our people: an experienced engineering team, a skilled workforce and dedicated professionals who take pride in quality work delivered on time. If you want to grow your career on real MEP projects across the UAE, we would like to hear from you." />
@@ -162,7 +162,7 @@ export function CareersPage() {
         <div ref={formRef} id="apply" className="container position-relative crx-apply">
           <div className="row g-5">
             <div className="col-lg-5">
-              <h4 className="section-title rx-left" style={dl(0)}><T k="careers.apply.kicker" d="Apply Now" line /></h4>
+              <p className="section-title rx-left" style={dl(0)}><T k="careers.apply.kicker" d="Apply Now" line /></p>
               <h2 className="display-5 mb-4"><Words k="careers.apply.title" d="Start Your Application" /></h2>
               <p className="mb-4 rx-up" style={dl(300)}>
                 <T k="careers.apply.lead" d="Fill in the form or email your CV to our team. If your role is not listed above, send a general application: we are always glad to meet skilled engineers, supervisors and technicians." />
@@ -193,22 +193,22 @@ export function CareersPage() {
                       <h3 className="mb-1"><T k="careers.form.title" d="Tell Us About Your Experience" /></h3>
                       <p className="mb-0"><T k="careers.form.note" d="Fill in your details below and include a link to your CV or portfolio if available." /></p>
                     </div>
-                    <div className="col-12 col-sm-6"><input name="name" required maxLength={120} className="form-control" placeholder="Full Name" style={h} /></div>
-                    <div className="col-12 col-sm-6"><input name="email" required maxLength={200} type="email" className="form-control" placeholder="Email Address" style={h} /></div>
-                    <div className="col-12 col-sm-6"><input name="phone" required maxLength={40} type="tel" className="form-control" placeholder="Phone Number" style={h} /></div>
-                    <div className="col-12 col-sm-6"><input name="location" required maxLength={120} className="form-control" placeholder="Current Location" style={h} /></div>
+                    <div className="col-12 col-sm-6"><input name="name" required maxLength={120} className="form-control" placeholder="Full Name" style={h} aria-label="Full Name" autoComplete="name" /></div>
+                    <div className="col-12 col-sm-6"><input name="email" required maxLength={200} type="email" inputMode="email" className="form-control" placeholder="Email Address" style={h} aria-label="Email Address" autoComplete="email" /></div>
+                    <div className="col-12 col-sm-6"><input name="phone" required minLength={7} maxLength={40} type="tel" inputMode="tel" className="form-control" placeholder="Phone Number" style={h} aria-label="Phone Number" autoComplete="tel" /></div>
+                    <div className="col-12 col-sm-6"><input name="location" required maxLength={120} className="form-control" placeholder="Current Location" style={h} aria-label="Current Location" autoComplete="address-level2" /></div>
                     <div className="col-12 col-sm-7">
-                      <select name="role" required className="form-select" style={h} value={selectedRole} onChange={(e) => setSelectedRole(e.target.value)}>
+                      <select name="role" required className="form-select" style={h} aria-label="Position applying for" value={selectedRole} onChange={(e) => setSelectedRole(e.target.value)}>
                         <option value="" disabled>Position Applying For</option>
                         {openings.map((job) => <option key={job.title} value={job.title}>{job.title}</option>)}
                         <option value="General Application">General Application</option>
                       </select>
                     </div>
                     <div className="col-12 col-sm-5">
-                      <input name="experience" type="number" min={0} max={50} step={1} className="form-control" placeholder="Years of Experience" style={h} />
+                      <input name="experience" type="number" min={0} max={50} step={1} inputMode="numeric" className="form-control" placeholder="Years of Experience" style={h} aria-label="Years of Experience" />
                     </div>
                     <div className="col-12">
-                      <textarea name="details" required maxLength={3000} className="form-control" rows={5} placeholder="Brief summary of your MEP experience, key projects, and CV / LinkedIn link"></textarea>
+                      <textarea name="details" required maxLength={3000} className="form-control" rows={5} aria-label="Experience summary and CV or LinkedIn link" placeholder="Brief summary of your MEP experience, key projects, and CV / LinkedIn link"></textarea>
                     </div>
                     {err && <div className="col-12 text-danger">{err}</div>}
                     <div className="col-12">

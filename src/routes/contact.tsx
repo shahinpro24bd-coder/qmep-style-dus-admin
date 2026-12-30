@@ -5,7 +5,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact QMEP | MEP Company in Dubai UAE" },
-      { name: "description", content: "Contact QMEP in Hor Al Anz, Deira, Dubai (Tel: +971 4 229 7339, Mobile: +971 58 5933214) for MEP contracting, interior fit-out, O&M and AMC quotations." },
+      { name: "description", content: "Contact QMEP in Hor Al Anz, Deira, Dubai (Tel: +971 4 229 7339, Mobile: +971 58 593 3214) for MEP contracting, interior fit-out, O&M and AMC quotations." },
       { property: "og:title", content: "Contact QMEP — Dubai, UAE" },
       { property: "og:description", content: "Office 101-519, Hor Al Anz, Deira, P.O. Box 66916, Dubai, UAE. Request a quotation today." },
       { property: "og:type", content: "website" },

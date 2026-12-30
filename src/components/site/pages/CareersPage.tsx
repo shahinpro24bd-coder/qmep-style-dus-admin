@@ -8,7 +8,7 @@ import { T } from "@/lib/editable";
 import { Qi, type QiName } from "@/components/site/Icons";
 
 const pillars: { icon: QiName; title: string; text: string }[] = [
-  { icon: "learning", title: "Learn From Experienced Engineers", text: "Work beside engineers and supervisors with nearly 20 years of UAE project experience, and build real skills in HVAC, electrical, plumbing and fire fighting works." },
+  { icon: "learning", title: "Learn From Experienced Engineers", text: "Work beside engineers and supervisors with nearly 20 years of UAE project experience, and build real skills in HVAC, electrical, plumbing and firefighting works." },
   { icon: "safety", title: "Safety Comes First", text: "Every site runs under our HSE Policy, with proper training, supervision and resources, so everyone goes home safe." },
   { icon: "growth", title: "Room To Grow", text: "From site to design office, we develop our people and give them more responsibility as their skills grow." },
   { icon: "team", title: "One Team, One Standard", text: "We work together with accountability and respect, and we share one goal on every project: quality work, delivered on time." },
@@ -22,7 +22,7 @@ const hiringSteps = [
 ];
 
 const openings = [
-  { title: "MEP Project / Site Engineer", dept: "Projects & Operations", type: "Full-Time", location: "Dubai, UAE", summary: "Lead day-to-day HVAC, electrical, plumbing and fire fighting works on site. You will coordinate with supervisors and foremen, follow approved drawings and see inspections through to handover." },
+  { title: "MEP Project / Site Engineer", dept: "Projects & Operations", type: "Full-Time", location: "Dubai, UAE", summary: "Lead day-to-day HVAC, electrical, plumbing and firefighting works on site. You will coordinate with supervisors and foremen, follow approved drawings and see inspections through to handover." },
   { title: "MEP Design & BIM Engineer", dept: "Engineering & BIM", type: "Full-Time", location: "Dubai, UAE", summary: "Prepare concept and detailed MEP designs, 3D models and coordinated shop drawings, and support authority approval submissions." },
   { title: "Quantity Surveyor / Estimation Engineer", dept: "Commercial & Procurement", type: "Full-Time", location: "Dubai, UAE", summary: "Prepare accurate MEP take-offs and estimates, compare supplier offers and support tender submissions and procurement." },
   { title: "HSE Officer / QA-QC Engineer", dept: "HSE & QA/QC", type: "Full-Time", location: "Dubai, UAE", summary: "Keep our sites safe and our work right first time through inspections, site audits, toolbox talks and complete handover records." },
@@ -208,7 +208,7 @@ export function CareersPage() {
                       <input name="experience" type="number" min={0} max={50} step={1} inputMode="numeric" className="form-control" placeholder="Years of Experience" style={h} aria-label="Years of Experience" />
                     </div>
                     <div className="col-12">
-                      <textarea name="details" required maxLength={3000} className="form-control" rows={5} aria-label="Experience summary and CV or LinkedIn link" placeholder="Brief summary of your MEP experience, key projects, and CV / LinkedIn link"></textarea>
+                      <textarea name="details" required maxLength={3000} className="form-control" rows={5} aria-label="Experience summary and CV or LinkedIn link" placeholder="Brief summary of your MEP experience, key projects, and CV link"></textarea>
                     </div>
                     {err && <div className="col-12 text-danger">{err}</div>}
                     <div className="col-12">

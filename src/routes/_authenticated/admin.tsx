@@ -249,7 +249,7 @@ function AdminPage() {
                   <small className="text-muted">{new Date(q.created_at).toLocaleString()}</small>
                 </div>
                 <p className="mb-1 mt-2"><strong>{q.service}</strong>{q.property_type ? ` · ${q.property_type}` : ""} · {q.location}</p>
-                <p className="mb-2"><a href={`tel:${q.phone}`}>{q.phone}</a>{q.email ? <> · <a href={`mailto:${q.email}`}>{q.email}</a></> : null}</p>
+                <p className="mb-2"><a href={`tel:${q.phone.replace(/[^+0-9]/g, "")}`}>{q.phone}</a>{q.email ? <> · <a href={`mailto:${q.email}`}>{q.email}</a></> : null}</p>
                 <p className="mb-3" style={{ whiteSpace: "pre-wrap" }}>{q.details}</p>
                 <div className="d-flex flex-wrap gap-2 mb-2">
                   <textarea className="form-control form-control-sm" rows={1} style={{ flex: "1 1 260px" }} placeholder="Internal notes…" defaultValue={q.notes ?? ""}

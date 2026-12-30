@@ -89,6 +89,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "MEP Contractor in Dubai Since 2007 | QMEP" },
       { property: "og:description", content: "Turnkey MEP, Fire Protection, ELV and Interior Fit-Out contractor in Dubai, UAE since 2007." },
       { property: "og:image", content: "https://www.qmep.ae/media/hero-qmep-worker-poster.webp" },
+      { property: "og:image:type", content: "image/webp" },
+      { property: "og:image:alt", content: "QMEP MEP engineer at work in Dubai" },
+      { property: "og:url", content: "https://www.qmep.ae/" },
       { property: "og:site_name", content: "QMEP" },
       { property: "og:locale", content: "en_AE" },
       { name: "keywords", content: "MEP contractor UAE, MEP contractor Dubai, MEP company UAE, mechanical electrical plumbing Dubai, fire protection Dubai, interior fit out Dubai" },
@@ -96,6 +99,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "geo.region", content: "AE-DU" },
       { name: "geo.placename", content: "Dubai" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "MEP Contractor in Dubai Since 2007 | QMEP" },
+      { name: "twitter:description", content: "Turnkey MEP, Fire Protection, ELV and Interior Fit-Out contractor in Dubai, UAE since 2007." },
+      { name: "twitter:image", content: "https://www.qmep.ae/media/hero-qmep-worker-poster.webp" },
       { name: "theme-color", content: "#0a1f44" },
     ],
     links: [
@@ -104,11 +110,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" },
-      { rel: "stylesheet", href: "/vendor/google-fonts.css" },
+      { rel: "stylesheet", href: "/vendor/google-fonts.css?v=2" },
       { rel: "preload", href: "/vendor/fonts/28b4864697d34d13.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       { rel: "preload", href: "/vendor/fonts/85b74afe32cc8c7c.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "/vendor/font-awesome.css" },
-      { rel: "stylesheet", href: "/vendor/bootstrap-icons.css" },
+      { rel: "stylesheet", href: "/vendor/font-awesome.css?v=2" },
+      { rel: "stylesheet", href: "/vendor/bootstrap-icons.css?v=2" },
       { rel: "stylesheet", href: "/vendor/bootstrap.min.css?v=2" },
       { rel: "stylesheet", href: "/vendor/template.css?v=2" },
       { rel: "stylesheet", href: appCss },
@@ -132,7 +138,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context":"https://schema.org","@type":"LocalBusiness","name":"QMEP Electromechanical and Interior Works LLC","url":"https://www.qmep.ae/","telephone":"+971 58 593 3214","email":"info@qmep.ae","foundingDate":"2007","logo":"https://www.qmep.ae/media/qmep-logo.png","image":"https://www.qmep.ae/media/hero-qmep-worker-poster.webp","sameAs":["https://facebook.com/people/QMEP-Electromechanical-And-Interior-Works-LLC/61597506310391/","https://youtube.com/@qmepuae"],"openingHours":"Mo-Sa 08:00-18:00","address":{"@type":"PostalAddress","streetAddress":"Office 101-519, Hor Al Anz, Deira","addressLocality":"Dubai","postalCode":"66916","addressCountry":"AE"},"areaServed":["Dubai","Abu Dhabi","Sharjah","Ajman","Ras Al Khaimah","Fujairah","Umm Al Quwain","United Arab Emirates"],"description":"MEP contractor in Dubai, UAE since 2007 - turnkey Mechanical, Electrical, Plumbing, Fire Protection, ELV/BMS and Interior Fit-Out contractor since 2007.","makesOffer":["MEP Contracting","HVAC","Electrical","Plumbing","Fire Protection","ELV BMS","Interior Fit-Out","AMC Maintenance"]})}} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://www.qmep.ae/#business","name":"QMEP Electromechanical and Interior Works LLC","url":"https://www.qmep.ae/","telephone":"+971 4 229 7339","email":"info@qmep.ae","foundingDate":"2007","logo":"https://www.qmep.ae/media/qmep-logo.png","image":"https://www.qmep.ae/media/hero-qmep-worker-poster.webp","sameAs":["https://facebook.com/people/QMEP-Electromechanical-And-Interior-Works-LLC/61597506310391/","https://youtube.com/@qmepuae"],"openingHours":"Mo-Sa 08:00-18:00","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"18:00"},"address":{"@type":"PostalAddress","streetAddress":"Office 101-519, Hor Al Anz, Deira, P.O. Box 66916","addressLocality":"Dubai","addressCountry":"AE"},"areaServed":["Dubai","Abu Dhabi","Sharjah","Ajman","Ras Al Khaimah","Fujairah","Umm Al Quwain","United Arab Emirates"],"description":"Turnkey Mechanical, Electrical, Plumbing, Fire Protection, ELV/BMS and Interior Fit-Out contractor in Dubai, UAE since 2007.","makesOffer":{"@type":"OfferCatalog","name":"MEP Services","itemListElement":["MEP Contracting","HVAC","Electrical","Plumbing","Fire Protection","ELV BMS","Interior Fit-Out","AMC Maintenance"].map((n)=>({"@type":"Offer","itemOffered":{"@type":"Service","name":n}}))}})}} />
       </head>
       <body>
         {children}

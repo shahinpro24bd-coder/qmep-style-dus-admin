@@ -74,10 +74,10 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
   },
   elv: {
-    intro: "We design, supply, install, integrate, test and commission Extra-Low Voltage (ELV), security, communication and smart building systems that deliver enhanced safety, connectivity, centralized monitoring and operational efficiency.",
+    intro: "We design, supply, install, integrate, test and commission Extra-Low Voltage (ELV), security, communication and smart building systems that deliver enhanced safety, connectivity, centralised monitoring and operational efficiency.",
     stats: [{ value: "CCTV", label: "& access control" }, { value: "BMS", label: "smart automation" }, { value: "Wi-Fi", label: "& intercoms" }],
     signsTitle: "What Our ELV & Smart Building Scope Covers",
-    signs: ["IP-based CCTV surveillance, cameras, recording & monitoring stations", "Electronic access control, card readers, biometrics & door controllers", "Building Management Systems (BMS) for centralized HVAC & MEP control", "Audio and video intercom systems for residential & commercial facilities", "Automated gate barriers, vehicle access & parking management", "Wi-Fi & wireless network infrastructure and coverage planning"],
+    signs: ["IP-based CCTV surveillance, cameras, recording & monitoring stations", "Electronic access control, card readers, biometrics & door controllers", "Building Management Systems (BMS) for centralised HVAC & MEP control", "Audio and video intercom systems for residential & commercial facilities", "Automated gate barriers, vehicle access & parking management", "Wi-Fi & wireless network infrastructure and coverage planning"],
     benefits: [
       { icon: "fa-video", title: "Enhanced Security", text: "Integrated CCTV, biometric access control, intercoms and gate barriers." },
       { icon: "fa-microchip", title: "Centralized BMS Control", text: "Smart monitoring and automation of HVAC, electrical and building services." },
@@ -85,22 +85,22 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
     faqs: [
       { q: "What ELV and smart building systems do you provide?", a: "IP-based CCTV surveillance, electronic and biometric access control, Building Management Systems (BMS), audio & video intercoms, gate barriers and Wi-Fi wireless networks." },
-      { q: "Can BMS monitor HVAC and electrical systems together?", a: "Yes. Our BMS solutions provide centralized monitoring, control and integration of HVAC, electrical and mechanical building services." },
+      { q: "Can BMS monitor HVAC and electrical systems together?", a: "Yes. Our BMS solutions provide centralised monitoring, control and integration of HVAC, electrical and mechanical building services." },
       { q: "Do you integrate ELV within turnkey MEP contracts?", a: "Yes. We deliver ELV, security and smart building systems fully coordinated with our electrical, fire safety and interior fit-out teams." },
     ],
   },
   interior: {
-    intro: "QMEP delivers end-to-end interior design and fit-out solutions combining creative design, 3D visualization, BIM modelling, bespoke craftsmanship and seamless MEP integration — from initial concept and material procurement to final project handover.",
+    intro: "QMEP delivers end-to-end interior design and fit-out solutions combining creative design, 3D visualisation, BIM modelling, bespoke craftsmanship and seamless MEP integration — from initial concept and material procurement to final project handover.",
     stats: [{ value: "3D/BIM", label: "design & modelling" }, { value: "Turnkey", label: "design & build" }, { value: "MEP", label: "fully integrated" }],
     signsTitle: "What Our Interior Design & Fit-Out Scope Covers",
-    signs: ["Interior concept development, space planning, 3D visualization & BIM modelling", "Civil & architectural fit-out: masonry, plastering, screeding & partitioning", "Gypsum partitions, suspended ceilings, decorative ceilings & bulkheads", "Marble, granite, natural stone, porcelain, ceramic, vinyl & timber flooring", "Wall panelling, feature walls, stone cladding, painting & bespoke joinery", "Commercial & hospitality fit-out with seamless MEP coordination & handover"],
+    signs: ["Interior concept development, space planning, 3D visualisation & BIM modelling", "Civil & architectural fit-out: masonry, plastering, screeding & partitioning", "Gypsum partitions, suspended ceilings, decorative ceilings & bulkheads", "Marble, granite, natural stone, porcelain, ceramic, vinyl & timber flooring", "Wall panelling, feature walls, stone cladding, painting & bespoke joinery", "Commercial & hospitality fit-out with seamless MEP coordination & handover"],
     benefits: [
-      { icon: "fa-cubes", title: "3D & BIM Design-Build", text: "Photorealistic 3D visualizations, BIM coordination and construction drawings." },
+      { icon: "fa-cubes", title: "3D & BIM Design-Build", text: "Photorealistic 3D visualisations, BIM coordination and construction drawings." },
       { icon: "fa-paint-roller", title: "Bespoke Craftsmanship", text: "Custom joinery, marble/stone flooring, decorative ceilings and feature finishes." },
       { icon: "fa-cogs", title: "Single-Point MEP + Fit-Out", text: "Electrical, lighting, HVAC, plumbing and fire safety seamlessly integrated." },
     ],
     faqs: [
-      { q: "What interior design and fit-out works does QMEP execute?", a: "Concept & space planning, 3D visualization & BIM modelling, civil & architectural works, gypsum & ceilings, marble/stone/tile/timber flooring, wall cladding & finishes, bespoke joinery and full MEP integration." },
+      { q: "What interior design and fit-out works does QMEP execute?", a: "Concept & space planning, 3D visualisation & BIM modelling, civil & architectural works, gypsum & ceilings, marble/stone/tile/timber flooring, wall cladding & finishes, bespoke joinery and full MEP integration." },
       { q: "Have you delivered commercial and restaurant fit-out projects?", a: "Yes. Our completed design-and-build fit-outs include SushiWama Restaurant at Yas Mall (Abu Dhabi) and YABA ARZAZ Restaurant at Awqaff Mall (Dubai)." },
       { q: "Do you handle authority inspections and snagging before handover?", a: "Yes. We manage material procurement, installation, quality control, snagging, defect rectification, statutory inspections and final handover." },
     ],

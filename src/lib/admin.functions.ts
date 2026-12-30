@@ -85,7 +85,7 @@ export const adminUpload = createServerFn({ method: "POST" })
     if (!(d instanceof FormData)) throw new Error("Invalid upload");
     const file = d.get("file"), name = d.get("name");
     if (!(file instanceof File) || typeof name !== "string" || !/^uploads\/[A-Za-z0-9.-]+$/.test(name)) throw new Error("Invalid upload");
-    if (!file.type.startsWith("image/") || file.size > 10 * 1024 * 1024) throw new Error("Images up to 10MB only");
+    if (!file.type.startsWith("image/") || file.type === "image/svg+xml" || file.size > 10 * 1024 * 1024) throw new Error("Images up to 10MB only (no SVG)");
     return { file, name };
   })
   .handler(async ({ data }) => {
@@ -123,7 +123,7 @@ export const uploadQuoteAttachment = createServerFn({ method: "POST" })
     const safe = data.file.name.replace(/[^A-Za-z0-9._-]/g, "-").slice(-80);
     const path = `quote-uploads/${crypto.randomUUID()}-${safe}`;
     const db = await admin();
-    const { error } = await db.storage.from("site-media").upload(path, bytes, { contentType: data.file.type || "application/octet-stream" });
+    const { error } = await db.storage.from("site-media").upload(path, bytes, { contentType: ({ pdf: "application/pdf", xls: "application/vnd.ms-excel", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", csv: "text/csv", dwg: "application/acad" } as Record<string, string>)[data.ext] ?? "application/octet-stream" });
     if (error) throw new Error("Upload failed. Please send the file on WhatsApp instead.");
     return { path };
   });

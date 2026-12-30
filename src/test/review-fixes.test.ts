@@ -164,8 +164,8 @@ describe("qmep.ae review fixes round 5", () => {
   });
   it("quote, AMC and careers leads are saved separately", () => {
     const sections = read("src/components/site/Sections.tsx");
-    expect(sections).toContain('"[AMC Inquiry]"');
-    expect(sections).toContain("AMC Inquiry — ${v(\"service\")}");
+    expect(sections).toContain('"[AMC Enquiry]"');
+    expect(sections).toContain("AMC Enquiry — ${v(\"service\")}");
     expect(read("src/components/site/pages/AmcPage.tsx")).toContain('<QuoteForm variant="amc" />');
     const careers = read("src/components/site/pages/CareersPage.tsx");
     expect(careers).toContain('property_type: "Career Application"');
@@ -192,7 +192,7 @@ describe("qmep.ae review fixes round 6", () => {
     const round6 = css.slice(css.indexOf("Review fix pack round 6"));
     expect(round6).toContain('"Plus Jakarta Sans"');
     expect(round6).toContain(".hx-accent { text-transform: none;");
-    expect(round6).not.toContain("font-family: Georgia");
+    expect(css).not.toContain("Georgia");
     expect(read("src/routes/__root.tsx")).toContain("Plus+Jakarta+Sans:wght@400;500;600;700;800");
   });
   it("Main Contractors card label matches the card, stale CMS guarded", () => {

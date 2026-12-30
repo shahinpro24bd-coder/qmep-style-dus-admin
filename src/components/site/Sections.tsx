@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent } from "react";
 import servicesVideoAsset from "@/assets/services-bg-hd.mp4.asset.json";
 import servicesPosterAsset from "@/assets/services-bg-hd-poster.webp.asset.json";
 import whyVideoAsset from "@/assets/why-engineer-hd.mp4.asset.json";
@@ -643,7 +643,7 @@ export function Faq() {
 
         <div className="fqc-chat fqc-chat-single">
           <div className="fqc-chat-head">
-            <span className="fqc-avatar"><img src={qmepLogoAsset.url} alt="QMEP" loading="lazy" decoding="async" /></span>
+            <span className="fqc-avatar"><img src={qmepLogoAsset.url} alt="QMEP" loading="lazy" decoding="async" width={826} height={220} /></span>
             <span className="fqc-chat-who">
               <strong>QMEP</strong>
               <small><span className="fqc-online" /> Ask our team</small>
@@ -659,7 +659,7 @@ export function Faq() {
                 </div>
                 <div className="fqc-typing" aria-hidden="true"><span /><span /><span /></div>
                 <div className="fqc-msg fqc-msg-a">
-                  <span className="fqc-msg-avatar"><img src={qmepLogoAsset.url} alt="" loading="lazy" decoding="async" /></span>
+                  <span className="fqc-msg-avatar"><img src={qmepLogoAsset.url} alt="" loading="lazy" decoding="async" width={826} height={220} /></span>
                   <div className="fqc-bubble fqc-bubble-a"><p><T k={`faqs.${qi}.a`} d={faqs[qi].a} /></p></div>
                 </div>
               </div>
@@ -701,6 +701,9 @@ export function QuoteForm({ variant = "quote" }: { variant?: "quote" | "amc" }) 
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const attachId = `quote-attachment-${uid}`;
+  const privacyId = `quote-privacy-${uid}`;
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
@@ -741,30 +744,30 @@ export function QuoteForm({ variant = "quote" }: { variant?: "quote" | "amc" }) 
   return (
     <form onSubmit={submit} className="qt-form row g-3 mx-0">
       <div className="col-12 qt-form-head"><span className="qt-form-tag">{isAmc ? "AMC Inquiry" : <T k="form.tag" d="Request a Quotation" line />}</span><h3 className="mb-1">{isAmc ? "Tell Us About Your Building" : <T k="form.title" d="Tell Us About Your Project" />}</h3><p className="mb-0">{isAmc ? "Share your maintenance requirements and our team will get back to you with a tailored AMC proposal." : <T k="form.note" d="Share your project requirements and our team will get back to you." />}</p></div>
-      <div className="col-12 col-sm-6"><input name="name" required maxLength={120} className="form-control" placeholder="Full Name" style={h} /></div>
-      <div className="col-12 col-sm-6"><input name="company" maxLength={120} className="form-control" placeholder="Company Name (Optional)" style={h} /></div>
-      <div className="col-12 col-sm-6"><input name="phone" required maxLength={40} type="tel" className="form-control" placeholder="Phone Number" style={h} /></div>
-      <div className="col-12 col-sm-6"><input name="email" maxLength={200} type="email" className="form-control" placeholder="Email Address (Optional)" style={h} /></div>
-      <div className="col-12 col-sm-6"><input name="location" required maxLength={200} className="form-control" placeholder="Project Location" style={h} /></div>
+      <div className="col-12 col-sm-6"><input name="name" required maxLength={120} className="form-control" placeholder="Full Name" style={h} aria-label="Full Name" autoComplete="name" /></div>
+      <div className="col-12 col-sm-6"><input name="company" maxLength={120} className="form-control" placeholder="Company Name (Optional)" style={h} aria-label="Company Name (Optional)" autoComplete="organization" /></div>
+      <div className="col-12 col-sm-6"><input name="phone" required minLength={7} maxLength={40} type="tel" inputMode="tel" className="form-control" placeholder="Phone Number" style={h} aria-label="Phone Number" autoComplete="tel" /></div>
+      <div className="col-12 col-sm-6"><input name="email" maxLength={200} type="email" inputMode="email" className="form-control" placeholder="Email Address (Optional)" style={h} aria-label="Email Address (Optional)" autoComplete="email" /></div>
+      <div className="col-12 col-sm-6"><input name="location" required maxLength={200} className="form-control" placeholder="Project Location" style={h} aria-label="Project Location" autoComplete="address-level2" /></div>
       <div className="col-12 col-sm-6">
-        <select name="service" required className="form-select" style={h} defaultValue="">
+        <select name="service" required className="form-select" style={h} defaultValue="" aria-label={isAmc ? "Maintenance Plan Required" : "Service Required"}>
           <option value="" disabled>{isAmc ? "Maintenance Plan Required" : "Service Required"}</option>
           {isAmc ? (<><option>Annual Maintenance Contract (AMC)</option><option>Operation &amp; Maintenance (O&amp;M)</option><option>Defects Liability Period (DLP)</option><option>Other Maintenance</option></>) : (<>{services.map((s) => <option key={s.slug}>{s.title}</option>)}<option>Other</option></>)}
         </select>
       </div>
       <div className="col-12">
-        <select name="property_type" className="form-select" style={h} defaultValue="">
+        <select name="property_type" className="form-select" style={h} defaultValue="" aria-label="Project Type">
           <option value="" disabled>Project Type</option>
           <option>Healthcare Facility</option><option>Residential Development</option><option>Commercial &amp; Retail</option>
           <option>Hospitality &amp; Restaurant Fit-Out</option><option>Cultural Heritage &amp; Renovation</option><option>Industrial &amp; Infrastructure</option><option>Other</option>
         </select>
       </div>
-      <div className="col-12"><textarea name="details" required maxLength={3000} className="form-control" rows={5} placeholder={isAmc ? "Building type, systems to maintain, current issues" : "Project Details"}></textarea></div>
+      <div className="col-12"><textarea name="details" required maxLength={3000} className="form-control" rows={5} aria-label={isAmc ? "Maintenance details" : "Project Details"} placeholder={isAmc ? "Building type, systems to maintain, current issues" : "Project Details"}></textarea></div>
       <div className="col-12">
-        <label className="form-label small mb-1" htmlFor="quote-attachment">Drawings / BOQ (optional, PDF, Excel, CSV or DWG, max 10MB)</label>
-        <input id="quote-attachment" name="attachment" type="file" className="form-control" accept=".pdf,.xls,.xlsx,.csv,.dwg" aria-describedby="quote-privacy" />
+        <label className="form-label small mb-1" htmlFor={attachId}>Drawings / BOQ (optional, PDF, Excel, CSV or DWG, max 10MB)</label>
+        <input id={attachId} name="attachment" type="file" className="form-control" accept=".pdf,.xls,.xlsx,.csv,.dwg" aria-describedby={privacyId} />
       </div>
-      <div className="col-12"><p id="quote-privacy" className="qt-privacy mb-0"><i className="fa fa-lock" aria-hidden="true"></i> <T k="form.privacy" d="Your details and any drawings or BOQ you attach are used only to prepare your quotation. Files are stored privately and are never shared publicly." /></p></div>
+      <div className="col-12"><p id={privacyId} className="qt-privacy mb-0"><i className="fa fa-lock" aria-hidden="true"></i> <T k="form.privacy" d="Your details and any drawings or BOQ you attach are used only to prepare your quotation. Files are stored privately and are never shared publicly." /></p></div>
       {err && <div className="col-12 text-danger" role="alert">{err}</div>}
       <div className="col-12"><button className="btn btn-primary w-100 py-3" type="submit" disabled={busy}>{busy ? "Sending…" : isAmc ? "Request AMC Proposal" : <T k="form.button" d="Request a Quotation" line />}</button></div>
     </form>

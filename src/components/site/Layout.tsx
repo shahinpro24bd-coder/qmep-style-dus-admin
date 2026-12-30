@@ -58,6 +58,7 @@ const navLinks = [
 const moreLinks = [
   { to: "/amc", label: "AMC Packages", desc: "Annual maintenance plans", icon: "fa-file-contract" },
   { to: "/industries", label: "Industries We Serve", desc: "Residential, commercial & more", icon: "fa-industry" },
+  { to: "/journey", label: "Our Journey", desc: "QMEP since 2007", icon: "fa-route" },
 ] as const;
 
 export function Navbar() {
@@ -134,7 +135,7 @@ export function Navbar() {
         <div className="qn-inner">
           <span className="qn-glow" aria-hidden="true" />
           <Link to="/" className="qn-brand" onClick={close} aria-label="QMEP home">
-            <img src={qmepLogo.url} alt="QMEP — Where Quality Meets Speed" className="qn-logo" />
+            <img src={qmepLogo.url} alt="QMEP — Where Quality Meets Speed" className="qn-logo" width={826} height={220} />
           </Link>
 
           <nav ref={navRef} className="qn-links" aria-label="Main" onMouseLeave={toActive}>
@@ -147,7 +148,7 @@ export function Navbar() {
               </Link>
             ))}
             <div className="qn-more" style={{ "--i": navLinks.length } as CSSProperties}>
-              <button type="button" className={`qn-link qn-more-btn ${moreActive ? "is-active" : ""}`} aria-haspopup="true" aria-label="More pages: AMC Packages and Industries We Serve"
+              <button type="button" className={`qn-link qn-more-btn ${moreActive ? "is-active" : ""}`} aria-haspopup="true" aria-label="More pages: AMC Packages, Industries We Serve and Our Journey"
                 onMouseEnter={(e) => moveTo(e.currentTarget)} onFocus={(e) => moveTo(e.currentTarget)}>
                 More<i className="fa fa-chevron-down"></i>
               </button>
@@ -239,7 +240,7 @@ export function PageHeader({ title, crumb, image, k }: { title: string; crumb: s
 export function SectionTitle({ kicker, title, k }: { kicker: string; title: string; k?: string | undefined }) {
   return (
     <div className="text-center mx-auto mb-5" style={{ maxWidth: 650 }}>
-      <h4 className="section-title rx-up" style={dl(0)}><T k={k && `${k}.kicker`} d={kicker} line /></h4>
+      <p className="section-title rx-up" style={dl(0)}><T k={k && `${k}.kicker`} d={kicker} line /></p>
       <h2 className="display-5 mb-4"><Words k={k && `${k}.title`} d={title} /></h2>
     </div>
   );
@@ -252,6 +253,7 @@ const quickLinks = [
   { to: "/projects", label: "Projects" },
   { to: "/careers", label: "Careers" },
   { to: "/amc", label: "AMC Packages" },
+  { to: "/journey", label: "Our Journey" },
   { to: "/contact", label: "Contact Us" },
 ] as const;
 
@@ -328,12 +330,12 @@ export function Footer() {
           <div className="col-lg-3 col-md-6 ft-in" style={dl(300)}>
             <h3 className="text-light mb-4 ft-h" style={dl(300)}><T k="footer.contactTitle" d="Contact" line /></h3>
             {[
-              { icon: "fa fa-map-marker-alt", text: company.address },
-              { icon: "fa fa-phone-alt", text: `${company.phone} (Office)` },
-              { icon: "fab fa-whatsapp", text: `${company.mobile} (Mobile / WhatsApp)` },
-              { icon: "fa fa-envelope", text: company.email },
+              { icon: "fa fa-map-marker-alt", text: company.address, href: undefined },
+              { icon: "fa fa-phone-alt", text: `${company.phone} (Office)`, href: company.phoneHref },
+              { icon: "fab fa-whatsapp", text: `${company.mobile} (Mobile / WhatsApp)`, href: company.whatsappHref },
+              { icon: "fa fa-envelope", text: company.email, href: `mailto:${company.email}` },
             ].map((x) => (
-              <p key={x.icon} className="mb-2 ft-contact"><i className={`${x.icon} text-primary me-3`}></i>{x.text}</p>
+              <p key={x.icon} className="mb-2 ft-contact"><i className={`${x.icon} text-primary me-3`} aria-hidden="true"></i>{x.href ? <a href={x.href} {...(x.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>{x.text}</a> : x.text}</p>
             ))}
           </div>
         </div>
@@ -430,9 +432,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   usePauseOffscreen();
   return (
     <>
+      <a className="qm-skip" href="#main-content">Skip to content</a>
       <Topbar />
       <Navbar />
-      {children}
+      <main id="main-content">{children}</main>
       <Footer />
       <FloatingLauncher />
     </>

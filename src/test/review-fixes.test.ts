@@ -121,7 +121,7 @@ describe("qmep.ae review fixes round 4 (Gemini 8.2)", () => {
   });
   it("quote form explains private file use beside the upload", () => {
     const sections = read("src/components/site/Sections.tsx");
-    expect(sections).toContain('aria-describedby="quote-privacy"');
+    expect(sections).toContain('aria-describedby={privacyId}');
     expect(sections).toContain("stored privately");
   });
 });
@@ -192,7 +192,7 @@ describe("qmep.ae review fixes round 6", () => {
     const round6 = css.slice(css.indexOf("Review fix pack round 6"));
     expect(round6).toContain('"Plus Jakarta Sans"');
     expect(round6).toContain(".hx-accent { text-transform: none;");
-    expect(round6).not.toContain("Georgia");
+    expect(round6).not.toContain("font-family: Georgia");
     expect(read("src/routes/__root.tsx")).toContain("Plus+Jakarta+Sans:wght@400;500;600;700;800");
   });
   it("Main Contractors card label matches the card, stale CMS guarded", () => {

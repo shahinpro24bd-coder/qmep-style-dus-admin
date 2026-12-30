@@ -6556,3 +6556,10 @@ h1, h2, h3, h4, h5, h6,
 .qm-float-item:hover { color: #0a2a54; border-color: rgba(232, 169, 28, .7); }
 .qm-float-item .qm-float-wa { color: #1faa55; font-size: 1.05rem; }
 .qm-chat-box { right: 18px !important; bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important; }
+
+/* Round 7 bug hunt: skip link (keyboard/screen-reader), visually hidden until focus */
+.qm-skip { position: absolute; left: 12px; top: -60px; z-index: 2000; padding: .65rem 1rem; border-radius: 999px; background: #0a2a54; color: #fff; font-weight: 700; text-decoration: none; transition: top .2s; }
+.qm-skip:focus { top: 12px; color: #fff; }
+p.section-title { margin-bottom: .5rem; }
+.ft-contact a { color: inherit; text-decoration: none; }
+.ft-contact a:hover, .ft-contact a:focus-visible { color: #fff; text-decoration: underline; }

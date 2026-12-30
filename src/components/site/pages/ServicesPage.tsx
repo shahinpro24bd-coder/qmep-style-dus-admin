@@ -42,7 +42,7 @@ export function ServicesPage() {
                   </div>
                 </div>
                 <div className="col-lg-7">
-                  <h4 className="section-title rx-left" style={dl(150)}>0{n + 1}</h4>
+                  <p className="section-title rx-left" style={dl(150)}>0{n + 1}</p>
                   <h2 className="display-6 mb-3"><Words k={`services.${n}.title`} d={s.title} /></h2>
                   <p className="mb-4 rx-up" style={dl(350)}><T k={`services.${n}.summary`} d={s.summary} /></p>
                   <div className="row">

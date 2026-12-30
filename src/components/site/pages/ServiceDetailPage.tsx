@@ -142,8 +142,8 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
             <div className="col-lg-8">
               {d.faqs.map((f, i) => (
                 <div key={f.q} className={`sd-q rx-up ${openQ === i ? "is-open" : ""}`} style={dl(200 + i * 90)}>
-                  <button type="button" onClick={() => setOpenQ(openQ === i ? -1 : i)}>
-                    <span><T k={`${p}.faq.${i}.q`} d={f.q} /></span><i className="fa fa-plus"></i>
+                  <button type="button" aria-expanded={openQ === i} onClick={() => setOpenQ(openQ === i ? -1 : i)}>
+                    <span><T k={`${p}.faq.${i}.q`} d={f.q} /></span><i className="fa fa-plus" aria-hidden="true"></i>
                   </button>
                   <div className="sd-a"><p><T k={`${p}.faq.${i}.a`} d={f.a} /></p></div>
                 </div>

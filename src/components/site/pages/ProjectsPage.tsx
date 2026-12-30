@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import heritageHeroAsset from "@/assets/project-heritage-village.webp.asset.json";
 import { projectFilters, selectedProjects, type PortfolioProject, type ProjectCategory } from "@/lib/projects";
 import { PageHeader, SectionTitle } from "@/components/site/Layout";
@@ -11,6 +11,7 @@ export function ProjectsPage() {
   const [filter, setFilter] = useState<ProjectCategory>("All");
   const [touched, setTouched] = useState(false);
   const [active, setActive] = useState<PortfolioProject | null>(null);
+  useEffect(() => { if (!active) return; const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setActive(null); }; window.addEventListener("keydown", onKey); document.body.style.overflow = "hidden"; return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; }; }, [active]);
   const base = touched ? 0 : 600;
   const shown = filter === "All" ? selectedProjects : selectedProjects.filter((p) => p.category === filter);
 
@@ -76,7 +77,7 @@ export function ProjectsPage() {
             </button>
             <div className="pj-modal-media">
               <img src={active.image} alt={active.title} loading="eager" decoding="async" width={1000} height={625} />
-              {active.galleryImage && <img src={active.galleryImage} alt={`${active.title} — site execution`} loading="lazy" decoding="async" />}
+              {active.galleryImage && <img src={active.galleryImage} alt={`${active.title} — site execution`} loading="lazy" decoding="async" width={1000} height={625} />}
             </div>
             <div className="pj-modal-body">
               <span className="pj-modal-tag">{active.sector} · {active.location}</span>

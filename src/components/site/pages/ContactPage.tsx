@@ -23,7 +23,7 @@ export function ContactPage() {
         <div className="container position-relative">
           <div className="row g-5">
             <div className="col-lg-6">
-              <h4 className="section-title rx-left" style={dl(0)}><T k="contact.kicker" d="Contact Us" line /></h4>
+              <p className="section-title rx-left" style={dl(0)}><T k="contact.kicker" d="Contact Us" line /></p>
               <h2 className="display-5 mb-4"><Words k="contact.title" d="Looking for a Reliable MEP Contractor?" /></h2>
               <p className="mb-4 rx-up" style={dl(400)}><T k="contact.lead" d="Contact QMEP Electromechanical and Interior Works LLC to discuss your MEP contracting, interior fit-out, DLP, O&M or AMC requirements across the UAE." /></p>
               <div className="row g-4">

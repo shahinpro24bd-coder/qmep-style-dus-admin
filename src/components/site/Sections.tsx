@@ -331,7 +331,7 @@ function WhoGlass({ audiences }: { audiences: Audience[] }) {
             <article key={a.title} className="wwg-card" style={{ ["--i" as string]: i }}>
               <span className="wwg-num">{String(i + 1).padStart(2, "0")}</span>
               <span className="wwg-icon"><i className={`fa ${a.icon}`}></i></span>
-              <span className="wwg-sub"><T k={`aud.${i}.sub`} d={a.sub} line /></span>
+              <span className="wwg-sub"><T k={i === 1 ? "aud.1.sub2" : `aud.${i}.sub`} d={a.sub} line /></span>
               <h3 className="wwg-ptitle"><T k={`aud.${i}.title`} d={a.title} /></h3>
               <p className="wwg-text"><T k={`aud.${i}.text`} d={a.text} /></p>
               <span className="wwg-foot">
@@ -399,7 +399,7 @@ function WhoHex({ audiences }: { audiences: Audience[] }) {
         </div>
         <div className="wwhx-detail" key={active}>
           <span className="wwhx-detail-icon"><i className={`fa ${a.icon}`}></i></span>
-          <span className="wwhx-detail-sub"><T k={`aud.${active}.sub`} d={a.sub} line /></span>
+          <span className="wwhx-detail-sub"><T k={active === 1 ? "aud.1.sub2" : `aud.${active}.sub`} d={a.sub} line /></span>
           <h3 className="wwhx-detail-title"><T k={`aud.${active}.title`} d={a.title} /></h3>
           <p className="wwhx-detail-text"><T k={`aud.${active}.text`} d={a.text} /></p>
           <span className="wwhx-detail-foot">
@@ -453,7 +453,7 @@ function WhoSticky({ audiences }: { audiences: Audience[] }) {
             ))}
             <span className="wwst-chip" key={active}>
               <i className={`fa ${audiences[active].icon}`}></i>
-              <T k={`aud.${active}.sub`} d={audiences[active].sub} line />
+              <T k={active === 1 ? "aud.1.sub2" : `aud.${active}.sub`} d={audiences[active].sub} line />
             </span>
             <span className="wwst-progress" aria-hidden="true">
               <span style={{ width: `${((active + 1) / audiences.length) * 100}%` }} />
@@ -471,7 +471,7 @@ function WhoSticky({ audiences }: { audiences: Audience[] }) {
               >
                 <span className="wwst-index">{String(i + 1).padStart(2, "0")} <em>/ {String(audiences.length).padStart(2, "0")}</em></span>
                 <span className="wwst-icon"><i className={`fa ${a.icon}`}></i></span>
-                <span className="wwst-sub"><T k={`aud.${i}.sub`} d={a.sub} line /></span>
+                <span className="wwst-sub"><T k={i === 1 ? "aud.1.sub2" : `aud.${i}.sub`} d={a.sub} line /></span>
                 <h3 className="wwst-ptitle"><T k={`aud.${i}.title`} d={a.title} /></h3>
                 <p className="wwst-text"><T k={`aud.${i}.text`} d={a.text} /></p>
                 <span className="wwst-foot">

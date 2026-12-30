@@ -6495,3 +6495,64 @@ section, img, .band, footer { content-visibility: visible !important; contain-in
 .qn-profile { display: none; align-items: center; gap: .45rem; font-family: "Plus Jakarta Sans", "Open Sans", sans-serif; font-weight: 700; font-size: .85rem; color: var(--dark); text-decoration: none; white-space: nowrap; }
 .qn-profile:hover { color: var(--primary); }
 @media (min-width: 1200px) { .qn-profile { display: inline-flex; } }
+
+/* ===== Review fix pack round 6 (2026-12-30) =====
+   1. One heading font everywhere: Plus Jakarta Sans (loaded incl. 800 in
+      __root). No Georgia/serif fallback on the hero accent or highlight
+      titles, and Contact/inner headings match the homepage.
+   2. Headline one capitalization: "Where Quality Meets Speed." — the
+      gold accent word is no longer forced uppercase/italic serif.
+   3. Logo: the source image's right-hand "20 Years of Excellence" panel
+      is cropped out (object-fit + aspect ratio), so the only years
+      version on site is Since 2007 / nearly 20 years. Brand mark kept.
+   4. Floating buttons combined into one launcher (.qm-float). */
+h1, h2, h3, h4, h5, h6,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6,
+.section-title, .phx-title, .hx-title, .hx-accent, .hx-trust-txt strong,
+.svx-title, .mx-title, .sd-title, .ind-title, .pjx-title, .faq-title {
+  font-family: "Plus Jakarta Sans", "Open Sans", sans-serif;
+  font-style: normal;
+}
+.hx-accent, .hx-trust-txt strong {
+  font-family: "Plus Jakarta Sans", "Open Sans", sans-serif !important;
+  font-style: normal !important;
+}
+.hx-accent { text-transform: none; font-weight: 800; }
+.hx-line:last-child { text-transform: none; }
+.hx-trust-txt strong { font-weight: 700; }
+.qn-logo, .abx-pol-logo, .abx-doc-head img {
+  aspect-ratio: 595 / 220;
+  object-fit: cover;
+  object-position: left center;
+}
+.fqc-avatar img, .fqc-msg-avatar img {
+  object-fit: cover;
+  object-position: left center;
+}
+.m-wa, .qm-chat-toggle, .back-to-top { display: none !important; }
+.qm-float {
+  position: fixed; z-index: 1042;
+  right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+  font-family: "Plus Jakarta Sans", "Open Sans", sans-serif;
+}
+.qm-float-btn {
+  width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, #0a2a54, #16508f); color: #f2cf6b;
+  font-size: 1.35rem; box-shadow: 0 16px 38px rgba(8, 38, 76, .35);
+}
+.qm-float-btn:focus-visible, .qm-float-item:focus-visible {
+  outline: 2px solid #e8a91c; outline-offset: 3px;
+}
+.qm-float-menu { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.qm-float-item {
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .65rem 1rem; border-radius: 999px; border: 1px solid rgba(10, 42, 84, .12);
+  background: #fff; color: #0a2a54; text-decoration: none; cursor: pointer;
+  font-family: inherit; font-size: .88rem; font-weight: 700; line-height: 1;
+  box-shadow: 0 12px 30px rgba(8, 38, 76, .22); white-space: nowrap;
+}
+.qm-float-item:hover { color: #0a2a54; border-color: rgba(232, 169, 28, .7); }
+.qm-float-item .qm-float-wa { color: #1faa55; font-size: 1.05rem; }
+.qm-chat-box { right: 18px !important; bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important; }

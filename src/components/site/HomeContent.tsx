@@ -52,7 +52,7 @@ const audiences = [
     text: "Turnkey MEP and interior fit-out solutions for residential villas, towers, commercial and industrial developments across the UAE.",
   },
   {
-    img: buildingsAsset.url, icon: "fa-hard-hat", title: "Main Contractors", sub: "Healthcare & Institutional",
+    img: buildingsAsset.url, icon: "fa-hard-hat", title: "Main Contractors", sub: "Coordinated Site Execution",
     text: "Disciplined electromechanical execution coordinated with approved drawings, authority regulations, project schedules and HSE standards.",
   },
   {

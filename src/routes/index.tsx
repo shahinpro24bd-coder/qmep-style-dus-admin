@@ -8,9 +8,9 @@ import { featuredProjectImageUrls } from "@/lib/projects";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Best MEP Company in Dubai | QMEP MEP Contractor UAE" },
-      { name: "description", content: "Established in 2007 in Dubai, QMEP Electromechanical and Interior Works LLC is among the best MEP companies in the UAE, delivering turnkey MEP, Fire & Life Safety, ELV/BMS, Interior Fit-Out and AMC solutions across the UAE." },
-      { property: "og:title", content: "Best MEP Company in Dubai | QMEP MEP Contractor UAE" },
+      { title: "MEP Contractor in Dubai Since 2007 | QMEP" },
+      { name: "description", content: "Established in 2007 in Dubai, QMEP Electromechanical and Interior Works LLC delivers turnkey MEP, Fire & Life Safety, ELV/BMS, Interior Fit-Out and AMC solutions across the UAE." },
+      { property: "og:title", content: "MEP Contractor in Dubai Since 2007 | QMEP" },
       { property: "og:description", content: "Nearly 20 years of MEP & interior fit-out excellence in the UAE: concept & BIM through installation, TAB, handover, DLP, O&M and AMC." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.qmep.ae/" },

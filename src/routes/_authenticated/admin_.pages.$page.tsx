@@ -13,6 +13,7 @@ import { ProjectsPage } from "@/components/site/pages/ProjectsPage";
 import { IndustriesPage } from "@/components/site/pages/IndustriesPage";
 import { CareersPage } from "@/components/site/pages/CareersPage";
 import { ContactPage } from "@/components/site/pages/ContactPage";
+import { JourneyPage } from "@/components/site/pages/JourneyPage";
 import { ServiceDetailPage } from "@/components/site/pages/ServiceDetailPage";
 import { services as siteServices } from "@/lib/site";
 
@@ -26,6 +27,7 @@ const editorPages: Record<string, { name: string; path: string; render: () => JS
   careers: { name: "Careers", path: "/careers", render: () => <CareersPage /> },
   industries: { name: "Industries", path: "/industries", render: () => <IndustriesPage /> },
   contact: { name: "Contact", path: "/contact", render: () => <ContactPage /> },
+  journey: { name: "Our Journey", path: "/journey", render: () => <JourneyPage /> },
   ...Object.fromEntries(siteServices.map((s) => [`service-${s.slug}`, { name: s.title, path: `/services/${s.slug}`, render: () => <ServiceDetailPage slug={s.slug} /> }])),
 };
 
@@ -50,7 +52,7 @@ function HomeEditor() {
   const { page } = Route.useParams();
   const def = editorPages[page];
   const router = useRouter();
-  const [ready, setReady] = useState<"loading" | "ok" | "denied">("loading");
+  const [ready, setReady] = useState<"loading" | "ok" | "denied" | "error">("loading");
   const [texts, setTexts] = useState<Record<string, string>>({});
   const [services, setServices] = useState<CmsService[]>(defaults.services.map((s) => ({ ...s, items: [...s.items] })));
   const [faqs, setFaqs] = useState<CmsFaq[]>(defaults.faqs.map((f) => ({ ...f })));
@@ -62,10 +64,14 @@ function HomeEditor() {
 
   useEffect(() => {
     (async () => {
-      const { data: u } = await supabase.auth.getUser();
-      const { data: ok } = await supabase.rpc("has_role", { _user_id: u.user!.id, _role: "admin" });
+      const { data: u, error: uErr } = await supabase.auth.getUser();
+      if (uErr || !u.user) { setReady("denied"); return; }
+      const { data: ok, error: rErr } = await supabase.rpc("has_role", { _user_id: u.user.id, _role: "admin" });
+      if (rErr) { setReady("error"); return; }
       if (!ok) { setReady("denied"); return; }
-      const { data } = await supabase.from("site_content").select("key, value");
+      const { data, error } = await supabase.from("site_content").select("key, value");
+      // Failed load must never open on defaults: saving would erase saved texts.
+      if (error) { setReady("error"); return; }
       for (const r of data ?? []) {
         if (r.key === "texts") setTexts(savedTexts(r.value));
         if (r.key === "services") {
@@ -116,8 +122,10 @@ function HomeEditor() {
   const onFile = async (file: File) => {
     const k = pickKey.current;
     if (!k) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { toast.error("Only JPG, PNG or WebP images are allowed."); return; }
+    if (file.size > 10 * 1024 * 1024) { toast.error("Image is too large (max 10MB)."); return; }
     setUploading(true);
-    const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
     const name = `${k.replace(/[^\w-]/g, "-")}-${Date.now()}.${ext}`;
     const { error } = await supabase.storage.from("site-images").upload(name, file, { contentType: file.type, cacheControl: "31536000" });
     setUploading(false);
@@ -138,7 +146,7 @@ function HomeEditor() {
     setSaving(false);
     if (error) { toast.error("Could not save: " + error.message); return; }
     setDirty(false);
-    toast.success(`Saved! The ${def?.name ?? ""} page is updated.`);
+    toast.success(`Saved! The ${def?.name ?? ""} page updates within about a minute.`);
     router.invalidate();
   };
 
@@ -155,11 +163,12 @@ function HomeEditor() {
   if (ready === "loading") return <div className="p-5 text-center">Loading editor…</div>;
   if (!def) return <div className="p-5 text-center"><h3>Page not found</h3><Link to="/admin" className="btn btn-primary mt-3">Back</Link></div>;
   if (ready === "denied") return <div className="p-5 text-center"><h3>No admin access</h3><Link to="/admin" className="btn btn-primary mt-3">Back</Link></div>;
+  if (ready === "error") return <div className="p-5 text-center"><h3>Could not load saved content</h3><p className="text-muted">Editing is paused so saved content is not overwritten.</p><button className="btn btn-primary mt-2" onClick={() => window.location.reload()}>Retry</button></div>;
 
   return (
     <>
       <div className="cms-toolbar">
-        <Link to="/admin" className="btn btn-outline-light btn-sm"><i className="fa fa-arrow-left me-1"></i>Dashboard</Link>
+        <Link to="/admin" className="btn btn-outline-light btn-sm" onClick={(e) => { if (dirty && !confirm("You have unsaved changes. Leave without saving?")) e.preventDefault(); }}><i className="fa fa-arrow-left me-1" aria-hidden="true"></i>Dashboard</Link>
         <div className="cms-toolbar-title">Editing: <strong>{def?.name}</strong>
           <small className="d-none d-md-inline">Click any text to type · click any photo to replace it</small>
         </div>
@@ -170,7 +179,7 @@ function HomeEditor() {
           {saving ? "Saving…" : dirty ? "Save changes •" : "Saved"}
         </button>
       </div>
-      <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) onFile(f); }} />
+      <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) onFile(f); }} />
       <div className="cms-editing" onClickCapture={blockLinks}>
         <EditContext.Provider value={ctx}>
           <SiteLayout>

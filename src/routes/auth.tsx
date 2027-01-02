@@ -50,16 +50,16 @@ function AuthPage() {
   };
 
   return (
-    <div className="d-flex align-items-center justify-content-center bg-light" style={{ minHeight: "100vh", padding: 16 }}>
+    <div className="qm-auth-wrap d-flex align-items-center justify-content-center bg-light">
       <form onSubmit={submit} className="bg-white shadow p-4 p-sm-5" style={{ width: "100%", maxWidth: 420, borderTop: "4px solid var(--primary)" }}>
         <h1 className="display-6 mb-1">QMEP Admin</h1>
         <p className="text-muted mb-4">Sign in to edit your website.</p>
         <label className="form-label" htmlFor="qm-admin-username">Username</label>
         <input id="qm-admin-username" className="form-control mb-3" style={{ height: 50 }} value={username} onChange={(e) => setUsername(e.target.value)} required autoComplete="username" />
         <label className="form-label" htmlFor="qm-admin-password">Password</label>
-        <div className="input-group mb-3">
+        <div className="input-group mb-3 qm-auth-pw">
           <input id="qm-admin-password" type={showPw ? "text" : "password"} className="form-control" style={{ height: 50 }} value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
-          <button type="button" className="btn btn-outline-secondary" onClick={() => setShowPw(!showPw)} aria-label={showPw ? "Hide password" : "Show password"}>
+          <button type="button" className="btn btn-outline-secondary qm-auth-eye" onClick={() => setShowPw(!showPw)} aria-label={showPw ? "Hide password" : "Show password"}>
             <i className={`fa ${showPw ? "fa-eye-slash" : "fa-eye"}`} aria-hidden="true"></i>
           </button>
         </div>

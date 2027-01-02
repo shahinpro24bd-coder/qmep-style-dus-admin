@@ -351,7 +351,10 @@ export function Footer() {
             <div className="col-md-6 text-center text-md-start mb-3 mb-md-0">
               &copy; {new Date().getFullYear()} <Link to="/">QMEP Electromechanical and Interior Works LLC</Link>. All Rights Reserved.
             </div>
-            <div className="col-md-6 text-center text-md-end"><T k="footer.location" d="Where Quality Meets Speed · Deira, Dubai, UAE" line /></div>
+            <div className="col-md-6 text-center text-md-end">
+              <T k="footer.location" d="Where Quality Meets Speed · Deira, Dubai, UAE" line />
+              <Link to="/auth" className="btn btn-outline-body btn-sm ms-3 ft-admin-btn" aria-label="Admin sign in"><i className="fa fa-lock me-1" aria-hidden="true"></i>Admin</Link>
+            </div>
           </div>
         </div>
       </div>

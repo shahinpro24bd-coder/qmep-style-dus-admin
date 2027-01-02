@@ -6666,3 +6666,6 @@ footer{padding-bottom:96px}
 }
 /* FAQ suggestion chips clipped at edge: allow wrap on small screens */
 @media(max-width:767.98px){.fqc-suggestions-list{flex-wrap:wrap}.fqc-suggest{max-width:100%;white-space:normal;text-align:left}}
+/* Footer admin sign-in button: small, existing footer style, easy tap target */
+.ft-admin-btn{min-height:36px;display:inline-flex;align-items:center;vertical-align:middle}
+@media(max-width:767.98px){.ft-admin-btn{margin-top:.6rem}}

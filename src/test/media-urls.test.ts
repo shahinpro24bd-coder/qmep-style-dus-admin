@@ -22,7 +22,7 @@ describe("Vercel / external host media URLs", () => {
       const mirrored = join(publicMediaDir, pointer.original_filename);
       expect(statSync(mirrored).size).toBe(pointer.size);
       const resolved = resolveExternalMediaUrl(pointer, join(assetsDir, file), {
-        onLovable: false,
+        keepCdnUrl: false,
         mediaOrigin: "",
       });
       expect(resolved).toBe(`/media/${pointer.original_filename}`);
@@ -30,23 +30,23 @@ describe("Vercel / external host media URLs", () => {
     }
   });
 
-  it("keeps /__l5e URLs on Lovable and skips legacy comparison pointers", () => {
+  it("keeps CDN URLs when asked and skips legacy comparison pointers", () => {
     const sample = {
       url: "/__l5e/assets-v1/abc/hero.webp",
       original_filename: "hero-1.webp",
     };
-    expect(resolveExternalMediaUrl(sample, "/repo/src/assets/hero-1.webp.asset.json", { onLovable: true })).toBe(
+    expect(resolveExternalMediaUrl(sample, "/repo/src/assets/hero-1.webp.asset.json", { keepCdnUrl: true })).toBe(
       sample.url,
     );
     expect(
       resolveExternalMediaUrl(sample, "/repo/src/assets/legacy/hero-1.webp.asset.json", {
-        onLovable: false,
+        keepCdnUrl: false,
         mediaOrigin: "",
       }),
     ).toBe(sample.url);
     expect(
       resolveExternalMediaUrl(sample, "/repo/src/assets/hero-1.webp.asset.json", {
-        onLovable: false,
+        keepCdnUrl: false,
         mediaOrigin: "https://cdn.example.com/",
       }),
     ).toBe("https://cdn.example.com/__l5e/assets-v1/abc/hero.webp");

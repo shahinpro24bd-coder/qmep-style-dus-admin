@@ -23,7 +23,6 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ProjectsSlugRouteImport } from './routes/projects_.$slug'
 import { Route as ServicesSlugRouteImport } from './routes/services_.$slug'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiPublicCompanyProfileRouteImport } from './routes/api/public/company-profile'
 import { Route as AuthenticatedAdminPagesPageRouteImport } from './routes/_authenticated/admin_.pages.$page'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
@@ -98,11 +97,6 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicCompanyProfileRoute = ApiPublicCompanyProfileRouteImport.update({
   id: '/api/public/company-profile',
   path: '/api/public/company-profile',
@@ -139,7 +133,6 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/company-profile': typeof ApiPublicCompanyProfileRoute
   '/admin/pages/$page': typeof AuthenticatedAdminPagesPageRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
@@ -159,7 +152,6 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/company-profile': typeof ApiPublicCompanyProfileRoute
   '/admin/pages/$page': typeof AuthenticatedAdminPagesPageRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
@@ -181,7 +173,6 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/projects_/$slug': typeof ProjectsSlugRoute
   '/services_/$slug': typeof ServicesSlugRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/company-profile': typeof ApiPublicCompanyProfileRoute
   '/_authenticated/admin_/pages/$page': typeof AuthenticatedAdminPagesPageRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
@@ -203,7 +194,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/projects/$slug'
     | '/services/$slug'
-    | '/api/auth/$'
     | '/api/public/company-profile'
     | '/admin/pages/$page'
     | '/api/public/img/$'
@@ -223,7 +213,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/projects/$slug'
     | '/services/$slug'
-    | '/api/auth/$'
     | '/api/public/company-profile'
     | '/admin/pages/$page'
     | '/api/public/img/$'
@@ -244,7 +233,6 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/projects_/$slug'
     | '/services_/$slug'
-    | '/api/auth/$'
     | '/api/public/company-profile'
     | '/_authenticated/admin_/pages/$page'
     | '/api/public/img/$'
@@ -265,7 +253,6 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiPublicCompanyProfileRoute: typeof ApiPublicCompanyProfileRoute
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
@@ -371,13 +358,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/company-profile': {
       id: '/api/public/company-profile'
       path: '/api/public/company-profile'
@@ -436,7 +416,6 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
-  ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiPublicCompanyProfileRoute: ApiPublicCompanyProfileRoute,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,

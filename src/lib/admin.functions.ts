@@ -105,3 +105,67 @@ export const quoteAttachmentUrl = createServerFn({ method: "POST" })
     if (error || !signed?.signedUrl) return { url: null };
     return { url: signed.signedUrl as string };
   });
+
+/** Company Profile PDF: admin can replace the downloadable profile.
+ * Uploaded file lives in the private site-media bucket at a fixed path;
+ * the public /api/public/company-profile route serves it when present and
+ * falls back to the generated PDF when absent (delete = revert). */
+export const COMPANY_PROFILE_PATH = "company-profile/QMEP-Company-Profile.pdf";
+export const COMPANY_PROFILE_MAX_BYTES = 20 * 1024 * 1024;
+
+export const companyProfileStatus = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const db = await admin();
+    const { data } = await db.from("site_content").select("value, updated_at").eq("key", "company_profile").maybeSingle();
+    const { data: files } = await db.storage.from("site-media").list("company-profile");
+    const exists = Boolean(files?.some((f: { name: string }) => f.name === "QMEP-Company-Profile.pdf"));
+    const meta = (data?.value ?? {}) as { name?: string; size?: number };
+    return {
+      uploaded: exists,
+      name: exists ? (meta.name ?? "QMEP-Company-Profile.pdf") : null,
+      size: exists ? (meta.size ?? null) : null,
+      updatedAt: exists ? (data?.updated_at ?? null) : null,
+    };
+  });
+
+export const uploadCompanyProfile = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => {
+    if (!(d instanceof FormData)) throw new Error("Invalid upload");
+    const file = d.get("file");
+    if (!(file instanceof File) || file.size === 0) throw new Error("No file selected");
+    if (file.size > COMPANY_PROFILE_MAX_BYTES) throw new Error("PDF must be 20MB or smaller");
+    if (!file.name.toLowerCase().endsWith(".pdf")) throw new Error("Only PDF files are accepted");
+    return { file };
+  })
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const bytes = new Uint8Array(await data.file.arrayBuffer());
+    if (String.fromCharCode(...bytes.slice(0, 4)) !== "%PDF") throw new Error("That file is not a valid PDF");
+    const db = await admin();
+    const { error } = await db.storage.from("site-media").upload(COMPANY_PROFILE_PATH, bytes, {
+      contentType: "application/pdf", cacheControl: "60", upsert: true,
+    });
+    if (error) throw new Error("Upload failed: " + error.message);
+    const now = new Date().toISOString();
+    const { error: metaErr } = await db.from("site_content").upsert({
+      key: "company_profile",
+      value: { name: data.file.name.slice(0, 120), size: data.file.size },
+      updated_at: now,
+    });
+    if (metaErr) throw new Error("Uploaded, but saving file info failed: " + metaErr.message);
+    return { name: data.file.name, size: data.file.size, updatedAt: now };
+  });
+
+export const deleteCompanyProfile = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const db = await admin();
+    const { error } = await db.storage.from("site-media").remove([COMPANY_PROFILE_PATH]);
+    if (error) throw new Error("Delete failed: " + error.message);
+    await db.from("site_content").delete().eq("key", "company_profile");
+    return { deleted: true };
+  });

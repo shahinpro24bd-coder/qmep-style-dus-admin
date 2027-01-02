@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
 
 // Editing only: no counts, no accounting, no lead inbox in the admin UI.
 // Lead/quote data stays in the database untouched; it is simply not shown here.
-type Tab = "dashboard" | "company" | "services" | "faqs" | "account";
+type Tab = "dashboard" | "company" | "profile" | "services" | "faqs" | "account";
 
 const sitePages = [
   { key: "home", name: "Home", path: "/", icon: "fa-home", desc: "Hero slides, about, services, process, FAQ" },
@@ -163,6 +163,7 @@ function AdminPage() {
   const tabs: [Tab, string, string][] = [
     ["dashboard", "Edit Pages", "fa-pen"],
     ["company", "Contact Info", "fa-building"],
+    ["profile", "Company Profile", "fa-file-pdf"],
     ["services", "Services", "fa-tools"],
     ["faqs", "FAQs", "fa-question-circle"],
     ["account", "Account", "fa-user-cog"],
@@ -210,6 +211,7 @@ function AdminPage() {
               <h5 className="mb-3">Quick edit</h5>
               <div className="d-flex flex-wrap gap-2">
                 <button className="btn btn-light border" onClick={() => setTab("company")}><i className="fa fa-phone me-2" aria-hidden="true"></i>Update contact info</button>
+                <button className="btn btn-light border" onClick={() => setTab("profile")}><i className="fa fa-file-pdf me-2" aria-hidden="true"></i>Update company profile</button>
                 <button className="btn btn-light border" onClick={() => setTab("services")}><i className="fa fa-tools me-2" aria-hidden="true"></i>Manage services</button>
                 <button className="btn btn-light border" onClick={() => setTab("faqs")}><i className="fa fa-question-circle me-2" aria-hidden="true"></i>Edit FAQs</button>
                 <button className="btn btn-light border" onClick={() => setTab("account")}><i className="fa fa-key me-2" aria-hidden="true"></i>Change password</button>
@@ -219,6 +221,8 @@ function AdminPage() {
         )}
 
         {tab === "account" && <Account />}
+
+        {tab === "profile" && <CompanyProfile />}
 
         {tab === "company" && (
           <div className="bg-white p-4 shadow-sm">
@@ -312,5 +316,97 @@ function Account() {
       <input id="adm-pw-rep" type="password" className="form-control mb-4" value={pw2} onChange={(e) => setPw2(e.target.value)} required minLength={8} autoComplete="new-password" />
       <button className="btn btn-primary px-4" disabled={busy}>{busy ? "Saving…" : "Change password"}</button>
     </form>
+  );
+}
+
+export const MAX_PROFILE_BYTES = 20 * 1024 * 1024;
+export function profileError(file: { name: string; size: number }): string | null {
+  if (!file.name.toLowerCase().endsWith(".pdf")) return "Only PDF files are accepted.";
+  if (file.size === 0) return "That file is empty.";
+  if (file.size > MAX_PROFILE_BYTES) return "PDF is too large (max 20MB).";
+  return null;
+}
+
+function CompanyProfile() {
+  const [status, setStatus] = useState<{ uploaded: boolean; name: string | null; size: number | null; updatedAt: string | null } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+
+  const refresh = async () => {
+    setLoadError(false);
+    try {
+      const { companyProfileStatus } = await import("@/lib/admin.functions");
+      setStatus(await companyProfileStatus());
+    } catch { setLoadError(true); }
+  };
+  useEffect(() => { refresh(); }, []);
+
+  const upload = async (file: File) => {
+    const problem = profileError(file);
+    if (problem) { toast.error(problem); return; }
+    setBusy(true);
+    try {
+      const { uploadCompanyProfile } = await import("@/lib/admin.functions");
+      const fd = new FormData();
+      fd.set("file", file);
+      await uploadCompanyProfile({ data: fd });
+      toast.success("Company Profile updated! The download button now gives this PDF.");
+      await refresh();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Upload failed.");
+    } finally { setBusy(false); }
+  };
+
+  const revert = async () => {
+    if (!confirm("Remove the uploaded PDF? The website will go back to the automatic Company Profile.")) return;
+    setBusy(true);
+    try {
+      const { deleteCompanyProfile } = await import("@/lib/admin.functions");
+      await deleteCompanyProfile();
+      toast.success("Uploaded PDF removed. Automatic Company Profile is back.");
+      await refresh();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Delete failed.");
+    } finally { setBusy(false); }
+  };
+
+  return (
+    <div className="bg-white p-4 shadow-sm" style={{ maxWidth: 640 }}>
+      <h4 className="mb-2">Company Profile PDF</h4>
+      <p className="text-muted mb-4">This is the file visitors download from the header, menu and footer. Upload a new PDF to replace it — it goes live right away, no Save needed.</p>
+      {loadError ? (
+        <div>
+          <p className="text-danger">Could not check the current file.</p>
+          <button className="btn btn-outline-primary btn-sm" onClick={refresh}>Retry</button>
+        </div>
+      ) : status === null ? (
+        <p className="text-muted">Checking current file…</p>
+      ) : (
+        <div className="border p-3 mb-4">
+          <div className="fw-bold mb-1"><i className="fa fa-file-pdf me-2 text-danger" aria-hidden="true"></i>
+            {status.uploaded ? status.name : "Automatic Company Profile (generated by the website)"}
+          </div>
+          <small className="text-muted d-block">
+            {status.uploaded
+              ? `Uploaded file${status.size ? ` · ${(status.size / 1024 / 1024).toFixed(2)} MB` : ""}${status.updatedAt ? ` · updated ${new Date(status.updatedAt).toLocaleString()}` : ""}`
+              : "No PDF uploaded yet. Upload one below to replace it."}
+          </small>
+          <a href="/api/public/company-profile" download className="btn btn-outline-primary btn-sm mt-3">
+            <i className="fa fa-download me-1" aria-hidden="true"></i>Download current file
+          </a>
+        </div>
+      )}
+      <label className={`btn btn-primary ${busy ? "disabled" : ""}`}>
+        <i className="fa fa-upload me-1" aria-hidden="true"></i>{busy ? "Working…" : status?.uploaded ? "Replace PDF" : "Upload PDF"}
+        <input type="file" accept="application/pdf,.pdf" hidden disabled={busy}
+          onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) upload(f); }} />
+      </label>
+      <small className="text-muted d-block mt-2">PDF only, max 20MB.</small>
+      {status?.uploaded && (
+        <button className="btn btn-outline-danger mt-4" disabled={busy} onClick={revert}>
+          <i className="fa fa-trash me-1" aria-hidden="true"></i>Remove uploaded PDF (back to automatic)
+        </button>
+      )}
+    </div>
   );
 }
